@@ -1,0 +1,10 @@
+{
+  "name": "EthioAgri — Ethiopian Agriculture Platform",
+  "short_name": "EthioAgri",
+  "description": "Trilingual Ethiopian agricultural marketplace, farm records, advisory knowledge, and cooperative logistics platform.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8faf9",
+  "theme_color": "#14532d",
+  "lang": "en"
+}
