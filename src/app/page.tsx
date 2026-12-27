@@ -889,8 +889,8 @@ export default function HomePage() {
       {(consultants.length > 0 || cooperatives.length > 0) && (
         <section className="grid gap-6 lg:grid-cols-2">
           {consultants.length > 0 && (
-            <div className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm space-y-4">
-              <div className="flex min-h-[2.5rem] items-center justify-between gap-2">
+            <div className="min-w-0 rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm space-y-4">
+              <div className="flex flex-wrap min-h-[2.5rem] items-center justify-between gap-2">
                 <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
                   <Award className="h-5 w-5 shrink-0 text-brand-700" />
                   <span>{t.home.consultantsTitle}</span>
@@ -918,8 +918,8 @@ export default function HomePage() {
           )}
 
           {cooperatives.length > 0 && (
-            <div className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm space-y-4">
-              <div className="flex min-h-[2.5rem] items-center justify-between gap-2">
+            <div className="min-w-0 rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm space-y-4">
+              <div className="flex flex-wrap min-h-[2.5rem] items-center justify-between gap-2">
                 <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
                   <Building2 className="h-5 w-5 shrink-0 text-brand-700" />
                   <span>{t.home.cooperativesTitle}</span>
