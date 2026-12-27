@@ -690,6 +690,10 @@ export const om: TranslationDict = {
       'Hurka hir’isuuf ganama barii ykn galgala jallisi, akkasumas yeroo daraaraa fi firii qabachuutti bishaan hin hanqisin.',
     guidanceSoil:
       'Biyyoon dhangaggaa’aan (pH < 5.5) nooraa qonnaa fi koompoostii irraa fayyadama; biyyoon kootichaa immoo bo’oo bishaan baasu barbaada.',
+    guidanceRotation:
+      'Biyyoo keessatti naayitiroojiinii dabaluu fi marsaa dhukkubaa cabsuuf midhaan akka xaafii, qamadii fi boqqolloo midhaan dheedhii (boloqqee, shumburaa) waliin waqtiin waljijjiirii facaasi.',
+    guidanceOffTopic:
+      'Maaloo gaaffii qonnaa waliin walqabatu kan akka midhaanii, biyyoo, xaa’oo, jallisii, ykn dhukkuba biqiltuu gaafadhu.',
     diagUnknown: 'Mallattoo adda hin baane (hanqina soorataa, hanqina bishaanii ykn jalqaba dhukkubaa ta’uu danda’a)',
     diagRustRisk: 'Sodaa dhukkuba wagaa (rust) ykn keelloo baalaa',
     diagBlightRisk: 'Sodaa dhukkuba baalaa (blight) fangasii ykn baakteeriyaa',

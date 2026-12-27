@@ -135,7 +135,8 @@ export type UploadPurposeType =
   | 'CONTENT_IMAGE'
   | 'MACHINERY_IMAGE'
   | 'VEHICLE_IMAGE'
-  | 'WAREHOUSE_IMAGE';
+  | 'WAREHOUSE_IMAGE'
+  | 'AI_DIAGNOSIS_IMAGE';
 
 export async function apiUpload(
   file: File,

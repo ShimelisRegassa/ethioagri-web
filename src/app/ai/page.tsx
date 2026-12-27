@@ -12,6 +12,7 @@ interface ChatMessage {
   sender: 'user' | 'ai';
   cropCode?: string;
   text?: string;
+  answerText?: string;
   responseKey?: string;
   confidence?: string;
   escalate?: boolean;
@@ -24,6 +25,8 @@ const AI_KEY_MAP: Record<string, keyof ReturnType<typeof useI18n>['t']['aiMessag
   'ai.guidance.pest': 'guidancePest',
   'ai.guidance.irrigation': 'guidanceIrrigation',
   'ai.guidance.soil': 'guidanceSoil',
+  'ai.guidance.rotation': 'guidanceRotation',
+  'ai.guidance.off_topic': 'guidanceOffTopic',
   'ai.diag.unknown': 'diagUnknown',
   'ai.diag.rust_risk': 'diagRustRisk',
   'ai.diag.blight_risk': 'diagBlightRisk',
@@ -70,6 +73,7 @@ export default function AiAssistantPage() {
       if (overrideMode === 'ask') {
         const res = await apiRequest<{
           guidanceKey: string;
+          answerText?: string;
           confidenceLevel: string;
           recommendExpertEscalation: boolean;
         }>('/ai/ask', {
@@ -83,6 +87,7 @@ export default function AiAssistantPage() {
             sender: 'ai',
             cropCode,
             responseKey: res.guidanceKey,
+            answerText: res.answerText,
             confidence: res.confidenceLevel,
             escalate: res.recommendExpertEscalation,
           },
@@ -199,11 +204,13 @@ export default function AiAssistantPage() {
                     setImageName(f.name);
                     if (user) {
                       setUploadingImg(true);
+                      setErrMsg(null);
                       try {
-                        const up = await apiUpload(f, 'LISTING_PHOTO');
+                        const up = await apiUpload(f, 'AI_DIAGNOSIS_IMAGE');
                         setImageUrl(up.url);
-                      } catch {
-                        // Fall back cleanly if guest or unauthenticated
+                      } catch (err) {
+                        setImageUrl('');
+                        setErrMsg(err instanceof ApiClientError ? trError(err.code) : t.common.networkError);
                       } finally {
                         setUploadingImg(false);
                       }
@@ -237,7 +244,15 @@ export default function AiAssistantPage() {
           </div>
 
           <Link
-            href="/consultations"
+            href={(() => {
+              const lastUserMsg = [...messages].reverse().find((m) => m.sender === 'user');
+              const qs = new URLSearchParams({ crop: cropCode });
+              if (lastUserMsg?.text) {
+                qs.set('subject', `AI Escalation (${cropCode})`);
+                qs.set('description', lastUserMsg.text);
+              }
+              return `/consultations?${qs.toString()}`;
+            })()}
             className="flex items-center justify-center gap-2 rounded-xl border border-brand-600 bg-white px-4 py-2.5 text-xs font-bold text-brand-700 hover:bg-brand-50"
           >
             <Stethoscope className="h-4 w-4" />
@@ -287,8 +302,8 @@ export default function AiAssistantPage() {
                     </>
                   ) : (
                     <div className="space-y-2">
-                      <p className="font-medium leading-relaxed">
-                        {t.aiMessages[AI_KEY_MAP[m.responseKey || ''] || 'guidanceGeneral']}
+                      <p className="font-medium leading-relaxed whitespace-pre-line">
+                        {m.answerText || t.aiMessages[AI_KEY_MAP[m.responseKey || ''] || 'guidanceGeneral']}
                       </p>
                       <p className="text-xs text-slate-600">
                         {t.services.aiConfidence}:{' '}

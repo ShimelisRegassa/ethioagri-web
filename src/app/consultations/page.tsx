@@ -180,6 +180,20 @@ export default function ConsultationsPage() {
     if (exps.length > 0) {
       setReqForm((p) => ({ ...p, expertId: p.expertId || exps[0].id }));
     }
+    if (typeof window !== 'undefined') {
+      const qs = new URLSearchParams(window.location.search);
+      const qCrop = qs.get('crop');
+      const qSubj = qs.get('subject');
+      const qDesc = qs.get('description');
+      if (qCrop || qSubj || qDesc) {
+        setReqForm((p) => ({
+          ...p,
+          cropOrLivestock: qCrop || p.cropOrLivestock,
+          subject: qSubj || p.subject,
+          description: qDesc || p.description,
+        }));
+      }
+    }
     if (isConsultant) {
       const myProf = await apiRequest<{
         specialization: string;

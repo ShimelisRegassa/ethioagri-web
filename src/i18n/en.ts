@@ -688,6 +688,10 @@ export const en = {
       'Irrigate early morning or late afternoon to minimize evaporation, and prioritize flowering/grain-filling stages when moisture stress reduces yield most.',
     guidanceSoil:
       'Acidic soils (pH < 5.5) respond well to agricultural lime and compost incorporation; heavy Vertisols require broad-bed drainage during peak rains.',
+    guidanceRotation:
+      'Rotate cereals (teff, wheat, maize) with nitrogen-fixing legumes (haricot bean, chickpea, faba bean) each season to restore soil nitrogen and break pest/disease cycles.',
+    guidanceOffTopic:
+      'Please ask an agriculture-related question about Ethiopian crops, soil, fertilizer, irrigation, pests, or harvest management.',
     diagUnknown: 'Non-specific stress symptoms (could involve nutrient deficiency, moisture stress, or early infection)',
     diagRustRisk: 'Possible cereal rust or foliar chlorosis pattern',
     diagBlightRisk: 'Possible fungal/bacterial leaf spot or blight risk',
