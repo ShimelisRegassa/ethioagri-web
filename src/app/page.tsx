@@ -901,7 +901,7 @@ export default function HomePage() {
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 {consultants.map((c) => (
-                  <div key={c.id} className="rounded-xl border border-slate-100 bg-slate-50 p-3.5 text-xs space-y-1">
+                  <div key={c.id} className="min-w-0 rounded-xl border border-slate-100 bg-slate-50 p-3.5 text-xs space-y-1">
                     <div className="flex items-center gap-2">
                       {c.avatar_url && <img src={resolveAssetUrl(c.avatar_url) || undefined} alt={c.full_name} className="h-8 w-8 rounded-full object-cover" />}
                       <div>
@@ -930,7 +930,7 @@ export default function HomePage() {
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 {cooperatives.map((cp) => (
-                  <div key={cp.id} className="rounded-xl border border-slate-100 bg-slate-50 p-3.5 text-xs space-y-1">
+                  <div key={cp.id} className="min-w-0 rounded-xl border border-slate-100 bg-slate-50 p-3.5 text-xs space-y-1">
                     <div className="flex items-center justify-between gap-2">
                       <p className="min-w-0 truncate font-bold text-slate-900">{cp.cooperative_name}</p>
                       <StatusBadge status={cp.verification_status} />
