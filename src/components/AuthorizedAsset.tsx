@@ -81,6 +81,15 @@ export function AuthorizedAsset({ url, label, compact = false, className = '' }:
     };
   }, [url, label]);
 
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightboxOpen]);
+
   if (!url) return null;
 
   if (loading) {
@@ -126,6 +135,9 @@ export function AuthorizedAsset({ url, label, compact = false, className = '' }:
 
         {lightboxOpen && (
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={filename}
             className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
             onClick={() => setLightboxOpen(false)}
           >

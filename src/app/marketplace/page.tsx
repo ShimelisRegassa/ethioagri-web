@@ -69,6 +69,10 @@ export default function MarketplacePage() {
 
   useEffect(() => {
     apiRequest<CategoryRow[]>('/categories').then(setCategories).catch(() => {});
+    if (typeof window !== 'undefined') {
+      const urlQ = new URLSearchParams(window.location.search).get('q') || '';
+      if (urlQ) setQ(urlQ);
+    }
   }, []);
 
   useEffect(() => {

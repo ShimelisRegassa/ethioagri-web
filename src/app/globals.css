@@ -33,7 +33,7 @@ a {
 /* Ensure accessible touch targets on mobile */
 button,
 a,
-input,
+input:not([type="checkbox"]):not([type="radio"]),
 select,
 textarea {
   min-height: 40px;

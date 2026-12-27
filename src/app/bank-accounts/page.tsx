@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { CheckCircle2, Edit3, Landmark, Loader2, Plus, Power, ShieldCheck, Trash2, X } from 'lucide-react';
 import { InlineFeedback, type InlineFeedbackState } from '@/components/InlineFeedback';
+import { WorkspaceGuard } from '@/components/WorkspaceGuard';
 import { useI18n } from '@/i18n';
 import { ApiClientError, apiRequest } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
@@ -202,6 +203,7 @@ export default function BankAccountsPage() {
   };
 
   return (
+    <WorkspaceGuard>
     <div className="mx-auto max-w-5xl space-y-6">
       <div className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-start gap-3">
@@ -417,5 +419,6 @@ export default function BankAccountsPage() {
         </div>
       )}
     </div>
+    </WorkspaceGuard>
   );
 }

@@ -44,22 +44,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const { setLang } = useI18n();
 
   const refreshUser = useCallback(async () => {
-    const token = getAccessToken();
-    if (!token) {
-      setUser(null);
-      setLoading(false);
-      return;
-    }
     try {
       const me = await apiRequest<UserSession>('/auth/me');
       setUser(me);
+      if (me.preferredLanguage === 'en' || me.preferredLanguage === 'om' || me.preferredLanguage === 'am') {
+        setLang(me.preferredLanguage);
+      }
     } catch {
       setAccessToken(null);
       setUser(null);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [setLang]);
 
   useEffect(() => {
     refreshUser();

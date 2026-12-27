@@ -237,7 +237,7 @@ export default function AiAssistantPage() {
           </div>
 
           <Link
-            href="/services"
+            href="/consultations"
             className="flex items-center justify-center gap-2 rounded-xl border border-brand-600 bg-white px-4 py-2.5 text-xs font-bold text-brand-700 hover:bg-brand-50"
           >
             <Stethoscope className="h-4 w-4" />

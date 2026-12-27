@@ -103,21 +103,27 @@ export default function ListingDetailPage() {
         }),
       });
 
-      const arr = await apiRequest<{ id: string }>(`/orders/${created.id}/delivery-arrangements`, {
-        method: 'POST',
-        body: JSON.stringify({
-          arrangementType: deliveryMethod,
-          transportationPayer: deliveryMethod === 'FARMER_ARRANGED' ? 'FARMER_PAYS' : 'BUYER_PAYS',
-          costInclusionType: 'SEPARATE',
-          pickupTown: item.location,
-          dropoffTown: deliveryMethod === 'BUYER_ARRANGED' ? item.location : dropoffTown,
-          dropoffLandmark: deliveryMethod === 'BUYER_ARRANGED' ? 'Buyer Self-Pickup' : deliveryLocation.trim(),
-          cargoWeightQuintals: Math.max(0.1, weightQuintals),
-          ...(deliveryMethod === 'PLATFORM_ASSISTED' && chosenRoute
-            ? { publishedRoutePriceId: chosenRoute.id, transportCostEtb: Number(chosenRoute.price_etb) }
-            : {}),
-        }),
-      });
+      let arr: { id: string };
+      try {
+        arr = await apiRequest<{ id: string }>(`/orders/${created.id}/delivery-arrangements`, {
+          method: 'POST',
+          body: JSON.stringify({
+            arrangementType: deliveryMethod,
+            transportationPayer: deliveryMethod === 'FARMER_ARRANGED' ? 'FARMER_PAYS' : 'BUYER_PAYS',
+            costInclusionType: 'SEPARATE',
+            pickupTown: item.location,
+            dropoffTown: deliveryMethod === 'BUYER_ARRANGED' ? item.location : dropoffTown,
+            dropoffLandmark: deliveryMethod === 'BUYER_ARRANGED' ? 'Buyer Self-Pickup' : deliveryLocation.trim(),
+            cargoWeightQuintals: Math.max(0.1, weightQuintals),
+            ...(deliveryMethod === 'PLATFORM_ASSISTED' && chosenRoute
+              ? { publishedRoutePriceId: chosenRoute.id, transportCostEtb: Number(chosenRoute.price_etb) }
+              : {}),
+          }),
+        });
+      } catch (arrErr) {
+        await apiRequest(`/orders/${created.id}`, { method: 'DELETE' }).catch(() => undefined);
+        throw arrErr;
+      }
 
       if (deliveryMethod === 'PLATFORM_ASSISTED' && !chosenRoute) {
         await apiRequest('/transport/requests', {

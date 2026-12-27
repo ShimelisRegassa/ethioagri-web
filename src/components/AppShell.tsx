@@ -803,6 +803,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={() => setMobileMenuOpen((p) => !p)}
               aria-label={t.nav.workspaceMenu}
+              aria-expanded={mobileMenuOpen}
               className="inline-flex md:hidden min-h-[36px] items-center justify-center rounded-lg border border-emerald-200 p-2 text-brand-800 hover:bg-emerald-50"
             >
               {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -1125,7 +1126,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   <button
                     key={code}
                     type="button"
-                    onClick={() => setLang(code)}
+                    onClick={async () => {
+                      setLang(code);
+                      if (user) {
+                        await apiRequest('/auth/me/language', {
+                          method: 'PATCH',
+                          body: JSON.stringify({ preferredLanguage: code }),
+                        }).catch(() => {});
+                      }
+                    }}
                     className={`min-h-0 rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
                       lang === code ? 'bg-brand-700 text-white shadow-sm' : 'text-slate-700 hover:text-brand-800'
                     }`}

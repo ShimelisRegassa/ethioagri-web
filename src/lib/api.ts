@@ -14,6 +14,7 @@ export class ApiClientError extends Error {
     public readonly code: string,
     message: string,
     public readonly status: number,
+    public readonly details?: Array<{ field?: string; issue?: string }>,
   ) {
     super(message);
   }
@@ -100,7 +101,8 @@ export async function apiRequest<T>(
   if (!res.ok || !json?.success) {
     const code = json?.error?.code || 'INTERNAL_ERROR';
     const message = json?.error?.message || json?.message || 'Request failed';
-    throw new ApiClientError(code, message, res.status);
+    const details = Array.isArray(json?.error?.details) ? json.error.details : undefined;
+    throw new ApiClientError(code, message, res.status, details);
   }
 
   return json.data as T;

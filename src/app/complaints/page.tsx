@@ -219,6 +219,10 @@ export default function ComplaintsAndFeedbackPage() {
                     className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm"
                   >
                     <option value="ORDER">Order / Delivery</option>
+                    <option value="LISTING">Marketplace Listing</option>
+                    <option value="TRANSPORT">Transport Service</option>
+                    <option value="PRICE">Pricing / Payment</option>
+                    <option value="USER">User / Account</option>
                     <option value="SUPPORT">Platform Service</option>
                     <option value="TECHNICAL">General / Website Issue</option>
                   </select>

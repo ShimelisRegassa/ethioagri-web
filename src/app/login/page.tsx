@@ -53,6 +53,10 @@ export default function LoginPage() {
       if (err instanceof ApiClientError) {
         if (err.code === 'MFA_REQUIRED') {
           setMfaRequired(true);
+          const devIssue = err.details?.find((d) => d.issue?.startsWith('devMfa:'))?.issue;
+          if (devIssue) {
+            setInfoMsg(`MFA Code: ${devIssue.replace('devMfa:', '')}`);
+          }
         }
         setErrorMsg(err.code === 'NETWORK_ERROR' ? t.common.networkError : trError(err.code));
       } else {
@@ -152,12 +156,12 @@ export default function LoginPage() {
         </p>
 
         {errorMsg && (
-          <div className="mt-4 rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm font-medium text-rose-800">
+          <div role="alert" className="mt-4 rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm font-medium text-rose-800">
             {errorMsg}
           </div>
         )}
         {infoMsg && (
-          <div className="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm font-medium text-emerald-800">
+          <div role="status" className="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm font-medium text-emerald-800">
             {infoMsg}
           </div>
         )}
@@ -165,8 +169,9 @@ export default function LoginPage() {
         {mode === 'login' && (
           <form onSubmit={handleLogin} className="mt-5 space-y-4">
             <div>
-              <label className="block text-sm font-semibold text-slate-700">{t.auth.identifierLabel}</label>
+              <label htmlFor="login-identifier" className="block text-sm font-semibold text-slate-700">{t.auth.identifierLabel}</label>
               <input
+                id="login-identifier"
                 type="text"
                 required
                 autoComplete="username"
@@ -178,9 +183,10 @@ export default function LoginPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-slate-700">{t.auth.passwordLabel}</label>
+              <label htmlFor="login-password" className="block text-sm font-semibold text-slate-700">{t.auth.passwordLabel}</label>
               <div className="relative mt-1">
                 <input
+                  id="login-password"
                   type={showPass ? 'text' : 'password'}
                   required
                   autoComplete="current-password"
@@ -201,8 +207,9 @@ export default function LoginPage() {
 
             {mfaRequired && (
               <div>
-                <label className="block text-sm font-semibold text-amber-800">{t.portals.mfaPromptTitle}</label>
+                <label htmlFor="login-mfa-code" className="block text-sm font-semibold text-amber-800">{t.portals.mfaPromptTitle}</label>
                 <input
+                  id="login-mfa-code"
                   type="text"
                   required
                   value={mfaCode}

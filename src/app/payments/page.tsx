@@ -8,6 +8,7 @@ import { apiRequest } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { AuthorizedAsset } from '@/components/AuthorizedAsset';
 import { StatusBadge } from '@/components/StatusBadge';
+import { WorkspaceGuard } from '@/components/WorkspaceGuard';
 
 interface UnifiedPaymentRow {
   id: string;
@@ -81,6 +82,7 @@ export default function SharedPaymentHistoryPage() {
   }
 
   return (
+    <WorkspaceGuard>
     <div className="mx-auto max-w-5xl space-y-4">
       <div className="rounded-xl border border-emerald-100 bg-white p-4 shadow-sm">
         <h1 className="flex items-center gap-2 text-xl font-bold text-slate-900">
@@ -183,5 +185,6 @@ export default function SharedPaymentHistoryPage() {
         </div>
       )}
     </div>
+    </WorkspaceGuard>
   );
 }

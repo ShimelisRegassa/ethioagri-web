@@ -26,7 +26,7 @@ type SettingsActionKey = 'language' | 'notifications' | 'password' | 'phone' | '
 
 export default function SettingsPage() {
   const { t, lang, setLang, trError } = useI18n();
-  const { user, setSession, refreshUser } = useAuth();
+  const { user, setSession, refreshUser, logout } = useAuth();
 
   const [activeAction, setActiveAction] = useState<SettingsActionKey>('language');
   const [notifPrefs, setNotifPrefs] = useState<NotifPrefs>({ inApp: true, sms: false, email: false });
@@ -262,23 +262,35 @@ export default function SettingsPage() {
                 <h2 className="text-lg font-bold text-slate-900">{t.profile.changePasswordTitle}</h2>
               </div>
               <div className="space-y-3">
-                <input
-                  type="password"
-                  required
-                  value={currentPassword}
-                  onChange={(e) => setCurrentPassword(e.target.value)}
-                  placeholder={t.profile.currentPasswordLabel}
-                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
-                />
-                <input
-                  type="password"
-                  required
-                  minLength={8}
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
-                  placeholder={t.auth.newPasswordLabel}
-                  className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
-                />
+                <div>
+                  <label htmlFor="settings-current-password" className="mb-1 block text-xs font-semibold text-slate-700">
+                    {t.profile.currentPasswordLabel}
+                  </label>
+                  <input
+                    id="settings-current-password"
+                    type="password"
+                    required
+                    value={currentPassword}
+                    onChange={(e) => setCurrentPassword(e.target.value)}
+                    placeholder={t.profile.currentPasswordLabel}
+                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="settings-new-password" className="mb-1 block text-xs font-semibold text-slate-700">
+                    {t.auth.newPasswordLabel}
+                  </label>
+                  <input
+                    id="settings-new-password"
+                    type="password"
+                    required
+                    minLength={8}
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    placeholder={t.auth.newPasswordLabel}
+                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                  />
+                </div>
               </div>
               <button type="submit" className="rounded-xl bg-brand-600 px-6 py-2.5 text-sm font-bold text-white hover:bg-brand-700">
                 {t.profile.changePasswordBtn}
@@ -299,15 +311,21 @@ export default function SettingsPage() {
                   <span>{t.common.verified}</span>
                 </p>
               ) : (
-                <form onSubmit={handleVerifyPhone} className="flex gap-2">
-                  <input
-                    type="text"
-                    required
-                    placeholder={t.profile.otpPlaceholder}
-                    value={otpCode}
-                    onChange={(e) => setOtpCode(e.target.value)}
-                    className="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
-                  />
+                <form onSubmit={handleVerifyPhone} className="flex flex-col gap-2 sm:flex-row sm:items-end">
+                  <div className="flex-1">
+                    <label htmlFor="settings-phone-otp" className="mb-1 block text-xs font-semibold text-slate-700">
+                      {t.profile.otpPlaceholder}
+                    </label>
+                    <input
+                      id="settings-phone-otp"
+                      type="text"
+                      required
+                      placeholder={t.profile.otpPlaceholder}
+                      value={otpCode}
+                      onChange={(e) => setOtpCode(e.target.value)}
+                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                    />
+                  </div>
                   <button type="submit" className="rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-bold text-white">
                     {t.profile.verifyPhoneBtn}
                   </button>
@@ -339,6 +357,23 @@ export default function SettingsPage() {
                   {t.profile.enableMfaBtn}
                 </button>
               )}
+              <div className="border-t border-slate-100 pt-4">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    setMsg(null);
+                    try {
+                      await apiRequest('/auth/logout-all', { method: 'POST' });
+                      await logout();
+                    } catch (err) {
+                      setMsg({ type: 'err', text: err instanceof ApiClientError ? trError(err.code) : t.common.networkError });
+                    }
+                  }}
+                  className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100"
+                >
+                  Log out from all devices
+                </button>
+              </div>
             </div>
           )}
         </div>
