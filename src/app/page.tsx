@@ -462,7 +462,7 @@ export default function HomePage() {
                 <Icon className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <h2 className="text-sm font-extrabold text-slate-900 group-hover:text-brand-800">{title}</h2>
+                <h2 className="min-h-[2.5rem] text-sm font-extrabold leading-5 text-slate-900 group-hover:text-brand-800">{title}</h2>
                 <p className="mt-0.5 text-xs text-slate-600 line-clamp-2">{desc}</p>
               </div>
             </Link>
@@ -573,11 +573,11 @@ export default function HomePage() {
                     {Number(item.price_per_unit).toLocaleString()} {t.common.etb}{' '}
                     <span className="text-xs font-normal text-slate-500">/ {tr(t.units as Record<string, string>, item.unit)}</span>
                   </p>
-                  <div className="mt-1 flex items-center justify-between text-xs text-slate-600">
+                  <div className="mt-1 flex min-h-[2rem] items-start justify-between gap-2 text-xs text-slate-600">
                     <span>
                       {t.marketplace.availableStock}: {item.available_quantity} {tr(t.units as Record<string, string>, item.unit)}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-slate-500">
+                    <span className="inline-flex shrink-0 items-center gap-1 text-slate-500">
                       <span className="truncate max-w-[90px]">{item.seller_name}</span>
                       {item.seller_verified && <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" aria-label={t.common.verified} />}
                     </span>
@@ -608,9 +608,9 @@ export default function HomePage() {
         <div className="grid gap-5 lg:grid-cols-3">
           <div className="rounded-2xl bg-gradient-to-br from-brand-900 to-brand-700 p-5 text-white flex flex-col justify-between shadow-sm">
             <div>
-              <div className="flex items-center justify-between gap-2 text-xs text-emerald-200">
+              <div className="flex min-h-[1.5rem] items-center justify-between gap-2 text-xs text-emerald-200">
                 <span className="font-bold uppercase tracking-wider">{t.home.livePriceSpotlight}</span>
-                <span className="rounded bg-white/15 px-2 py-0.5 text-[11px]">{t.common.sampleDataBadge}</span>
+                <span className="shrink-0 rounded bg-white/15 px-2 py-0.5 text-[11px]">{t.common.sampleDataBadge}</span>
               </div>
               {spotlightPrice ? (
                 <div className="mt-4 space-y-2">
@@ -657,7 +657,7 @@ export default function HomePage() {
           </div>
 
           <div className="rounded-2xl border border-emerald-100 bg-slate-50/70 p-5 space-y-3">
-            <h3 className="text-sm font-bold text-slate-900">{t.services.retail} ({t.common.etb})</h3>
+            <h3 className="flex min-h-[1.5rem] items-center text-sm font-bold text-slate-900">{t.services.retail}</h3>
             {topChartPrices.length === 0 ? (
               <p className="text-xs text-slate-500">{t.common.loading}</p>
             ) : (
@@ -682,12 +682,12 @@ export default function HomePage() {
 
           <div className="rounded-2xl border border-emerald-100 bg-gradient-to-br from-emerald-50 to-white p-5 flex flex-col justify-between space-y-3">
             <div>
-              <div className="flex items-center justify-between text-xs font-bold text-brand-800">
+              <div className="flex min-h-[1.5rem] items-center justify-between text-xs font-bold text-brand-800">
                 <span className="flex items-center gap-1.5">
                   <CloudSun className="h-4 w-4 text-amber-600" />
                   <span>{t.home.weatherSnapshotTitle}</span>
                 </span>
-                <span className="text-[11px] font-medium text-slate-500">{weather.length} {t.home.metricMarkets}</span>
+                <span className="shrink-0 text-[11px] font-medium text-slate-500">{weather.length} {t.home.metricMarkets}</span>
               </div>
               {spotlightWeather ? (
                 <div className="mt-3 space-y-2">
@@ -892,12 +892,12 @@ export default function HomePage() {
         <section className="grid gap-6 lg:grid-cols-2">
           {consultants.length > 0 && (
             <div className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="flex min-h-[2.5rem] items-center justify-between gap-2">
                 <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
-                  <Award className="h-5 w-5 text-brand-700" />
+                  <Award className="h-5 w-5 shrink-0 text-brand-700" />
                   <span>{t.home.consultantsTitle}</span>
                 </h2>
-                <Link href="/services?tab=experts" className="text-xs font-bold text-brand-700 hover:underline">
+                <Link href="/services?tab=experts" className="shrink-0 whitespace-nowrap text-xs font-bold text-brand-700 hover:underline">
                   {t.services.tabExperts} →
                 </Link>
               </div>
@@ -921,12 +921,12 @@ export default function HomePage() {
 
           {cooperatives.length > 0 && (
             <div className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="flex min-h-[2.5rem] items-center justify-between gap-2">
                 <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
-                  <Building2 className="h-5 w-5 text-brand-700" />
+                  <Building2 className="h-5 w-5 shrink-0 text-brand-700" />
                   <span>{t.home.cooperativesTitle}</span>
                 </h2>
-                <Link href="/services?tab=cooperatives" className="text-xs font-bold text-brand-700 hover:underline">
+                <Link href="/services?tab=cooperatives" className="shrink-0 whitespace-nowrap text-xs font-bold text-brand-700 hover:underline">
                   {t.services.tabCooperatives} →
                 </Link>
               </div>
@@ -950,9 +950,9 @@ export default function HomePage() {
       {/* 7. Stakeholder Ecosystem & Safeguards */}
       <section className="grid gap-6 lg:grid-cols-12">
         <div className="lg:col-span-7 rounded-3xl border border-emerald-100 bg-white p-6 sm:p-7 shadow-sm space-y-4">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex min-h-[2.5rem] items-center justify-between gap-2">
             <h2 className="text-lg font-extrabold text-slate-900">{t.home.aboutPlatformTitle}</h2>
-            <Link href="/register" className="text-xs font-bold text-brand-700 hover:underline">
+            <Link href="/register" className="shrink-0 whitespace-nowrap text-xs font-bold text-brand-700 hover:underline">
               {t.home.ctaRegister} →
             </Link>
           </div>
@@ -981,7 +981,9 @@ export default function HomePage() {
             <ShieldCheck className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="font-extrabold text-base">{t.home.pilotSafeguardTitle}</h2>
+            <div className="flex min-h-[2.5rem] items-center">
+              <h2 className="font-extrabold text-base">{t.home.pilotSafeguardTitle}</h2>
+            </div>
             <p className="mt-1.5 leading-relaxed text-xs sm:text-sm text-amber-900/90">{t.home.pilotSafeguardBody}</p>
           </div>
         </div>
