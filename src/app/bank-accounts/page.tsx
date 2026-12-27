@@ -342,12 +342,12 @@ export default function BankAccountsPage() {
             return (
               <div
                 key={acc.id}
-                className={`rounded-2xl border p-5 shadow-sm transition ${
+                className={`flex h-full flex-col justify-between rounded-2xl border p-5 shadow-sm transition ${
                   acc.is_default ? 'border-brand-400 bg-emerald-50/40' : 'border-slate-200 bg-white'
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <h3 className="font-bold text-slate-900">{acc.bank_name}</h3>
                       {acc.is_default && (
@@ -364,8 +364,8 @@ export default function BankAccountsPage() {
                         {acc.is_active ? t.profile.activeBadge : t.profile.pausedBadge}
                       </span>
                     </div>
-                    <p className="mt-1 text-sm font-medium text-slate-700">{acc.account_holder_name}</p>
-                    <p className="mt-1 font-mono text-sm font-bold text-brand-900">{acc.masked_account_number}</p>
+                    <p className="mt-1 text-sm font-medium text-slate-700 break-words">{acc.account_holder_name}</p>
+                    <p className="mt-1 font-mono text-sm font-bold text-brand-900 break-all">{acc.masked_account_number}</p>
                     <p className="mt-1 text-xs text-slate-500">
                       {acc.account_type} · {acc.verification_status}
                     </p>

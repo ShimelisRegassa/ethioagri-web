@@ -23,7 +23,7 @@ export function InlineFeedback({
   return (
     <div
       role={isOk ? 'status' : 'alert'}
-      className={`mt-2 inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold ${
+      className={`mt-2 flex w-full items-start gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold ${
         isOk
           ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
           : 'border-rose-200 bg-rose-50 text-rose-800'

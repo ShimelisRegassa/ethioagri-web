@@ -147,7 +147,7 @@ export default function LoginPage() {
 
         {/* Compact Modern White Sign In Card */}
         <div className="lg:col-span-7 flex flex-col items-center lg:items-end space-y-3">
-          <div className="w-full max-w-md rounded-2xl border border-emerald-100 bg-white/98 p-5 sm:p-6 shadow-2xl backdrop-blur-sm">
+          <div className="w-full max-w-md rounded-2xl border border-emerald-100 bg-white/[0.98] p-5 sm:p-6 shadow-2xl backdrop-blur-sm">
         <h1 className="text-2xl font-bold text-slate-900">
           {mode === 'login' ? t.auth.loginTitle : mode === 'forgot' ? t.auth.forgotTitle : t.auth.resetTitle}
         </h1>
@@ -197,7 +197,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPass((v) => !v)}
-                  className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-700"
+                  className="min-h-0 absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700"
                   aria-label="Toggle password visibility"
                 >
                   {showPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}

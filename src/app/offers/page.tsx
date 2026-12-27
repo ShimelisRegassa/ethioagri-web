@@ -19,7 +19,7 @@ export default function OffersRedirectPage() {
       <ShoppingBag className="mx-auto h-10 w-10 text-brand-700" />
       <h1 className="text-xl font-bold text-slate-900">{t.orders.title}</h1>
       <p className="text-sm text-slate-600">{t.marketplace.subtitle}</p>
-      <div className="flex justify-center gap-3">
+      <div className="flex flex-wrap justify-center gap-3">
         <Link href="/marketplace" className="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2 text-xs font-bold text-white">
           <span>{t.nav.marketplace}</span>
           <ArrowRight className="h-3.5 w-3.5" />

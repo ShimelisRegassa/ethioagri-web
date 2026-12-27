@@ -148,8 +148,8 @@ export default function SettingsPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <div className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-start gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-brand-700 border border-emerald-100">
+        <div className="flex min-w-0 flex-1 items-start gap-3">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-brand-700 border border-emerald-100">
             <Settings className="h-5 w-5" />
           </div>
           <div>
@@ -239,17 +239,17 @@ export default function SettingsPage() {
                 <h2 className="text-lg font-bold text-slate-900">{t.profile.notifPrefsTitle}</h2>
               </div>
               <div className="space-y-3">
-                <label className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3.5 text-sm font-semibold text-slate-800 cursor-pointer">
+                <label className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3.5 text-sm font-semibold text-slate-800 cursor-pointer">
                   <span>{t.profile.inAppNotifs}</span>
-                  <input type="checkbox" checked={notifPrefs.inApp} onChange={() => handleTogglePref('inApp')} className="h-4 w-4 accent-brand-600" />
+                  <input type="checkbox" checked={notifPrefs.inApp} onChange={() => handleTogglePref('inApp')} className="h-4 w-4 shrink-0 accent-brand-600" />
                 </label>
-                <label className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3.5 text-sm font-semibold text-slate-800 cursor-pointer">
+                <label className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3.5 text-sm font-semibold text-slate-800 cursor-pointer">
                   <span>{t.profile.smsNotifs}</span>
-                  <input type="checkbox" checked={notifPrefs.sms} onChange={() => handleTogglePref('sms')} className="h-4 w-4 accent-brand-600" />
+                  <input type="checkbox" checked={notifPrefs.sms} onChange={() => handleTogglePref('sms')} className="h-4 w-4 shrink-0 accent-brand-600" />
                 </label>
-                <label className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3.5 text-sm font-semibold text-slate-800 cursor-pointer">
+                <label className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3.5 text-sm font-semibold text-slate-800 cursor-pointer">
                   <span>{t.profile.emailNotifs}</span>
-                  <input type="checkbox" checked={notifPrefs.email} onChange={() => handleTogglePref('email')} className="h-4 w-4 accent-brand-600" />
+                  <input type="checkbox" checked={notifPrefs.email} onChange={() => handleTogglePref('email')} className="h-4 w-4 shrink-0 accent-brand-600" />
                 </label>
               </div>
             </div>

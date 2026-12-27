@@ -350,8 +350,8 @@ export default function FarmsPage() {
               className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="flex flex-col justify-between">
               <label className="block text-xs font-semibold text-slate-600">{t.farms.landSize}</label>
               <input
                 type="number"
@@ -360,15 +360,15 @@ export default function FarmsPage() {
                 required
                 value={farmForm.landSizeHectares}
                 onChange={(e) => setFarmForm({ ...farmForm, landSizeHectares: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1 w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm"
               />
             </div>
-            <div>
+            <div className="flex flex-col justify-between">
               <label className="block text-xs font-semibold text-slate-600">{t.farms.soilType}</label>
               <select
                 value={farmForm.soilType}
                 onChange={(e) => setFarmForm({ ...farmForm, soilType: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                className="mt-1 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
               >
                 {SOIL_TYPES.map((s) => (
                   <option key={s} value={s}>
@@ -409,14 +409,14 @@ export default function FarmsPage() {
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <h3 className="flex items-center gap-1.5 font-bold text-slate-900">
-                        <Sprout className="h-4 w-4 text-brand-700" />
-                        <span>{f.farm_name}</span>
+                        <Sprout className="h-4 w-4 shrink-0 text-brand-700" />
+                        <span className="truncate">{f.farm_name}</span>
                       </h3>
-                      <p className="text-xs text-slate-600">{f.location}</p>
+                      <p className="text-xs text-slate-600 truncate">{f.location}</p>
                     </div>
-                    <div className="flex items-center gap-1">
+                    <div className="flex shrink-0 items-center gap-1">
                       <button
                         type="button"
                         onClick={(e) => {
@@ -457,10 +457,10 @@ export default function FarmsPage() {
                       className="mt-3 rounded-lg border border-emerald-200 bg-white p-2.5 space-y-2 text-xs"
                     >
                       <div className="grid gap-2 sm:grid-cols-2">
-                        <input type="text" value={editFarmDraft.farmName} onChange={(e) => setEditFarmDraft((d) => ({ ...d, farmName: e.target.value }))} placeholder={t.farms.farmName} className="rounded border border-slate-300 px-2 py-1" />
-                        <input type="text" value={editFarmDraft.location} onChange={(e) => setEditFarmDraft((d) => ({ ...d, location: e.target.value }))} placeholder={t.farms.location} className="rounded border border-slate-300 px-2 py-1" />
-                        <input type="number" min="0.1" step="0.1" value={editFarmDraft.landSizeHectares} onChange={(e) => setEditFarmDraft((d) => ({ ...d, landSizeHectares: e.target.value }))} placeholder={t.farms.landSize} className="rounded border border-slate-300 px-2 py-1" />
-                        <label className="flex items-center gap-1.5 text-slate-700">
+                        <input type="text" value={editFarmDraft.farmName} onChange={(e) => setEditFarmDraft((d) => ({ ...d, farmName: e.target.value }))} placeholder={t.farms.farmName} className="w-full min-w-0 rounded border border-slate-300 px-2 py-1" />
+                        <input type="text" value={editFarmDraft.location} onChange={(e) => setEditFarmDraft((d) => ({ ...d, location: e.target.value }))} placeholder={t.farms.location} className="w-full min-w-0 rounded border border-slate-300 px-2 py-1" />
+                        <input type="number" min="0.1" step="0.1" value={editFarmDraft.landSizeHectares} onChange={(e) => setEditFarmDraft((d) => ({ ...d, landSizeHectares: e.target.value }))} placeholder={t.farms.landSize} className="w-full min-w-0 rounded border border-slate-300 px-2 py-1" />
+                        <label className="sm:col-span-2 flex items-center gap-1.5 text-slate-700">
                           <input type="checkbox" checked={editFarmDraft.irrigationAvailable} onChange={(e) => setEditFarmDraft((d) => ({ ...d, irrigationAvailable: e.target.checked }))} />
                           <span>{t.farms.irrigationAvailable}</span>
                         </label>
@@ -514,14 +514,14 @@ export default function FarmsPage() {
               <div className="rounded-xl border border-emerald-100 bg-white p-4 shadow-sm space-y-3">
                 <h3 className="font-bold text-slate-900">{t.farms.cropsOnFarm}</h3>
                 {farmCrops.map((fc) => (
-                  <div key={fc.id} className="flex items-center justify-between gap-2 rounded-lg border border-slate-100 bg-slate-50 p-2.5 text-xs">
-                    <div>
+                  <div key={fc.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-100 bg-slate-50 p-2.5 text-xs">
+                    <div className="min-w-0 flex-1">
                       <p className="font-bold text-slate-900">{tr(t.crops as Record<string, string>, fc.crop_code)}</p>
                       <p className="text-slate-600">
                         {fc.cultivated_area} {t.common.hectares} · {fc.planting_date?.slice(0, 10)}
                       </p>
                     </div>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex flex-wrap shrink-0 items-center gap-1.5">
                       <StatusBadge status={fc.status} />
                       {fc.status !== 'HARVESTED' && (
                         <button
@@ -564,13 +564,13 @@ export default function FarmsPage() {
                       </option>
                     ))}
                   </select>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <input
                       type="date"
                       required
                       value={cropForm.plantingDate}
                       onChange={(e) => setCropForm({ ...cropForm, plantingDate: e.target.value })}
-                      className="rounded-lg border border-slate-300 px-2 py-1.5 text-xs"
+                      className="w-full min-w-0 rounded-lg border border-slate-300 px-2 py-1.5 text-xs"
                     />
                     <input
                       type="number"
@@ -580,7 +580,7 @@ export default function FarmsPage() {
                       placeholder={t.farms.cultivatedArea}
                       value={cropForm.cultivatedArea}
                       onChange={(e) => setCropForm({ ...cropForm, cultivatedArea: e.target.value })}
-                      className="rounded-lg border border-slate-300 px-2 py-1.5 text-xs"
+                      className="w-full min-w-0 rounded-lg border border-slate-300 px-2 py-1.5 text-xs"
                     />
                   </div>
                   <button type="submit" className="w-full rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-bold text-white">
@@ -598,12 +598,12 @@ export default function FarmsPage() {
                   </span>
                 </div>
                 {expenses.map((ex) => (
-                  <div key={ex.id} className="flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50 p-2.5 text-xs">
-                    <div>
+                  <div key={ex.id} className="flex items-center justify-between gap-2 rounded-lg border border-slate-100 bg-slate-50 p-2.5 text-xs">
+                    <div className="min-w-0 flex-1">
                       <p className="font-bold text-slate-900">{tr(t.inputCategories as Record<string, string>, ex.category, ex.category)}</p>
-                      <p className="text-slate-500">{ex.description || ex.expense_date?.slice(0, 10)}</p>
+                      <p className="text-slate-500 break-words">{ex.description || ex.expense_date?.slice(0, 10)}</p>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex shrink-0 items-center gap-2">
                       <span className="font-bold text-slate-900">{Number(ex.amount).toLocaleString()} {t.common.etb}</span>
                       <button
                         type="button"
@@ -625,7 +625,7 @@ export default function FarmsPage() {
                     <select
                       value={expenseForm.category}
                       onChange={(e) => setExpenseForm({ ...expenseForm, category: e.target.value })}
-                      className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs"
+                      className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs"
                     >
                       <option value="SEEDS">{t.inputCategories.SEEDS}</option>
                       <option value="FERTILIZER">{t.inputCategories.FERTILIZER}</option>
@@ -639,7 +639,7 @@ export default function FarmsPage() {
                       placeholder={t.farms.expenseAmount}
                       value={expenseForm.amount}
                       onChange={(e) => setExpenseForm({ ...expenseForm, amount: e.target.value })}
-                      className="rounded-lg border border-slate-300 px-2 py-1.5 text-xs"
+                      className="w-full min-w-0 rounded-lg border border-slate-300 px-2 py-1.5 text-xs"
                     />
                   </div>
                   <input
@@ -665,19 +665,19 @@ export default function FarmsPage() {
         <div className="grid gap-6 lg:grid-cols-3">
           <form onSubmit={handleAddLivestock} className="space-y-3 rounded-xl border border-slate-100 bg-slate-50 p-4">
             <div className="grid grid-cols-2 gap-2">
-              <div>
+              <div className="flex flex-col justify-between">
                 <label className="block text-xs font-semibold text-slate-600">{t.farms.animalType}</label>
                 <select
                   value={livestockForm.animalType}
                   onChange={(e) => setLivestockForm({ ...livestockForm, animalType: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs"
+                  className="mt-1 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs"
                 >
                   {(['CATTLE', 'SHEEP', 'GOAT', 'POULTRY', 'BEEHIVES', 'EQUINE', 'OTHER'] as const).map((a) => (
                     <option key={a} value={a}>{tr(t.animalTypes as Record<string, string>, a)}</option>
                   ))}
                 </select>
               </div>
-              <div>
+              <div className="flex flex-col justify-between">
                 <label className="block text-xs font-semibold text-slate-600">{t.farms.headCount}</label>
                 <input
                   type="number"
@@ -685,7 +685,7 @@ export default function FarmsPage() {
                   required
                   value={livestockForm.headCount}
                   onChange={(e) => setLivestockForm({ ...livestockForm, headCount: e.target.value })}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs"
+                  className="mt-1 w-full min-w-0 rounded-lg border border-slate-300 px-2.5 py-2 text-xs"
                 />
               </div>
             </div>
@@ -695,12 +695,12 @@ export default function FarmsPage() {
                 placeholder={t.farms.breed}
                 value={livestockForm.breed}
                 onChange={(e) => setLivestockForm({ ...livestockForm, breed: e.target.value })}
-                className="rounded-lg border border-slate-300 px-2.5 py-2 text-xs"
+                className="w-full min-w-0 rounded-lg border border-slate-300 px-2.5 py-2 text-xs"
               />
               <select
                 value={livestockForm.healthStatus}
                 onChange={(e) => setLivestockForm({ ...livestockForm, healthStatus: e.target.value })}
-                className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs"
+                className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs"
               >
                 {(['HEALTHY', 'VACCINATED', 'NEEDS_CARE', 'UNDER_TREATMENT'] as const).map((hs) => (
                   <option key={hs} value={hs}>{tr(t.statuses as Record<string, string>, hs)}</option>
@@ -718,7 +718,7 @@ export default function FarmsPage() {
             ) : (
               livestock.map((ls) => (
                 <div key={ls.id} className="rounded-xl border border-emerald-100 bg-slate-50/70 p-4 text-xs space-y-1.5">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <strong className="text-sm text-slate-900">
                       {tr(t.animalTypes as Record<string, string>, ls.animal_type)} ({ls.head_count})
                     </strong>

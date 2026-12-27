@@ -248,7 +248,7 @@ export default function CareersPage() {
 
       {feedback && (
         <div
-          className={`sticky top-20 z-30 rounded-xl border p-3 text-sm font-medium shadow-md ${
+          className={`sticky top-20 z-20 rounded-xl border p-3 text-sm font-medium shadow-md ${
             feedback.type === 'ok' ? 'border-emerald-200 bg-emerald-50 text-emerald-900' : 'border-rose-200 bg-rose-50 text-rose-800'
           }`}
         >
@@ -418,7 +418,7 @@ export default function CareersPage() {
                 }`}
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-white shadow-xs">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-white shadow-sm">
                     <CloudUpload className="h-4 w-4" />
                   </div>
                   <div className="min-w-0">
@@ -426,7 +426,7 @@ export default function CareersPage() {
                     <p className="text-[11px] text-slate-500">PDF, DOC, DOCX, JPG, PNG · Max 5 MB per file</p>
                   </div>
                 </div>
-                <label className="cursor-pointer inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-emerald-600 bg-white px-3.5 py-2 text-xs font-bold text-emerald-800 shadow-xs hover:bg-emerald-50">
+                <label className="cursor-pointer inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-emerald-600 bg-white px-3.5 py-2 text-xs font-bold text-emerald-800 shadow-sm hover:bg-emerald-50">
                   <FolderOpen className="h-3.5 w-3.5" />
                   <span>{uploadingDoc ? t.common.uploading : t.careers.uploadCvBtn}</span>
                   <input
@@ -534,7 +534,7 @@ export default function CareersPage() {
       {/* Search & Employment Type Filters */}
       <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm">
         <div className="relative flex-1 min-w-[200px]">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
           <input
             type="text"
             placeholder={t.careers.filterSearchPlaceholder}
@@ -642,8 +642,8 @@ export default function CareersPage() {
 
             {trackResult && (
               <div className="mt-2 rounded-xl border border-emerald-200 bg-emerald-50/50 p-3 text-xs space-y-1.5">
-                <div className="flex items-center justify-between gap-2">
-                  <strong className="text-slate-900">{trackResult.application.vacancy_title}</strong>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <strong className="min-w-0 text-slate-900">{trackResult.application.vacancy_title}</strong>
                   <StatusBadge status={trackResult.application.status} />
                 </div>
                 <p className="font-mono text-[11px] text-slate-600">{trackResult.application.application_ref}</p>
@@ -688,8 +688,8 @@ export default function CareersPage() {
               ) : (
                 myApps.map((a) => (
                   <div key={a.id} className="rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <strong className="text-slate-900">{a.vacancy_title}</strong>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <strong className="min-w-0 text-slate-900">{a.vacancy_title}</strong>
                       <StatusBadge status={a.status} />
                     </div>
                     <p className="text-slate-500">

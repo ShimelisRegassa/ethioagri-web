@@ -167,13 +167,13 @@ export default function MyListingsPage() {
               className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
-          <div className="grid grid-cols-2 gap-2">
-            <div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div className="flex flex-col justify-between">
               <label className="block text-xs font-semibold text-slate-600">{t.marketplace.category}</label>
               <select
                 value={form.categoryId}
                 onChange={(e) => setForm({ ...form, categoryId: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm"
+                className="mt-1 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm"
               >
                 {categories.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -182,12 +182,12 @@ export default function MyListingsPage() {
                 ))}
               </select>
             </div>
-            <div>
+            <div className="flex flex-col justify-between">
               <label className="block text-xs font-semibold text-slate-600">{t.marketplace.cropOptional}</label>
               <select
                 value={form.cropCode}
                 onChange={(e) => setForm({ ...form, cropCode: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm"
+                className="mt-1 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm"
               >
                 <option value="">—</option>
                 {CROPS.map((c) => (
@@ -198,8 +198,8 @@ export default function MyListingsPage() {
               </select>
             </div>
           </div>
-          <div className="grid grid-cols-3 gap-2">
-            <div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div className="flex flex-col justify-between">
               <label className="block text-xs font-semibold text-slate-600">{t.marketplace.quantity}</label>
               <input
                 type="number"
@@ -208,15 +208,15 @@ export default function MyListingsPage() {
                 required
                 value={form.quantity}
                 onChange={(e) => setForm({ ...form, quantity: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm"
+                className="mt-1 w-full min-w-0 rounded-lg border border-slate-300 px-2.5 py-2 text-sm"
               />
             </div>
-            <div>
+            <div className="flex flex-col justify-between">
               <label className="block text-xs font-semibold text-slate-600">{t.marketplace.unit}</label>
               <select
                 value={form.unit}
                 onChange={(e) => setForm({ ...form, unit: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm"
+                className="mt-1 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm"
               >
                 {(['kg', 'quintal', 'ton', 'piece', 'liter'] as const).map((u) => (
                   <option key={u} value={u}>
@@ -225,7 +225,7 @@ export default function MyListingsPage() {
                 ))}
               </select>
             </div>
-            <div>
+            <div className="flex flex-col justify-between">
               <label className="block text-xs font-semibold text-slate-600">{t.marketplace.pricePerUnit}</label>
               <input
                 type="number"
@@ -234,7 +234,7 @@ export default function MyListingsPage() {
                 required
                 value={form.pricePerUnit}
                 onChange={(e) => setForm({ ...form, pricePerUnit: e.target.value })}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm"
+                className="mt-1 w-full min-w-0 rounded-lg border border-slate-300 px-2.5 py-2 text-sm"
               />
             </div>
           </div>
@@ -313,8 +313,8 @@ export default function MyListingsPage() {
             <div className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500">{t.common.noData}</div>
           ) : (
             listings.map((item) => (
-              <div key={item.id} className="rounded-xl border border-emerald-100 bg-white p-4 shadow-sm flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div>
+              <div key={item.id} className="rounded-xl border border-emerald-100 bg-white p-4 shadow-sm flex flex-wrap flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="font-bold text-slate-900">{item.product_name}</h3>
                     <StatusBadge status={item.status} />

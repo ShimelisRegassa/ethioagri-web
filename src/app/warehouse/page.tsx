@@ -233,14 +233,14 @@ function WarehousePortalContent() {
         {/* Add Facility */}
         <form onSubmit={handleAddWarehouse} className="rounded-xl border border-emerald-100 bg-white p-5 shadow-sm space-y-3">
           <h2 className="text-base font-bold text-slate-900">{t.services.facilityName}</h2>
-          <div className="grid gap-3 sm:grid-cols-5">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <input
               type="text"
               required
               value={whForm.facilityName}
               onChange={(e) => setWhForm((p) => ({ ...p, facilityName: e.target.value }))}
               placeholder="e.g. Adama Grain Silo"
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
             <input
               type="text"
@@ -248,7 +248,7 @@ function WarehousePortalContent() {
               value={whForm.location}
               onChange={(e) => setWhForm((p) => ({ ...p, location: e.target.value }))}
               placeholder={t.farms.region}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
             <input
               type="number"
@@ -257,7 +257,7 @@ function WarehousePortalContent() {
               value={whForm.totalCapacityTons}
               onChange={(e) => setWhForm((p) => ({ ...p, totalCapacityTons: e.target.value }))}
               placeholder="Capacity (tons)"
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
             <input
               type="number"
@@ -266,14 +266,14 @@ function WarehousePortalContent() {
               value={whForm.feePerTonMonthEtb}
               onChange={(e) => setWhForm((p) => ({ ...p, feePerTonMonthEtb: e.target.value }))}
               placeholder={t.services.feePerTonMonth}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
             <input
               type="text"
               value={whForm.supportedProducts}
               onChange={(e) => setWhForm((p) => ({ ...p, supportedProducts: e.target.value }))}
               placeholder="Cereals, Pulses"
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -551,11 +551,11 @@ function WarehousePortalContent() {
         <section className="rounded-xl border border-emerald-100 bg-white p-5 shadow-sm space-y-4">
           <h2 className="text-lg font-bold text-slate-900">{t.portals.storedLotsTitle}</h2>
           {warehouses.length > 0 && (
-            <form onSubmit={handleAddLot} className="grid gap-3 sm:grid-cols-6">
+            <form onSubmit={handleAddLot} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
               <select
                 value={lotForm.warehouseId}
                 onChange={(e) => setLotForm((p) => ({ ...p, warehouseId: e.target.value }))}
-                className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-xs"
               >
                 {warehouses.map((w) => (
                   <option key={w.id} value={w.id}>
@@ -569,7 +569,7 @@ function WarehousePortalContent() {
                 value={lotForm.depositorName}
                 onChange={(e) => setLotForm((p) => ({ ...p, depositorName: e.target.value }))}
                 placeholder="Depositor / Cooperative"
-                className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-xs"
               />
               <input
                 type="text"
@@ -577,7 +577,7 @@ function WarehousePortalContent() {
                 value={lotForm.productName}
                 onChange={(e) => setLotForm((p) => ({ ...p, productName: e.target.value }))}
                 placeholder="White Teff"
-                className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-xs"
               />
               <input
                 type="number"
@@ -587,14 +587,14 @@ function WarehousePortalContent() {
                 value={lotForm.quantityTons}
                 onChange={(e) => setLotForm((p) => ({ ...p, quantityTons: e.target.value }))}
                 placeholder="Tons"
-                className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-xs"
               />
               <input
                 type="text"
                 value={lotForm.conditionNotes}
                 onChange={(e) => setLotForm((p) => ({ ...p, conditionNotes: e.target.value }))}
                 placeholder={t.offers.notePlaceholder}
-                className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-xs"
               />
               <button type="submit" className="rounded-lg bg-brand-600 px-3 py-2 text-xs font-bold text-white hover:bg-brand-700">
                 {t.portals.addLotBtn}

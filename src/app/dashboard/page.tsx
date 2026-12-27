@@ -375,7 +375,7 @@ export default function DashboardPage() {
             </div>
 
             {currentPrice && (
-              <div className="rounded-xl border border-white/25 bg-slate-950/55 p-3.5 backdrop-blur-md min-w-[220px]">
+              <div className="w-full sm:w-auto sm:min-w-[220px] shrink-0 rounded-xl border border-white/25 bg-slate-950/55 p-3.5 backdrop-blur-md">
                 <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-emerald-200">
                   <span>{t.home.livePriceSpotlight}</span>
                   <TrendingUp className="h-3.5 w-3.5 text-amber-300" />
@@ -416,7 +416,7 @@ export default function DashboardPage() {
           {kpis.map((item, idx) => (
             <div
               key={`${item.label}-${idx}`}
-              className={`rounded-xl border bg-white p-4 shadow-sm ${
+              className={`flex flex-col justify-between rounded-xl border bg-white p-4 shadow-sm ${
                 item.accent === 'emerald'
                   ? 'border-emerald-200'
                   : item.accent === 'amber'
@@ -451,9 +451,9 @@ export default function DashboardPage() {
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {weather.slice(0, 4).map((w, idx) => (
               <div key={`${w.region}-${idx}`} className="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3 text-xs space-y-1">
-                <div className="flex items-center justify-between font-bold text-slate-900">
-                  <span>{tr(t.regions as Record<string, string>, w.region)}</span>
-                  <span className="text-amber-800">{w.temp_min}°–{w.temp_max}°C</span>
+                <div className="flex items-center justify-between gap-2 font-bold text-slate-900">
+                  <span className="min-w-0 truncate">{tr(t.regions as Record<string, string>, w.region)}</span>
+                  <span className="shrink-0 text-amber-800">{w.temp_min}°–{w.temp_max}°C</span>
                 </div>
                 <p className="font-semibold text-brand-700">{tr(t.weatherCodes as Record<string, string>, w.condition_code)}</p>
                 <p className="flex items-center gap-1 text-slate-600">
@@ -487,7 +487,7 @@ export default function DashboardPage() {
       {/* Activity Notifications & Relevant Platform Announcements */}
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="rounded-xl border border-emerald-100 bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="flex items-center gap-2 text-base font-bold text-slate-900">
               <Bell className="h-4 w-4 text-emerald-700" />
               {t.dashboard.recentNotifications}

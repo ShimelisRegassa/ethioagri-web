@@ -735,27 +735,27 @@ export default function ProfilePage() {
                   {t.profile.editProfileBtn}
                 </button>
               </div>
-              <dl className="grid grid-cols-2 gap-3 text-xs">
-                <div>
+              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div className="min-w-0">
                   <dt className="text-slate-500">{t.auth.fullNameLabel}</dt>
-                  <dd className="mt-0.5 font-semibold text-slate-900">{user.fullName}</dd>
+                  <dd className="mt-0.5 font-semibold text-slate-900 break-words">{user.fullName}</dd>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <dt className="text-slate-500">{t.profile.emailLabel}</dt>
-                  <dd className="mt-0.5 font-semibold text-slate-900">{user.email || '—'}</dd>
+                  <dd className="mt-0.5 font-semibold text-slate-900 break-all">{user.email || '—'}</dd>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <dt className="text-slate-500">{t.auth.phoneLabel}</dt>
-                  <dd className="mt-0.5 font-semibold text-slate-900">{user.phoneNumber || '—'}</dd>
+                  <dd className="mt-0.5 font-semibold text-slate-900 break-words">{user.phoneNumber || '—'}</dd>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <dt className="text-slate-500">{t.common.languageLabel}</dt>
                   <dd className="mt-0.5 font-semibold text-slate-900">{t.languages[user.preferredLanguage || 'en']}</dd>
                 </div>
                 {roleForm.location && (
-                  <div className="col-span-2">
+                  <div className="min-w-0 sm:col-span-2">
                     <dt className="text-slate-500">{t.profile.businessLocationLabel}</dt>
-                    <dd className="mt-0.5 font-semibold text-slate-900">{roleForm.location}</dd>
+                    <dd className="mt-0.5 font-semibold text-slate-900 break-words">{roleForm.location}</dd>
                   </div>
                 )}
               </dl>
@@ -839,7 +839,7 @@ export default function ProfilePage() {
                 return (
                   <div
                     key={l.lvl}
-                    className={`rounded-xl border p-3.5 text-xs space-y-1.5 ${
+                    className={`flex h-full flex-col justify-between rounded-xl border p-3.5 text-xs space-y-1.5 ${
                       reached
                         ? 'border-emerald-300 bg-emerald-50 text-emerald-950'
                         : isNext
@@ -847,14 +847,16 @@ export default function ProfilePage() {
                           : 'border-slate-200 bg-slate-50 text-slate-500'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-1 font-bold">
-                      <span>{l.label}</span>
-                      <span className="text-[10px] uppercase">
-                        {reached ? 'Completed' : isNext ? 'Next Step' : 'Locked'}
-                      </span>
+                    <div className="space-y-1.5">
+                      <div className="flex items-start justify-between gap-1 font-bold">
+                        <span>{l.label}</span>
+                        <span className="shrink-0 text-[10px] uppercase">
+                          {reached ? 'Completed' : isNext ? 'Next Step' : 'Locked'}
+                        </span>
+                      </div>
+                      <p className="text-[11px] leading-snug opacity-90">{l.desc}</p>
                     </div>
-                    <p className="text-[11px] leading-snug opacity-90">{l.desc}</p>
-                    <p className="text-[10px] font-semibold text-brand-800 pt-1 border-t border-black/5">
+                    <p className="mt-auto text-[10px] font-semibold text-brand-800 pt-2 border-t border-black/5">
                       Required: {l.docs}
                     </p>
                   </div>
@@ -898,11 +900,11 @@ export default function ProfilePage() {
                     {levels.find((l) => String(l.lvl) === targetLevel)?.docs}
                   </p>
                 </div>
-                <div className="grid gap-3 md:grid-cols-12">
+                <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-12">
                   <select
                     value={targetLevel}
                     onChange={(e) => setTargetLevel(e.target.value)}
-                    className="md:col-span-3 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold"
+                    className="lg:col-span-3 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold"
                   >
                     <option value="3" disabled={currentLevel >= 3}>
                       {t.profile.level3} {currentLevel >= 3 ? '(Completed)' : ''}
@@ -917,9 +919,9 @@ export default function ProfilePage() {
                   placeholder={t.profile.evidencePlaceholder}
                   value={evidenceSummary}
                   onChange={(e) => setEvidenceSummary(e.target.value)}
-                  className="md:col-span-5 rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                  className="lg:col-span-4 rounded-lg border border-slate-300 px-3 py-2 text-xs"
                 />
-                <div className="md:col-span-4 flex flex-wrap items-center gap-2">
+                <div className="md:col-span-2 lg:col-span-5 flex flex-wrap items-center gap-2">
                   <input
                     type="text"
                     required

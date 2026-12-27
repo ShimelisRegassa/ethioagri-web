@@ -864,8 +864,8 @@ function AdminPageContent() {
         )}
       </div>
 
-      {errMsg && <div className="sticky top-20 z-30 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm font-medium text-rose-800 shadow-md">{errMsg}</div>}
-      {infoMsg && <div className="sticky top-20 z-30 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-medium text-emerald-900 shadow-md">{infoMsg}</div>}
+      {errMsg && <div className="sticky top-20 z-20 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm font-medium text-rose-800 shadow-md">{errMsg}</div>}
+      {infoMsg && <div className="sticky top-20 z-20 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-medium text-emerald-900 shadow-md">{infoMsg}</div>}
 
       {showTab('queue') && workQueue && (
         <div className="space-y-4">
@@ -882,9 +882,9 @@ function AdminPageContent() {
                   key={`${item.queueType}-${item.id}`}
                   type="button"
                   onClick={() => visibleTabs.includes(item.targetTab as AdminTabId) && setTab(item.targetTab as AdminTabId)}
-                  className="text-left rounded-xl border border-emerald-100 bg-white p-4 shadow-sm hover:border-brand-400 transition flex items-center justify-between gap-2"
+                  className="h-full text-left rounded-xl border border-emerald-100 bg-white p-4 shadow-sm hover:border-brand-400 transition flex items-center justify-between gap-2"
                 >
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <p className="text-xs font-bold uppercase text-brand-700">{item.queueType}</p>
                     <p className="font-bold text-slate-900">{item.title}</p>
                     <p className="text-xs text-slate-600 line-clamp-1">{item.subtitle}</p>
@@ -900,27 +900,27 @@ function AdminPageContent() {
       {showTab('overview') && overview && (
         <div className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            <div className="rounded-xl border border-emerald-100 bg-white p-4">
+            <div className="flex flex-col justify-between rounded-xl border border-emerald-100 bg-white p-4">
               <p className="text-xs text-slate-500">{t.admin.totalUsers}</p>
               <p className="mt-1 text-2xl font-bold text-brand-800">{overview.totalUsers}</p>
             </div>
-            <div className="rounded-xl border border-emerald-100 bg-white p-4">
+            <div className="flex flex-col justify-between rounded-xl border border-emerald-100 bg-white p-4">
               <p className="text-xs text-slate-500">{t.admin.activeListings}</p>
               <p className="mt-1 text-2xl font-bold text-brand-800">{overview.activeListings}</p>
             </div>
-            <div className="rounded-xl border border-emerald-100 bg-white p-4">
+            <div className="flex flex-col justify-between rounded-xl border border-emerald-100 bg-white p-4">
               <p className="text-xs text-slate-500">{t.admin.totalOrders}</p>
               <p className="mt-1 text-2xl font-bold text-brand-800">{overview.totalOrders}</p>
             </div>
-            <div className="rounded-xl border border-emerald-100 bg-white p-4">
+            <div className="flex flex-col justify-between rounded-xl border border-emerald-100 bg-white p-4">
               <p className="text-xs text-slate-500">{t.admin.orderVolume}</p>
-              <p className="mt-1 text-xl font-bold text-brand-800">{Number(overview.orderVolumeEtb).toLocaleString()}</p>
+              <p className="mt-1 break-words text-lg xl:text-xl font-bold text-brand-800">{Number(overview.orderVolumeEtb).toLocaleString()}</p>
             </div>
-            <div className="rounded-xl border border-emerald-100 bg-white p-4">
+            <div className="flex flex-col justify-between rounded-xl border border-emerald-100 bg-white p-4">
               <p className="text-xs text-slate-500">{t.admin.pendingVerifications}</p>
               <p className="mt-1 text-2xl font-bold text-amber-700">{overview.pendingVerifications}</p>
             </div>
-            <div className="rounded-xl border border-emerald-100 bg-white p-4">
+            <div className="flex flex-col justify-between rounded-xl border border-emerald-100 bg-white p-4">
               <p className="text-xs text-slate-500">{t.admin.openComplaints}</p>
               <p className="mt-1 text-2xl font-bold text-rose-700">{overview.openComplaints}</p>
             </div>
@@ -1417,8 +1417,8 @@ function AdminPageContent() {
 
           <div className="lg:col-span-2 space-y-3">
             {vacancies.map((v) => (
-              <div key={v.id} className="rounded-xl border border-emerald-100 bg-white p-4 shadow-sm flex items-center justify-between gap-3">
-                <div>
+              <div key={v.id} className="rounded-xl border border-emerald-100 bg-white p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <strong className="text-slate-900">{v.title}</strong>
                     {v.employment_type && <StatusBadge status={v.employment_type} />}
@@ -1603,7 +1603,7 @@ function AdminPageContent() {
                         <h3 className="text-xs font-bold uppercase tracking-wide text-sky-900">2. Interview Evaluation</h3>
                         <p className="mt-0.5 text-[11px] text-slate-500">Record interview mode, score & outcome</p>
                       </div>
-                      <div className="grid grid-cols-3 gap-2 text-xs">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-1 xl:grid-cols-3 gap-2 text-xs">
                         <label className="space-y-1">
                           <span className="block text-[11px] font-medium text-slate-600">Mode</span>
                           <select
@@ -1936,19 +1936,19 @@ function AdminPageContent() {
                 e.preventDefault();
                 await loadAll();
               }}
-              className="grid gap-2.5 sm:grid-cols-5 rounded-xl border border-emerald-100 bg-white p-3.5 shadow-sm text-xs"
+              className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5 rounded-xl border border-emerald-100 bg-white p-3.5 shadow-sm text-xs"
             >
               <input
                 type="text"
                 placeholder="Search stakeholder or ref..."
                 value={paymentFilters.q}
                 onChange={(e) => setPaymentFilters((p) => ({ ...p, q: e.target.value }))}
-                className="rounded-lg border border-slate-300 px-2.5 py-1.5 sm:col-span-2"
+                className="w-full min-w-0 rounded-lg border border-slate-300 px-2.5 py-1.5 sm:col-span-2"
               />
               <select
                 value={paymentFilters.status}
                 onChange={(e) => setPaymentFilters((p) => ({ ...p, status: e.target.value }))}
-                className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5"
+                className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5"
               >
                 <option value="">All Statuses</option>
                 <option value="PENDING">Receipt Submitted</option>
@@ -1959,9 +1959,9 @@ function AdminPageContent() {
                 type="date"
                 value={paymentFilters.dateFrom}
                 onChange={(e) => setPaymentFilters((p) => ({ ...p, dateFrom: e.target.value }))}
-                className="rounded-lg border border-slate-300 px-2 py-1.5"
+                className="w-full min-w-0 rounded-lg border border-slate-300 px-2 py-1.5"
               />
-              <div className="flex gap-1.5">
+              <div className="flex gap-1.5 sm:col-span-2 lg:col-span-1">
                 <button type="submit" className="flex-1 rounded-lg bg-brand-700 px-3 py-1.5 font-bold text-white">
                   {t.common.search}
                 </button>
@@ -2085,9 +2085,9 @@ function AdminPageContent() {
               >
                 <input type="text" required value={slideForm.titleEn} onChange={(e) => setSlideForm((p) => ({ ...p, titleEn: e.target.value }))} placeholder={t.knowledge.titleLabel} className="w-full rounded-lg border border-slate-300 px-3 py-2" />
                 <input type="text" value={slideForm.subtitleEn} onChange={(e) => setSlideForm((p) => ({ ...p, subtitleEn: e.target.value }))} placeholder={t.knowledge.summaryLabel} className="w-full rounded-lg border border-slate-300 px-3 py-2" />
-                <div className="grid grid-cols-2 gap-2">
-                  <input type="text" value={slideForm.ctaLink} onChange={(e) => setSlideForm((p) => ({ ...p, ctaLink: e.target.value }))} placeholder="/marketplace" className="rounded-lg border border-slate-300 px-3 py-2" />
-                  <input type="date" value={slideForm.expiresAt} onChange={(e) => setSlideForm((p) => ({ ...p, expiresAt: e.target.value }))} className="rounded-lg border border-slate-300 px-3 py-2" />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <input type="text" value={slideForm.ctaLink} onChange={(e) => setSlideForm((p) => ({ ...p, ctaLink: e.target.value }))} placeholder="/marketplace" className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2" />
+                  <input type="date" value={slideForm.expiresAt} onChange={(e) => setSlideForm((p) => ({ ...p, expiresAt: e.target.value }))} className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2" />
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <label className="cursor-pointer rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 font-semibold text-slate-700">
@@ -2201,10 +2201,10 @@ function AdminPageContent() {
                 </div>
                 <input type="text" required value={cmsForm.title} onChange={(e) => setCmsForm((p) => ({ ...p, title: e.target.value }))} placeholder={t.admin.announcementTitle} className="w-full rounded-lg border border-slate-300 px-3 py-2" />
                 <textarea rows={2} required value={cmsForm.body} onChange={(e) => setCmsForm((p) => ({ ...p, body: e.target.value }))} placeholder={t.admin.announcementBody} className="w-full rounded-lg border border-slate-300 px-3 py-2" />
-                <div className="grid grid-cols-3 gap-2">
-                  <input type="text" value={cmsForm.location} onChange={(e) => setCmsForm((p) => ({ ...p, location: e.target.value }))} placeholder={t.farms.location} className="rounded-lg border border-slate-300 px-2.5 py-1.5" />
-                  <input type="date" value={cmsForm.eventDate} onChange={(e) => setCmsForm((p) => ({ ...p, eventDate: e.target.value }))} className="rounded-lg border border-slate-300 px-2.5 py-1.5" />
-                  <input type="date" value={cmsForm.expiresAt} onChange={(e) => setCmsForm((p) => ({ ...p, expiresAt: e.target.value }))} className="rounded-lg border border-slate-300 px-2.5 py-1.5" />
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <input type="text" value={cmsForm.location} onChange={(e) => setCmsForm((p) => ({ ...p, location: e.target.value }))} placeholder={t.farms.location} className="w-full min-w-0 rounded-lg border border-slate-300 px-2.5 py-1.5" />
+                  <input type="date" value={cmsForm.eventDate} onChange={(e) => setCmsForm((p) => ({ ...p, eventDate: e.target.value }))} className="w-full min-w-0 rounded-lg border border-slate-300 px-2.5 py-1.5" />
+                  <input type="date" value={cmsForm.expiresAt} onChange={(e) => setCmsForm((p) => ({ ...p, expiresAt: e.target.value }))} className="w-full min-w-0 rounded-lg border border-slate-300 px-2.5 py-1.5" />
                 </div>
                 <button type="submit" className="rounded-lg bg-brand-700 px-4 py-1.5 font-bold text-white">{t.common.save}</button>
               </form>
@@ -2466,19 +2466,19 @@ function AdminPageContent() {
               e.preventDefault();
               await loadAll();
             }}
-            className="grid gap-2.5 sm:grid-cols-6 rounded-xl border border-emerald-100 bg-white p-4 shadow-sm text-xs"
+            className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-6 rounded-xl border border-emerald-100 bg-white p-4 shadow-sm text-xs"
           >
             <input
               type="text"
               placeholder="Search actor, action, ID..."
               value={auditFilters.q}
               onChange={(e) => setAuditFilters((p) => ({ ...p, q: e.target.value }))}
-              className="rounded-lg border border-slate-300 px-2.5 py-2 sm:col-span-2"
+              className="w-full min-w-0 rounded-lg border border-slate-300 px-2.5 py-2 sm:col-span-2"
             />
             <select
               value={auditFilters.actorRole}
               onChange={(e) => setAuditFilters((p) => ({ ...p, actorRole: e.target.value }))}
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-2"
+              className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2.5 py-2"
             >
               <option value="">All Roles</option>
               {['FARMER', 'BUYER', 'INPUT_SUPPLIER', 'TRANSPORT_PROVIDER', 'WAREHOUSE_PROVIDER', 'MACHINERY_PROVIDER', 'COOPERATIVE_MANAGER', 'CONSULTANT', 'FINANCE_ADMIN', 'USER_ADMIN', 'SUPER_ADMIN'].map((r) => (
@@ -2488,7 +2488,7 @@ function AdminPageContent() {
             <select
               value={auditFilters.module}
               onChange={(e) => setAuditFilters((p) => ({ ...p, module: e.target.value }))}
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-2"
+              className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2.5 py-2"
             >
               <option value="">All Modules</option>
               {['AUTH', 'ORDER', 'PAYMENT', 'DELIVERY_ARRANGEMENT', 'MACHINERY', 'WAREHOUSE', 'TRANSPORT', 'LISTING', 'VERIFICATION', 'STAFF', 'GENERAL'].map((m) => (
@@ -2498,7 +2498,7 @@ function AdminPageContent() {
             <select
               value={auditFilters.result}
               onChange={(e) => setAuditFilters((p) => ({ ...p, result: e.target.value }))}
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-2"
+              className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2.5 py-2"
             >
               <option value="">All Results</option>
               <option value="SUCCESS">SUCCESS</option>
@@ -2521,20 +2521,20 @@ function AdminPageContent() {
                 Reset
               </button>
             </div>
-            <div className="flex items-center gap-2 sm:col-span-3">
+            <div className="flex flex-wrap items-center gap-2 sm:col-span-2 lg:col-span-3">
               <span className="text-slate-500">From:</span>
               <input
                 type="date"
                 value={auditFilters.dateFrom}
                 onChange={(e) => setAuditFilters((p) => ({ ...p, dateFrom: e.target.value }))}
-                className="rounded-lg border border-slate-300 px-2 py-1.5"
+                className="w-full sm:w-auto rounded-lg border border-slate-300 px-2 py-1.5"
               />
               <span className="text-slate-500">To:</span>
               <input
                 type="date"
                 value={auditFilters.dateTo}
                 onChange={(e) => setAuditFilters((p) => ({ ...p, dateTo: e.target.value }))}
-                className="rounded-lg border border-slate-300 px-2 py-1.5"
+                className="w-full sm:w-auto rounded-lg border border-slate-300 px-2 py-1.5"
               />
             </div>
           </form>

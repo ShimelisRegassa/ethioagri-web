@@ -95,15 +95,15 @@ export default function SharedPaymentHistoryPage() {
       </div>
 
       <div className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-emerald-200 bg-white p-3.5 shadow-sm">
+        <div className="flex flex-col justify-between rounded-xl border border-emerald-200 bg-white p-3.5 shadow-sm">
           <p className="text-[11px] font-semibold uppercase text-slate-500">Incoming Payments</p>
           <p className="mt-1 text-xl font-extrabold text-emerald-700">{totals.incoming.toLocaleString()} {t.common.etb}</p>
         </div>
-        <div className="rounded-xl border border-sky-200 bg-white p-3.5 shadow-sm">
+        <div className="flex flex-col justify-between rounded-xl border border-sky-200 bg-white p-3.5 shadow-sm">
           <p className="text-[11px] font-semibold uppercase text-slate-500">Outgoing Payments</p>
           <p className="mt-1 text-xl font-extrabold text-sky-800">{totals.outgoing.toLocaleString()} {t.common.etb}</p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm">
+        <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm">
           <p className="text-[11px] font-semibold uppercase text-slate-500">Total Transactions</p>
           <p className="mt-1 text-xl font-extrabold text-slate-900">{rows.length}</p>
         </div>
@@ -123,7 +123,7 @@ export default function SharedPaymentHistoryPage() {
         <select
           value={purposeFilter}
           onChange={(e) => setPurposeFilter(e.target.value)}
-          className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold"
+          className="w-full sm:w-auto rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold"
         >
           <option value="ALL">All Purposes</option>
           <option value="CROP_ORDER">Crop Orders</option>
@@ -137,7 +137,7 @@ export default function SharedPaymentHistoryPage() {
         <select
           value={dirFilter}
           onChange={(e) => setDirFilter(e.target.value)}
-          className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold"
+          className="w-full sm:w-auto rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold"
         >
           <option value="ALL">Incoming & Outgoing</option>
           <option value="INCOMING">Incoming</option>
@@ -152,12 +152,12 @@ export default function SharedPaymentHistoryPage() {
       ) : (
         <div className="space-y-2.5">
           {filtered.map((r) => (
-            <div key={`${r.purpose}-${r.id}`} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm text-xs">
-              <div className="flex items-start gap-3">
+            <div key={`${r.purpose}-${r.id}`} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm text-xs">
+              <div className="flex min-w-0 flex-1 items-start gap-3">
                 <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${r.direction === 'INCOMING' ? 'bg-emerald-50 text-emerald-700' : 'bg-sky-50 text-sky-700'}`}>
                   {r.direction === 'INCOMING' ? <ArrowDownLeft className="h-4 w-4" /> : <ArrowUpRight className="h-4 w-4" />}
                 </div>
-                <div className="space-y-0.5">
+                <div className="min-w-0 flex-1 space-y-0.5">
                   <div className="flex flex-wrap items-center gap-2">
                     <strong className="text-sm text-slate-900">{r.purpose.replace(/_/g, ' ')}</strong>
                     <span className="font-mono text-[11px] text-slate-500">#{r.reference_id.slice(0, 8).toUpperCase()}</span>
@@ -175,7 +175,7 @@ export default function SharedPaymentHistoryPage() {
                   )}
                 </div>
               </div>
-              <div className="text-right">
+              <div className="pl-12 sm:pl-0 text-left sm:text-right shrink-0">
                 <p className={`text-base font-extrabold ${r.direction === 'INCOMING' ? 'text-emerald-700' : 'text-slate-900'}`}>
                   {r.direction === 'INCOMING' ? '+' : '-'}{Number(r.amount_etb || 0).toLocaleString()} {t.common.etb}
                 </p>

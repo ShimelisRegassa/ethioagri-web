@@ -300,14 +300,14 @@ export default function CooperativePortalPage() {
 
             <div className="space-y-2">
               {(coop?.members || []).map((m) => (
-                <div key={m.id} className="rounded-lg border border-slate-200 p-3 flex items-center justify-between gap-2 text-xs">
-                  <div>
+                <div key={m.id} className="rounded-lg border border-slate-200 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="min-w-0 flex-1">
                     <p className="font-bold text-slate-900">{m.member_name}</p>
                     <p className="text-slate-600">
                       {m.woreda || '—'} · {m.farm_size_hectares} {t.common.hectares} · {m.primary_crop}
                     </p>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap shrink-0 items-center gap-2">
                     <StatusBadge status={m.membership_status} />
                     <button
                       type="button"

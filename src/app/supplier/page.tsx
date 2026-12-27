@@ -232,7 +232,7 @@ function SupplierPortalContent() {
             </h1>
             <p className="mt-1 text-sm text-slate-600">{t.portals.supplierSubtitle}</p>
           </div>
-          <div className="inline-flex rounded-xl border border-emerald-200 bg-white p-1 shadow-sm">
+          <div className="flex flex-wrap w-full sm:w-auto rounded-xl border border-emerald-200 bg-white p-1 shadow-sm">
             <Link
               href="/supplier?tab=products"
               onClick={() => setActiveTab('products')}
@@ -289,19 +289,19 @@ function SupplierPortalContent() {
             <Plus className="h-4 w-4 text-brand-700" />
             <span>{t.services.addInputTitle}</span>
           </h2>
-          <div className="grid gap-3 sm:grid-cols-4">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <input
               type="text"
               required
               value={form.name}
               onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
               placeholder={t.services.inputName}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
             <select
               value={form.category}
               onChange={(e) => setForm((p) => ({ ...p, category: e.target.value }))}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm"
             >
               <option value="SEEDS">SEEDS</option>
               <option value="FERTILIZER">FERTILIZER</option>
@@ -317,7 +317,7 @@ function SupplierPortalContent() {
               value={form.price}
               onChange={(e) => setForm((p) => ({ ...p, price: e.target.value }))}
               placeholder={`${t.marketplace.pricePerUnit} (${t.common.etb})`}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
             <div className="flex gap-2">
               <input
@@ -328,12 +328,12 @@ function SupplierPortalContent() {
                 value={form.stockQuantity}
                 onChange={(e) => setForm((p) => ({ ...p, stockQuantity: e.target.value }))}
                 placeholder={t.services.inputStock}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm"
               />
               <select
                 value={form.unit}
                 onChange={(e) => setForm((p) => ({ ...p, unit: e.target.value }))}
-                className="rounded-lg border border-slate-300 px-2 py-2 text-sm"
+                className="shrink-0 rounded-lg border border-slate-300 px-2 py-2 text-sm"
               >
                 <option value="kg">kg</option>
                 <option value="quintal">quintal</option>
@@ -574,19 +574,19 @@ function SupplierPortalContent() {
             <Megaphone className="h-4 w-4 text-brand-700" />
             <span>{t.portals.adsTab}</span>
           </h2>
-          <form onSubmit={handleSubmitAd} className="grid gap-3 sm:grid-cols-4">
+          <form onSubmit={handleSubmitAd} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <input
               type="text"
               required
               value={adForm.title}
               onChange={(e) => setAdForm((p) => ({ ...p, title: e.target.value }))}
               placeholder={t.services.inputName}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
+              className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-xs"
             />
             <select
               value={adForm.category}
               onChange={(e) => setAdForm((p) => ({ ...p, category: e.target.value }))}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
+              className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-xs"
             >
               {['INPUTS', 'SEEDS_FERTILIZERS', 'MACHINERY', 'PRODUCTS', 'TRANSPORT', 'WAREHOUSE', 'FINANCIAL', 'TRAINING_EVENTS'].map((c) => (
                 <option key={c} value={c}>{c}</option>
@@ -597,14 +597,14 @@ function SupplierPortalContent() {
               required
               value={adForm.expiresAt}
               onChange={(e) => setAdForm((p) => ({ ...p, expiresAt: e.target.value }))}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
+              className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-xs"
             />
             <input
               type="text"
               value={adForm.destinationUrl}
               onChange={(e) => setAdForm((p) => ({ ...p, destinationUrl: e.target.value }))}
               placeholder="/services?tab=inputs"
-              className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
+              className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-xs"
             />
             <input
               type="text"
@@ -612,7 +612,7 @@ function SupplierPortalContent() {
               value={adForm.description}
               onChange={(e) => setAdForm((p) => ({ ...p, description: e.target.value }))}
               placeholder={t.marketplace.description}
-              className="sm:col-span-3 rounded-lg border border-slate-300 px-3 py-2 text-xs"
+              className="sm:col-span-2 lg:col-span-3 rounded-lg border border-slate-300 px-3 py-2 text-xs"
             />
             <div className="flex flex-wrap items-center gap-2">
               <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-semibold text-slate-700">

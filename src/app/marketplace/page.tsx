@@ -89,7 +89,7 @@ export default function MarketplacePage() {
       {/* Filters */}
       <div className="grid gap-3 rounded-xl border border-emerald-100 bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-5">
         <div className="relative lg:col-span-2">
-          <Search className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
           <input
             type="text"
             value={q}
@@ -134,7 +134,7 @@ export default function MarketplacePage() {
               setPage(1);
             }}
             placeholder={t.marketplace.locationPlaceholder}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm"
           />
           {(q || category || unit || location || verifiedOnly || sortBy !== 'newest') && (
             <button
@@ -148,7 +148,7 @@ export default function MarketplacePage() {
                 setSortBy('newest');
                 setPage(1);
               }}
-              className="rounded-lg border border-slate-300 px-3 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+              className="shrink-0 rounded-lg border border-slate-300 px-3 text-xs font-semibold text-slate-700 hover:bg-slate-100"
             >
               {t.common.clear}
             </button>
@@ -205,12 +205,10 @@ export default function MarketplacePage() {
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-                  <div className="absolute left-3 top-3">
-                    <span className="rounded-md bg-white/95 px-2.5 py-0.5 text-xs font-bold text-brand-900 shadow">
+                  <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
+                    <span className="truncate rounded-md bg-white/95 px-2.5 py-0.5 text-xs font-bold text-brand-900 shadow">
                       {tr(t.categories as Record<string, string>, item.category_code)}
                     </span>
-                  </div>
-                  <div className="absolute right-3 top-3">
                     <StatusBadge status={item.status} />
                   </div>
                 </div>
@@ -236,14 +234,14 @@ export default function MarketplacePage() {
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between text-xs text-slate-600">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
                   <span>
                     {t.marketplace.availableStock}: <strong>{item.available_quantity}</strong>{' '}
                     {tr(t.units as Record<string, string>, item.unit)}
                   </span>
-                  <span className="inline-flex items-center gap-1">
-                    <span>{item.seller_name}</span>
-                    {item.seller_verified && <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />}
+                  <span className="inline-flex min-w-0 items-center gap-1">
+                    <span className="truncate max-w-[140px]">{item.seller_name}</span>
+                    {item.seller_verified && <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />}
                   </span>
                 </div>
 

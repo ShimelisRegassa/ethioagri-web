@@ -236,7 +236,7 @@ export function LanguageSwitcher() {
   const currentShort = LANG_META.find((l) => l.code === lang)?.short || 'EN';
 
   return (
-    <div ref={containerRef} className="relative z-50">
+    <div ref={containerRef} className="relative z-40">
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
@@ -261,7 +261,7 @@ export function LanguageSwitcher() {
         <div
           role="listbox"
           aria-label={t.common.languageLabel}
-          className="absolute left-0 sm:left-auto sm:right-0 mt-1.5 w-48 max-h-56 overflow-y-auto rounded-xl border border-emerald-100 bg-white py-1.5 shadow-xl ring-1 ring-black/5"
+          className="absolute right-0 mt-1.5 w-48 max-w-[calc(100vw-2rem)] max-h-56 overflow-y-auto rounded-xl border border-emerald-100 bg-white py-1.5 shadow-xl ring-1 ring-black/5 z-40"
         >
           <div className="border-b border-slate-100 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
             {t.common.selectLanguage}
@@ -352,7 +352,7 @@ function WorkspaceSwitcher() {
       </button>
 
       {open && multiRole && (
-        <div className="absolute right-0 mt-1.5 w-56 rounded-xl border border-emerald-100 bg-white py-1.5 text-slate-800 shadow-xl ring-1 ring-black/5">
+        <div className="absolute left-0 sm:left-auto sm:right-0 mt-1.5 w-56 max-w-[calc(100vw-2rem)] rounded-xl border border-emerald-100 bg-white py-1.5 text-slate-800 shadow-xl ring-1 ring-black/5 z-40">
           <div className="border-b border-slate-100 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
             {t.portals.switchWorkspace}
           </div>
@@ -541,7 +541,7 @@ function NotificationBellMenu({
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 origin-top-right overflow-hidden rounded-2xl border border-emerald-200 bg-white shadow-2xl z-50">
+        <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] max-w-80 sm:w-96 sm:max-w-none origin-top-right overflow-hidden rounded-2xl border border-emerald-200 bg-white shadow-2xl z-40">
           <div className="flex items-center justify-between border-b border-emerald-100 bg-emerald-50/60 px-4 py-2.5">
             <div className="flex items-center gap-2">
               <Bell className="h-4 w-4 text-brand-700" />
@@ -712,7 +712,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const topNavClass = (href: string) => {
     const active = pathname === href || (href !== '/' && pathname.startsWith(href.split('?')[0]));
-    return `inline-flex items-center gap-1 whitespace-nowrap border-b-2 px-2.5 py-2 text-xs font-semibold transition-colors ${
+    return `inline-flex items-center gap-1 whitespace-nowrap border-b-2 px-2 lg:px-2.5 py-2 text-xs font-semibold transition-colors ${
       active
         ? 'border-brand-600 text-brand-800 bg-brand-50/60 rounded-t-lg'
         : 'border-transparent text-slate-700 hover:text-brand-700 hover:bg-emerald-50/40 rounded-lg'
@@ -822,7 +822,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
 
           {/* Public Discovery Navigation + Active Dashboard Link */}
-          <nav className="hidden md:flex items-center gap-1 overflow-x-auto">
+          <nav className="hidden md:flex items-center gap-0.5 lg:gap-1 overflow-x-auto">
             <Link href="/" className={topNavClass('/')}>{t.nav.home}</Link>
             {(!user || ['FARMER', 'BUYER', 'COOPERATIVE_MANAGER', 'MARKETPLACE_ADMIN'].includes(activeRole || '')) && (
               <Link href="/marketplace" className={topNavClass('/marketplace')}>{t.nav.marketplace}</Link>
@@ -968,16 +968,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               {t.common.brandFull}. {t.common.tagline}
             </p>
             <div className="flex flex-wrap gap-1.5">
-              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-700 shadow-xs">
+              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-700 shadow-sm">
                 <MapPin className="h-3 w-3 text-brand-700 shrink-0" />
                 <span>{t.home.footerLocationCity}</span>
               </span>
               <a
                 href={`mailto:${t.home.footerEmail}`}
-                className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-700 shadow-xs hover:bg-emerald-50"
+                className="inline-flex max-w-full items-center gap-1 rounded-full border border-emerald-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-700 shadow-sm hover:bg-emerald-50"
               >
                 <Mail className="h-3 w-3 text-brand-700 shrink-0" />
-                <span>{t.home.footerEmail}</span>
+                <span className="break-all">{t.home.footerEmail}</span>
               </a>
             </div>
             <div className="flex items-center gap-1.5 pt-0.5">
@@ -993,7 +993,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   rel="noopener noreferrer"
                   aria-label={soc.label}
                   title={soc.label}
-                  className="flex h-8 w-8 min-h-0 items-center justify-center rounded-full border border-emerald-200 bg-white text-[11px] font-extrabold text-brand-800 shadow-xs transition hover:bg-brand-700 hover:text-white"
+                  className="flex h-8 w-8 min-h-0 items-center justify-center rounded-full border border-emerald-200 bg-white text-[11px] font-extrabold text-brand-800 shadow-sm transition hover:bg-brand-700 hover:text-white"
                 >
                   {soc.glyph}
                 </a>
@@ -1150,23 +1150,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Mobile Bottom Navigation */}
       <nav className="fixed bottom-0 left-0 right-0 z-40 grid grid-cols-5 border-t border-emerald-100 bg-white md:hidden">
-        <Link href="/" className={`flex flex-col items-center justify-center py-2 text-[11px] font-medium ${pathname === '/' ? 'text-brand-700' : 'text-slate-600'}`}>
+        <Link href="/" className={`flex min-w-0 flex-col items-center justify-center py-2 text-[11px] font-medium ${pathname === '/' ? 'text-brand-700' : 'text-slate-600'}`}>
           <Home className="h-5 w-5" />
           <span className="truncate max-w-full px-1">{t.nav.home}</span>
         </Link>
-        <Link href="/marketplace" className={`flex flex-col items-center justify-center py-2 text-[11px] font-medium ${pathname.startsWith('/marketplace') ? 'text-brand-700' : 'text-slate-600'}`}>
+        <Link href="/marketplace" className={`flex min-w-0 flex-col items-center justify-center py-2 text-[11px] font-medium ${pathname.startsWith('/marketplace') ? 'text-brand-700' : 'text-slate-600'}`}>
           <Store className="h-5 w-5" />
           <span className="truncate max-w-full px-1">{t.nav.marketplace}</span>
         </Link>
-        <Link href="/services" className={`flex flex-col items-center justify-center py-2 text-[11px] font-medium ${pathname.startsWith('/services') ? 'text-brand-700' : 'text-slate-600'}`}>
+        <Link href="/services" className={`flex min-w-0 flex-col items-center justify-center py-2 text-[11px] font-medium ${pathname.startsWith('/services') ? 'text-brand-700' : 'text-slate-600'}`}>
           <Compass className="h-5 w-5" />
           <span className="truncate max-w-full px-1">{t.nav.services}</span>
         </Link>
-        <Link href={user ? '/notifications' : '/login'} className={`flex flex-col items-center justify-center py-2 text-[11px] font-medium ${pathname.startsWith('/notifications') ? 'text-brand-700' : 'text-slate-600'}`}>
+        <Link href={user ? '/notifications' : '/login'} className={`flex min-w-0 flex-col items-center justify-center py-2 text-[11px] font-medium ${pathname.startsWith('/notifications') ? 'text-brand-700' : 'text-slate-600'}`}>
           <Bell className="h-5 w-5" />
           <span className="truncate max-w-full px-1">{t.nav.notifications}</span>
         </Link>
-        <Link href={user ? '/dashboard' : '/login'} className={`flex flex-col items-center justify-center py-2 text-[11px] font-medium ${pathname.startsWith('/dashboard') ? 'text-brand-700' : 'text-slate-600'}`}>
+        <Link href={user ? '/dashboard' : '/login'} className={`flex min-w-0 flex-col items-center justify-center py-2 text-[11px] font-medium ${pathname.startsWith('/dashboard') ? 'text-brand-700' : 'text-slate-600'}`}>
           {user ? <LayoutDashboard className="h-5 w-5" /> : <User className="h-5 w-5" />}
           <span className="truncate max-w-full px-1">{user ? t.nav.dashboard : t.nav.profile}</span>
         </Link>

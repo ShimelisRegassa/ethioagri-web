@@ -302,7 +302,7 @@ export default function RegisterPage() {
 
         {/* Compact Modern White Registration Card */}
         <div className="lg:col-span-7 flex justify-center lg:justify-end">
-          <div className="w-full max-w-xl rounded-2xl border border-emerald-100 bg-white/98 p-5 sm:p-6 shadow-2xl backdrop-blur-sm">
+          <div className="w-full max-w-xl rounded-2xl border border-emerald-100 bg-white/[0.98] p-5 sm:p-6 shadow-2xl backdrop-blur-sm">
           <div className="flex items-start gap-3 border-b border-emerald-100 pb-4">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-brand-700 border border-emerald-200">
               <UserPlus className="h-5 w-5" />
@@ -536,7 +536,7 @@ export default function RegisterPage() {
                   <select
                     value={buyerCategory}
                     onChange={(e) => setBuyerCategory(e.target.value as (typeof BUYER_CATEGORIES)[number])}
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                   >
                     {BUYER_CATEGORIES.map((bc) => (
                       <option key={bc} value={bc}>
@@ -551,7 +551,7 @@ export default function RegisterPage() {
                     type="text"
                     value={businessName}
                     onChange={(e) => setBusinessName(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                   />
                 </div>
               </div>
@@ -568,7 +568,7 @@ export default function RegisterPage() {
                     required
                     value={businessName}
                     onChange={(e) => setBusinessName(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                   />
                 </div>
                 <div>
@@ -577,7 +577,7 @@ export default function RegisterPage() {
                     type="text"
                     value={registrationNumber}
                     onChange={(e) => setRegistrationNumber(e.target.value)}
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                   />
                 </div>
               </div>

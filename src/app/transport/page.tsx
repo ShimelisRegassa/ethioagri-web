@@ -286,24 +286,24 @@ export default function TransportPortalPage() {
         </div>
 
         {/* Real DB Dashboard KPIs */}
-        <div className="grid gap-3 sm:grid-cols-5">
-          <div className="rounded-xl border border-amber-200 bg-white p-3.5 shadow-sm">
+        <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="flex flex-col justify-between rounded-xl border border-amber-200 bg-white p-3.5 shadow-sm">
             <p className="text-[11px] font-semibold uppercase text-slate-500">New Requests</p>
             <p className="mt-1 text-xl font-extrabold text-slate-900">{openReqs.length}</p>
           </div>
-          <div className="rounded-xl border border-sky-200 bg-white p-3.5 shadow-sm">
+          <div className="flex flex-col justify-between rounded-xl border border-sky-200 bg-white p-3.5 shadow-sm">
             <p className="text-[11px] font-semibold uppercase text-slate-500">Active Deliveries</p>
             <p className="mt-1 text-xl font-extrabold text-sky-800">{activeAssignments.length}</p>
           </div>
-          <div className="rounded-xl border border-emerald-200 bg-white p-3.5 shadow-sm">
+          <div className="flex flex-col justify-between rounded-xl border border-emerald-200 bg-white p-3.5 shadow-sm">
             <p className="text-[11px] font-semibold uppercase text-slate-500">Completed</p>
             <p className="mt-1 text-xl font-extrabold text-emerald-700">{completedHistory.length}</p>
           </div>
-          <div className="rounded-xl border border-amber-200 bg-white p-3.5 shadow-sm">
+          <div className="flex flex-col justify-between rounded-xl border border-amber-200 bg-white p-3.5 shadow-sm">
             <p className="text-[11px] font-semibold uppercase text-slate-500">Pending Payment</p>
             <p className="mt-1 text-xl font-extrabold text-amber-800">{pendingPayCount}</p>
           </div>
-          <div className="rounded-xl border border-emerald-200 bg-white p-3.5 shadow-sm">
+          <div className="flex flex-col justify-between rounded-xl border border-emerald-200 bg-white p-3.5 shadow-sm">
             <p className="text-[11px] font-semibold uppercase text-slate-500">Total Earnings</p>
             <p className="mt-1 text-xl font-extrabold text-brand-800">{totalEarnings.toLocaleString()} {t.common.etb}</p>
           </div>
@@ -350,19 +350,19 @@ export default function TransportPortalPage() {
         <div className="space-y-6">
         <form onSubmit={handleAddVehicle} className="rounded-xl border border-emerald-100 bg-white p-5 shadow-sm space-y-3">
           <h2 className="text-base font-bold text-slate-900">{t.services.vehicleTitle}</h2>
-          <div className="grid gap-3 sm:grid-cols-5">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <input
               type="text"
               required
               value={vehicleForm.vehicleTitle}
               onChange={(e) => setVehicleForm((p) => ({ ...p, vehicleTitle: e.target.value }))}
               placeholder="e.g. Isuzu FSR Cargo"
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
             <select
               value={vehicleForm.vehicleType}
               onChange={(e) => setVehicleForm((p) => ({ ...p, vehicleType: e.target.value }))}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm"
             >
               {Object.keys(t.vehicleTypes).map((vt) => (
                 <option key={vt} value={vt}>
@@ -377,7 +377,7 @@ export default function TransportPortalPage() {
               value={vehicleForm.capacityQuintals}
               onChange={(e) => setVehicleForm((p) => ({ ...p, capacityQuintals: e.target.value }))}
               placeholder={t.services.capacityQuintals}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
             <input
               type="text"
@@ -385,7 +385,7 @@ export default function TransportPortalPage() {
               value={vehicleForm.serviceRegion}
               onChange={(e) => setVehicleForm((p) => ({ ...p, serviceRegion: e.target.value }))}
               placeholder={t.farms.region}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
             <input
               type="number"
@@ -394,7 +394,7 @@ export default function TransportPortalPage() {
               value={vehicleForm.baseRateEtb}
               onChange={(e) => setVehicleForm((p) => ({ ...p, baseRateEtb: e.target.value }))}
               placeholder={t.common.etb}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -436,8 +436,8 @@ export default function TransportPortalPage() {
               const vImg = resolveAssetUrl(v.image_url);
               return (
               <div key={v.id} className="rounded-xl border border-emerald-100 bg-white p-4 shadow-sm space-y-3">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3 min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0 flex-1">
                     {vImg && <img src={vImg} alt={v.vehicle_title} className="h-16 w-20 shrink-0 rounded-lg object-cover border border-slate-200" />}
                     <div className="min-w-0">
                       <p className="font-bold text-slate-900 truncate">{v.vehicle_title}</p>
@@ -449,7 +449,7 @@ export default function TransportPortalPage() {
                       </p>
                     </div>
                   </div>
-                  <div className="flex flex-col items-end gap-2">
+                  <div className="flex flex-col items-start sm:items-end gap-2">
                     <StatusBadge status={v.is_available ? 'ACTIVE' : 'ARCHIVED'} />
                     <div className="flex flex-wrap gap-1">
                       <button
@@ -558,11 +558,11 @@ export default function TransportPortalPage() {
         <section className="space-y-3 rounded-xl border border-emerald-100 bg-white p-5 shadow-sm">
           <h2 className="text-lg font-bold text-slate-900">{t.portals.publishedRoutePricesTitle}</h2>
           {vehicles.length > 0 && (
-            <form onSubmit={handleAddRoutePrice} className="grid gap-2.5 sm:grid-cols-5">
+            <form onSubmit={handleAddRoutePrice} className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
               <select
                 value={routeForm.transportServiceId}
                 onChange={(e) => setRouteForm((p) => ({ ...p, transportServiceId: e.target.value }))}
-                className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs"
+                className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs"
               >
                 {vehicles.map((v) => (
                   <option key={v.id} value={v.id}>{v.vehicle_title} ({v.capacity_quintals} q)</option>
@@ -574,7 +574,7 @@ export default function TransportPortalPage() {
                 placeholder={t.portals.pickupAreaLabel}
                 value={routeForm.pickupArea}
                 onChange={(e) => setRouteForm((p) => ({ ...p, pickupArea: e.target.value }))}
-                className="rounded-lg border border-slate-300 px-2.5 py-2 text-xs"
+                className="w-full min-w-0 rounded-lg border border-slate-300 px-2.5 py-2 text-xs"
               />
               <input
                 type="text"
@@ -582,7 +582,7 @@ export default function TransportPortalPage() {
                 placeholder={t.portals.destinationAreaLabel}
                 value={routeForm.destinationArea}
                 onChange={(e) => setRouteForm((p) => ({ ...p, destinationArea: e.target.value }))}
-                className="rounded-lg border border-slate-300 px-2.5 py-2 text-xs"
+                className="w-full min-w-0 rounded-lg border border-slate-300 px-2.5 py-2 text-xs"
               />
               <input
                 type="number"
@@ -591,7 +591,7 @@ export default function TransportPortalPage() {
                 placeholder={`${t.orders.transportCostLabel} (ETB)`}
                 value={routeForm.priceEtb}
                 onChange={(e) => setRouteForm((p) => ({ ...p, priceEtb: e.target.value }))}
-                className="rounded-lg border border-slate-300 px-2.5 py-2 text-xs"
+                className="w-full min-w-0 rounded-lg border border-slate-300 px-2.5 py-2 text-xs"
               />
               <button type="submit" className="rounded-lg bg-brand-600 px-3 py-2 text-xs font-bold text-white hover:bg-brand-700">
                 {t.portals.addRoutePriceBtn}
@@ -702,10 +702,10 @@ export default function TransportPortalPage() {
 
         {/* Submit Quote Modal */}
         {quoteModalReq && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+          <div className="fixed inset-0 z-[60] flex items-start sm:items-center justify-center bg-slate-900/50 p-4 overflow-y-auto">
             <form
               onSubmit={handleSubmitQuoteModal}
-              className="w-full max-w-md rounded-2xl border border-emerald-200 bg-white p-6 shadow-xl space-y-4"
+              className="my-auto max-h-[90vh] overflow-y-auto w-full max-w-md rounded-2xl border border-emerald-200 bg-white p-6 shadow-xl space-y-4"
             >
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div>

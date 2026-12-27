@@ -405,7 +405,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="mt-6 flex items-center justify-between pt-4 pb-6 sm:pb-8">
+            <div className="mt-6 flex items-center justify-between pt-4 pb-6 sm:pb-12">
               <div className="flex items-center gap-2">
                 {effectiveSlides.map((_, idx) => (
                   <button
@@ -413,7 +413,7 @@ export default function HomePage() {
                     type="button"
                     onClick={() => setActiveSlide(idx)}
                     aria-label={`${t.home.slideIndicator} ${idx + 1}`}
-                    className={`min-h-[10px] rounded-full transition-all ${
+                    className={`h-2.5 min-h-0 rounded-full transition-all ${
                       idx === currentIdx ? 'w-9 bg-amber-400' : 'w-2.5 bg-white/55 hover:bg-white/85'
                     }`}
                   />
@@ -451,7 +451,7 @@ export default function HomePage() {
         </div>
 
         {/* Service Dock */}
-        <div className="relative z-20 mx-auto -mt-10 grid max-w-6xl gap-3.5 px-2 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="relative z-20 mx-auto mt-4 sm:-mt-8 grid max-w-6xl gap-3.5 px-2 sm:grid-cols-2 lg:grid-cols-5">
           {portals.map(({ href, Icon, title, desc }) => (
             <Link
               key={title}
@@ -548,12 +548,10 @@ export default function HomePage() {
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                    <div className="absolute left-3 top-3">
-                      <span className="rounded-md bg-white/95 px-2.5 py-0.5 text-[11px] font-bold text-brand-900 shadow">
+                    <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
+                      <span className="truncate rounded-md bg-white/95 px-2.5 py-0.5 text-[11px] font-bold text-brand-900 shadow">
                         {tr(t.categories as Record<string, string>, item.category_code)}
                       </span>
-                    </div>
-                    <div className="absolute right-3 top-3">
                       <StatusBadge status={item.status} />
                     </div>
                   </div>
@@ -666,9 +664,9 @@ export default function HomePage() {
                   const pct = Math.round((Number(p.retail_price || 0) / maxChartPrice) * 100);
                   return (
                     <div key={p.id} className="space-y-1">
-                      <div className="flex justify-between text-xs font-semibold text-slate-700">
+                      <div className="flex justify-between gap-2 text-xs font-semibold text-slate-700">
                         <span className="truncate">{tr(t.crops as Record<string, string>, p.crop_code)} · {p.market_name}</span>
-                        <span className="font-mono text-brand-800">{Number(p.retail_price).toLocaleString()}</span>
+                        <span className="shrink-0 font-mono text-brand-800">{Number(p.retail_price).toLocaleString()}</span>
                       </div>
                       <div className="h-2.5 w-full overflow-hidden rounded-full bg-emerald-100">
                         <div className={`h-full rounded-full ${idx % 2 === 0 ? 'bg-brand-600' : 'bg-amber-500'}`} style={{ width: `${pct}%` }} />
@@ -934,7 +932,7 @@ export default function HomePage() {
                 {cooperatives.map((cp) => (
                   <div key={cp.id} className="rounded-xl border border-slate-100 bg-slate-50 p-3.5 text-xs space-y-1">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="font-bold text-slate-900">{cp.cooperative_name}</p>
+                      <p className="min-w-0 truncate font-bold text-slate-900">{cp.cooperative_name}</p>
                       <StatusBadge status={cp.verification_status} />
                     </div>
                     <p className="text-slate-600">{cp.location}</p>

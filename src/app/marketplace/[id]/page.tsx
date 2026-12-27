@@ -230,7 +230,7 @@ export default function ListingDetailPage() {
               </div>
             )}
 
-            <div className="grid grid-cols-2 gap-2.5 rounded-xl bg-slate-50 p-3 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 rounded-xl bg-slate-50 p-3 text-xs">
               <div>
                 <p className="text-[11px] text-slate-500">{t.marketplace.pricePerUnit}</p>
                 <p className="text-sm font-bold text-brand-800">
@@ -256,7 +256,7 @@ export default function ListingDetailPage() {
 
             <div className="flex items-center justify-end gap-2 border-t border-slate-100 pt-2.5">
               {!isBuyer ? (
-                <div className="flex w-full items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700">
+                <div className="flex flex-wrap w-full items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700">
                   <span>{t.marketplace.loginToTrade}</span>
                   {!user && (
                     <Link
@@ -304,7 +304,7 @@ export default function ListingDetailPage() {
 
       {/* Centered, Compact Medium Checkout Modal */}
       {showCheckoutModal && isBuyer && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 backdrop-blur-xs overflow-y-auto">
+        <div className="fixed inset-0 z-[60] flex items-start sm:items-center justify-center bg-slate-900/50 p-3 backdrop-blur-sm overflow-y-auto">
           <form
             onSubmit={handleDirectOrder}
             className="my-auto w-full max-w-md rounded-xl border border-emerald-200 bg-white p-4 shadow-2xl space-y-2.5"

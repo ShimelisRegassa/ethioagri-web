@@ -188,7 +188,7 @@ function MachineryPortalContent() {
         <form onSubmit={handleAdd} className="rounded-xl border border-emerald-100 bg-white p-5 shadow-sm space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-base font-bold text-slate-900">{t.services.equipmentName}</h2>
-            <div className="flex rounded-lg border border-slate-200 bg-slate-50 p-1 text-xs font-bold">
+            <div className="flex flex-wrap rounded-lg border border-slate-200 bg-slate-50 p-1 text-xs font-bold">
               {(['SERVICE', 'RENTAL', 'BOTH'] as const).map((m) => (
                 <button
                   key={m}
@@ -209,15 +209,15 @@ function MachineryPortalContent() {
             </div>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-4">
-            <input type="text" required value={form.equipmentName} onChange={(e) => setForm((p) => ({ ...p, equipmentName: e.target.value }))} placeholder="Massey Ferguson 85HP" className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-            <select value={form.equipmentType} onChange={(e) => setForm((p) => ({ ...p, equipmentType: e.target.value }))} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <input type="text" required value={form.equipmentName} onChange={(e) => setForm((p) => ({ ...p, equipmentName: e.target.value }))} placeholder="Massey Ferguson 85HP" className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <select value={form.equipmentType} onChange={(e) => setForm((p) => ({ ...p, equipmentType: e.target.value }))} className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
               {Object.keys(t.equipmentTypes).map((k) => (
                 <option key={k} value={k}>{tr(t.equipmentTypes as Record<string, string>, k)}</option>
               ))}
             </select>
             {form.serviceMode !== 'RENTAL' && (
-              <select value={form.serviceType} onChange={(e) => setForm((p) => ({ ...p, serviceType: e.target.value }))} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+              <select value={form.serviceType} onChange={(e) => setForm((p) => ({ ...p, serviceType: e.target.value }))} className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
                 <option value="PLOUGHING">Ploughing / Land Preparation</option>
                 <option value="HARROWING">Harrowing</option>
                 <option value="PLANTING">Planting & Seeding</option>
@@ -226,7 +226,7 @@ function MachineryPortalContent() {
                 <option value="SPRAYING">Crop Spraying</option>
               </select>
             )}
-            <select value={form.pricingUnit} onChange={(e) => setForm((p) => ({ ...p, pricingUnit: e.target.value as typeof form.pricingUnit }))} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+            <select value={form.pricingUnit} onChange={(e) => setForm((p) => ({ ...p, pricingUnit: e.target.value as typeof form.pricingUnit }))} className="w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
               <option value="PER_HECTARE">Per Hectare (ETB)</option>
               <option value="PER_QUINTAL">Per Quintal (ETB)</option>
               <option value="PER_DAY">Per Day (ETB)</option>
@@ -235,11 +235,11 @@ function MachineryPortalContent() {
             </select>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-4">
-            <input type="text" value={form.specifications} onChange={(e) => setForm((p) => ({ ...p, specifications: e.target.value }))} placeholder={t.portals.machinerySpecsLabel} className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-            <input type="text" required value={form.location} onChange={(e) => setForm((p) => ({ ...p, location: e.target.value }))} placeholder={t.farms.region} className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-            <input type="text" value={form.serviceAreas} onChange={(e) => setForm((p) => ({ ...p, serviceAreas: e.target.value }))} placeholder="Service areas (woredas/zones)" className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
-            <input type="number" min="1" required value={form.dailyRateEtb} onChange={(e) => setForm((p) => ({ ...p, dailyRateEtb: e.target.value }))} placeholder={t.services.dailyRate} className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <input type="text" value={form.specifications} onChange={(e) => setForm((p) => ({ ...p, specifications: e.target.value }))} placeholder={t.portals.machinerySpecsLabel} className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <input type="text" required value={form.location} onChange={(e) => setForm((p) => ({ ...p, location: e.target.value }))} placeholder={t.farms.region} className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <input type="text" value={form.serviceAreas} onChange={(e) => setForm((p) => ({ ...p, serviceAreas: e.target.value }))} placeholder="Service areas (woredas/zones)" className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <input type="number" min="1" required value={form.dailyRateEtb} onChange={(e) => setForm((p) => ({ ...p, dailyRateEtb: e.target.value }))} placeholder={t.services.dailyRate} className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm" />
           </div>
 
           <div className="flex flex-wrap items-center gap-4 text-xs text-slate-700">
@@ -301,9 +301,9 @@ function MachineryPortalContent() {
               date: eq.last_maintenance_date ? eq.last_maintenance_date.slice(0, 10) : new Date().toISOString().slice(0, 10),
             };
             return (
-              <div key={eq.id} className="rounded-xl border border-emerald-100 bg-white p-4 shadow-sm space-y-3">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3 min-w-0">
+              <div key={eq.id} className="flex flex-col justify-between rounded-xl border border-emerald-100 bg-white p-4 shadow-sm space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0 flex-1">
                     {img && <img src={img} alt={eq.equipment_name} className="h-16 w-20 shrink-0 rounded-lg object-cover border border-slate-200" />}
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5">
@@ -322,7 +322,7 @@ function MachineryPortalContent() {
                       {eq.specifications && <p className="mt-0.5 text-xs text-slate-500">{eq.specifications}</p>}
                     </div>
                   </div>
-                  <div className="flex flex-col items-end gap-1.5">
+                  <div className="flex flex-col items-start sm:items-end gap-1.5">
                     <StatusBadge status={eq.is_available ? 'ACTIVE' : 'ARCHIVED'} />
                     {eq.maintenance_status && <StatusBadge status={eq.maintenance_status} />}
                     <div className="flex flex-wrap gap-1">

@@ -421,8 +421,8 @@ function ServicesPageContent() {
         {tabBtn('experts', t.services.tabExperts, Stethoscope)}
       </div>
 
-      {errMsg && <div className="sticky top-20 z-30 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-medium text-rose-800 shadow-md">{errMsg}</div>}
-      {infoMsg && <div className="sticky top-20 z-30 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm font-medium text-emerald-900 shadow-md">{infoMsg}</div>}
+      {errMsg && <div className="sticky top-20 z-20 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-medium text-rose-800 shadow-md">{errMsg}</div>}
+      {infoMsg && <div className="sticky top-20 z-20 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm font-medium text-emerald-900 shadow-md">{infoMsg}</div>}
 
       {/* Market Prices */}
       {tab === 'prices' && (
@@ -484,7 +484,7 @@ function ServicesPageContent() {
               <div key={inp.id} className="rounded-xl border border-emerald-100 bg-white p-5 shadow-sm flex flex-col justify-between gap-3">
                 <div className="space-y-2">
                   {inp.image_url && <AuthorizedAsset url={inp.image_url} label={inp.name} />}
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="rounded-md bg-brand-50 px-2 py-0.5 text-xs font-semibold text-brand-800">{tr(t.inputCategories as Record<string, string>, inp.category)}</span>
                     <StatusBadge status={inp.verification_status} />
                   </div>
@@ -894,7 +894,7 @@ function ServicesPageContent() {
             return (
               <div key={m.id} className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm space-y-3">
                 {m.image_url && <AuthorizedAsset url={m.image_url} label={m.equipment_name} />}
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="rounded-md bg-brand-50 px-2.5 py-0.5 text-xs font-bold text-brand-800">
                     {tr(t.equipmentTypes as Record<string, string>, m.equipment_type)}
                   </span>
@@ -906,10 +906,10 @@ function ServicesPageContent() {
                 <p className="text-xs text-slate-600">{m.specifications}</p>
                 <p className="text-xs text-slate-500">{m.location} · {m.provider_name}</p>
                 {user && (
-                  <div className="grid grid-cols-3 gap-2 border-t border-slate-100 pt-3">
-                    <input type="number" min="1" value={b.daysCount} onChange={(e) => setMachBook({ ...machBook, [m.id]: { ...b, daysCount: e.target.value } })} className="rounded-lg border border-slate-300 px-2 py-1 text-xs" placeholder={t.services.daysLabel} />
-                    <input type="date" value={b.startDate} onChange={(e) => setMachBook({ ...machBook, [m.id]: { ...b, startDate: e.target.value } })} className="rounded-lg border border-slate-300 px-2 py-1 text-xs" />
-                    <input type="text" value={b.location} onChange={(e) => setMachBook({ ...machBook, [m.id]: { ...b, location: e.target.value } })} className="rounded-lg border border-slate-300 px-2 py-1 text-xs" placeholder={t.farms.region} />
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 border-t border-slate-100 pt-3">
+                    <input type="number" min="1" value={b.daysCount} onChange={(e) => setMachBook({ ...machBook, [m.id]: { ...b, daysCount: e.target.value } })} className="w-full min-w-0 rounded-lg border border-slate-300 px-2 py-1 text-xs" placeholder={t.services.daysLabel} />
+                    <input type="date" value={b.startDate} onChange={(e) => setMachBook({ ...machBook, [m.id]: { ...b, startDate: e.target.value } })} className="w-full min-w-0 rounded-lg border border-slate-300 px-2 py-1 text-xs" />
+                    <input type="text" value={b.location} onChange={(e) => setMachBook({ ...machBook, [m.id]: { ...b, location: e.target.value } })} className="w-full min-w-0 rounded-lg border border-slate-300 px-2 py-1 text-xs" placeholder={t.farms.region} />
                     <button
                       type="button"
                       onClick={() =>
@@ -919,11 +919,11 @@ function ServicesPageContent() {
                           t.statuses.PENDING,
                         )
                       }
-                      className="col-span-3 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-bold text-white"
+                      className="sm:col-span-3 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-bold text-white"
                     >
                       {t.services.bookNow}
                     </button>
-                    <InlineFeedback feedback={itemFeedback[`mach-book-${m.id}`]} className="col-span-3" />
+                    <InlineFeedback feedback={itemFeedback[`mach-book-${m.id}`]} className="sm:col-span-3" />
                   </div>
                 )}
               </div>
@@ -1018,7 +1018,7 @@ function ServicesPageContent() {
               return (
                 <div key={trItem.id} className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm space-y-3">
                   {trItem.image_url && <AuthorizedAsset url={trItem.image_url} label={trItem.vehicle_title} />}
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="rounded-md bg-brand-50 px-2.5 py-0.5 text-xs font-bold text-brand-800">
                       {tr(t.vehicleTypes as Record<string, string>, trItem.vehicle_type)}
                     </span>
@@ -1165,7 +1165,7 @@ function ServicesPageContent() {
             return (
               <div key={w.id} className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm space-y-3">
                 {w.image_url && <AuthorizedAsset url={w.image_url} label={w.facility_name} />}
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="rounded-md bg-brand-50 px-2.5 py-0.5 text-xs font-bold text-brand-800">{w.location}</span>
                   <span className="text-sm font-extrabold text-brand-800">{Number(w.fee_per_ton_month_etb).toLocaleString()} {t.common.etb}</span>
                 </div>
@@ -1175,10 +1175,10 @@ function ServicesPageContent() {
                   {t.services.capacityTons}: <strong>{w.available_capacity_tons} / {w.total_capacity_tons}</strong>
                 </p>
                 {user && (
-                  <div className="grid grid-cols-4 gap-2 border-t border-slate-100 pt-3">
-                    <input type="text" value={b.product} onChange={(e) => setWareBook({ ...wareBook, [w.id]: { ...b, product: e.target.value } })} className="rounded-lg border border-slate-300 px-2 py-1 text-xs" placeholder={t.marketplace.productName} />
-                    <input type="number" min="0.5" step="0.5" value={b.tons} onChange={(e) => setWareBook({ ...wareBook, [w.id]: { ...b, tons: e.target.value } })} className="rounded-lg border border-slate-300 px-2 py-1 text-xs" placeholder="Tons" />
-                    <input type="number" min="1" max="36" value={b.months} onChange={(e) => setWareBook({ ...wareBook, [w.id]: { ...b, months: e.target.value } })} className="rounded-lg border border-slate-300 px-2 py-1 text-xs" placeholder={t.services.monthsLabel} />
+                  <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 border-t border-slate-100 pt-3">
+                    <input type="text" value={b.product} onChange={(e) => setWareBook({ ...wareBook, [w.id]: { ...b, product: e.target.value } })} className="w-full min-w-0 rounded-lg border border-slate-300 px-2 py-1 text-xs" placeholder={t.marketplace.productName} />
+                    <input type="number" min="0.5" step="0.5" value={b.tons} onChange={(e) => setWareBook({ ...wareBook, [w.id]: { ...b, tons: e.target.value } })} className="w-full min-w-0 rounded-lg border border-slate-300 px-2 py-1 text-xs" placeholder="Tons" />
+                    <input type="number" min="1" max="36" value={b.months} onChange={(e) => setWareBook({ ...wareBook, [w.id]: { ...b, months: e.target.value } })} className="w-full min-w-0 rounded-lg border border-slate-300 px-2 py-1 text-xs" placeholder={t.services.monthsLabel} />
                     <button
                       type="button"
                       onClick={() =>
@@ -1195,7 +1195,7 @@ function ServicesPageContent() {
                     >
                       {t.services.bookNow}
                     </button>
-                    <InlineFeedback feedback={itemFeedback[`ware-book-${w.id}`]} className="col-span-4" />
+                    <InlineFeedback feedback={itemFeedback[`ware-book-${w.id}`]} className="sm:col-span-4" />
                   </div>
                 )}
               </div>
@@ -1398,7 +1398,7 @@ function ServicesPageContent() {
       )}
 
       {checkoutInput && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+        <div className="fixed inset-0 z-[60] flex items-start sm:items-center justify-center bg-slate-900/50 p-4 overflow-y-auto">
           <form
             onSubmit={async (e) => {
               e.preventDefault();
@@ -1423,7 +1423,7 @@ function ServicesPageContent() {
                 setCheckoutInput(null);
               }, t.marketplace.orderPlaced);
             }}
-            className="w-full max-w-md rounded-xl border border-emerald-200 bg-white p-4 shadow-xl space-y-2.5"
+            className="my-auto w-full max-w-md rounded-xl border border-emerald-200 bg-white p-4 shadow-xl space-y-2.5"
           >
             <div className="flex items-center justify-between border-b border-slate-100 pb-2">
               <h3 className="text-sm font-bold text-slate-900">{checkoutInput.name}</h3>

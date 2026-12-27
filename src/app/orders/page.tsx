@@ -608,7 +608,8 @@ export default function OrdersPage() {
                     {/* 5-Step Horizontal Progress Stepper + Subtle Dispute Link */}
                     <div className="rounded-lg border border-emerald-100 bg-white p-3 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="grid flex-1 grid-cols-5 gap-2">
+                        <div className="w-full overflow-x-auto lg:flex-1">
+                          <div className="grid min-w-[380px] grid-cols-5 gap-2">
                           {[
                             { n: 1, label: t.portals.stepOrdered },
                             { n: 2, label: t.portals.stepTransporterSelected },
@@ -634,6 +635,7 @@ export default function OrdersPage() {
                               </div>
                             );
                           })}
+                          </div>
                         </div>
                         <Link
                           href={`/complaints?orderId=${o.id}&tab=complaints`}
@@ -739,11 +741,11 @@ export default function OrdersPage() {
                                     {matchingRoutes.map((rp) => (
                                       <label
                                         key={rp.id}
-                                        className={`flex cursor-pointer items-center justify-between gap-2 rounded-lg border p-2.5 ${
+                                        className={`flex flex-wrap cursor-pointer items-center justify-between gap-2 rounded-lg border p-2.5 ${
                                           ad.selectedRouteId === rp.id ? 'border-brand-600 bg-white font-bold' : 'border-slate-200 bg-white/70'
                                         }`}
                                       >
-                                        <div className="flex items-center gap-2">
+                                        <div className="flex min-w-0 flex-1 items-center gap-2">
                                           <input
                                             type="radio"
                                             name={`route-${o.id}`}
@@ -754,7 +756,7 @@ export default function OrdersPage() {
                                             {rp.provider_name} · {rp.vehicle_title} ({rp.pickup_area} → {rp.destination_area})
                                           </span>
                                         </div>
-                                        <strong className="text-brand-800">{Number(rp.price_etb).toLocaleString()} ETB</strong>
+                                        <strong className="shrink-0 text-brand-800">{Number(rp.price_etb).toLocaleString()} ETB</strong>
                                       </label>
                                     ))}
                                     <button

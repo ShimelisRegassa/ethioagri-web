@@ -285,7 +285,7 @@ export default function AiAssistantPage() {
                 </span>
 
                 <div
-                  className={`max-w-[85%] rounded-2xl p-3.5 text-sm ${
+                  className={`min-w-0 max-w-[85%] break-words rounded-2xl p-3.5 text-sm ${
                     m.sender === 'user'
                       ? 'rounded-tr-none bg-brand-700 text-white'
                       : 'rounded-tl-none border border-emerald-100 bg-slate-50 text-slate-800'
@@ -344,7 +344,7 @@ export default function AiAssistantPage() {
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               placeholder={mode === 'ask' ? t.services.aiQuestionPlaceholder : t.services.aiSymptomsPlaceholder}
-              className="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-brand-600 focus:outline-none"
+              className="min-w-0 flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-brand-600 focus:outline-none"
             />
             <button
               type="submit"

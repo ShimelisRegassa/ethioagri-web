@@ -52,13 +52,13 @@ export function WorkspaceGuard({
         <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
           <Link
             href="/dashboard"
-            className="rounded-xl bg-brand-700 px-4 py-2 text-xs font-bold text-white hover:bg-brand-800"
+            className="rounded-xl bg-brand-700 px-4 py-2.5 text-xs font-bold text-white hover:bg-brand-800"
           >
             {t.portals.returnDashboard}
           </Link>
           <Link
             href="/profile"
-            className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
           >
             {t.portals.switchWorkspace}
           </Link>
@@ -72,7 +72,7 @@ export function WorkspaceGuard({
     return (
       <div className="mx-auto max-w-xl rounded-2xl border border-amber-200 bg-white p-7 shadow-sm space-y-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-amber-100 text-amber-800">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-800">
             <ShieldCheck className="h-5 w-5" />
           </div>
           <div>
@@ -94,7 +94,7 @@ export function WorkspaceGuard({
         <div className="flex flex-wrap gap-2">
           <Link
             href="/profile?tab=verification"
-            className="rounded-xl bg-brand-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-brand-700"
+            className="rounded-xl bg-brand-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-brand-700"
           >
             Submit Verification Documents →
           </Link>

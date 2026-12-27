@@ -147,16 +147,16 @@ export function DirectPaymentCard({
       </div>
 
       {/* Amount & Recipient */}
-      <div className="grid grid-cols-2 gap-2 rounded-lg border border-emerald-100 bg-emerald-50/50 p-3">
-        <div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 rounded-lg border border-emerald-100 bg-emerald-50/50 p-3">
+        <div className="min-w-0">
           <p className="text-[11px] text-slate-500">{t.portals.totalAgreedAmount}</p>
           <p className="text-base font-extrabold text-brand-900">
             {Number(amountEtb || 0).toLocaleString()} {t.common.etb}
           </p>
         </div>
-        <div>
+        <div className="min-w-0">
           <p className="text-[11px] text-slate-500">{t.portals.paymentRecipient}</p>
-          <p className="font-bold text-slate-900">{recipientName}</p>
+          <p className="font-bold text-slate-900 break-words">{recipientName}</p>
         </div>
       </div>
 
@@ -167,7 +167,7 @@ export function DirectPaymentCard({
             {account.bankName} {account.accountHolder ? `· ${account.accountHolder}` : ''}
           </p>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono text-sm font-extrabold text-brand-900">
+            <span className="font-mono text-sm font-extrabold text-brand-900 break-all">
               {revealed ? account.accountNumber : maskNumber(account.accountNumber)}
             </span>
             <div className="flex items-center gap-1.5">
@@ -232,7 +232,7 @@ export function DirectPaymentCard({
               placeholder="TX Reference ID (e.g. FT2612...)"
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
             />
-            <label className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-bold text-brand-800 hover:bg-emerald-100">
+            <label className="flex min-h-[40px] cursor-pointer items-center justify-center gap-2 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-bold text-brand-800 hover:bg-emerald-100">
               {uploading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Upload className="h-3.5 w-3.5" />}
               <span>{uploading ? t.common.uploading : pendingReceiptUrl ? 'Change Receipt' : 'Upload Receipt'}</span>
               <input

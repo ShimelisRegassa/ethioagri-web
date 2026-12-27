@@ -256,11 +256,11 @@ export default function NotificationsPage() {
                 }`}
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex items-start gap-3">
+                  <div className="flex min-w-0 flex-1 items-start gap-3">
                     <Bell className={`mt-0.5 h-5 w-5 shrink-0 ${n.is_read ? 'text-slate-400' : 'text-brand-700'}`} />
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="font-bold text-slate-900">{trNotif(n.title_key, n.params_json)}</h2>
+                        <h2 className="break-words font-bold text-slate-900">{trNotif(n.title_key, n.params_json)}</h2>
                         <span
                           className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                             n.is_read ? 'bg-slate-100 text-slate-600' : 'bg-brand-600 text-white'
@@ -269,12 +269,12 @@ export default function NotificationsPage() {
                           {n.is_read ? t.notifications.readBadge : t.notifications.unreadBadge}
                         </span>
                       </div>
-                      <p className="mt-1 text-sm text-slate-600">{trNotif(n.body_key, n.params_json)}</p>
+                      <p className="mt-1 break-words text-sm text-slate-600">{trNotif(n.body_key, n.params_json)}</p>
                       <p className="mt-1.5 text-xs text-slate-400">{n.created_at?.slice(0, 16).replace('T', ' ')}</p>
                     </div>
                   </div>
 
-                  <div className="flex flex-col items-end gap-1.5 shrink-0">
+                  <div className="flex flex-col items-start sm:items-end gap-1.5 pl-8 sm:pl-0 sm:shrink-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <Link
                         href={n.link_path || '/dashboard'}

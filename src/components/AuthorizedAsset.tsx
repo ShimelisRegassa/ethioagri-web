@@ -124,7 +124,7 @@ export function AuthorizedAsset({ url, label, compact = false, className = '' }:
             <img
               src={blobUrl}
               alt={filename}
-              className={compact ? 'h-16 w-24 object-cover' : 'max-h-48 max-w-xs object-cover'}
+              className={compact ? 'h-16 w-24 object-cover' : 'max-h-48 w-full max-w-xs object-cover'}
             />
             <span className="flex items-center gap-1 bg-slate-900/75 px-2 py-0.5 text-[10px] font-semibold text-white">
               <ImageIcon className="h-3 w-3" />
@@ -138,7 +138,7 @@ export function AuthorizedAsset({ url, label, compact = false, className = '' }:
             role="dialog"
             aria-modal="true"
             aria-label={filename}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
             onClick={() => setLightboxOpen(false)}
           >
             <div
@@ -146,7 +146,7 @@ export function AuthorizedAsset({ url, label, compact = false, className = '' }:
               onClick={(e) => e.stopPropagation()}
             >
               <div className="mb-2 flex items-center justify-between gap-4 border-b border-slate-100 pb-2">
-                <span className="truncate text-xs font-bold text-slate-800">{filename}</span>
+                <span className="min-w-0 flex-1 truncate text-xs font-bold text-slate-800">{filename}</span>
                 <div className="flex items-center gap-2">
                   <a
                     href={blobUrl}
