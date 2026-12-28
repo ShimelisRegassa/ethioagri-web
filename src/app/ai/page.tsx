@@ -306,21 +306,27 @@ export default function AiAssistantPage() {
             .slice(-10)
             .map((m) => ({ role: m.role, content: m.content }));
 
-          const res = await apiRequest<{
+          const res = await apiStream<{
             answerText: string;
             provider: string;
             model: string;
             confidenceLevel: 'LOW' | 'MODERATE' | 'HIGH';
             recommendExpertEscalation: boolean;
-          }>('/ai/ask', {
-            method: 'POST',
-            body: JSON.stringify({
+          }>(
+            '/ai/ask',
+            {
               cropCode: cropContext,
               question: trimmed,
               lang,
               history: historyPayload,
-            }),
-          });
+              stream: true,
+            },
+            (chunk) => {
+              setMessages((prev) =>
+                prev.map((m) => (m.id === tempAiId ? { ...m, content: m.content + chunk } : m)),
+              );
+            },
+          );
 
           setMessages((prev) =>
             prev.map((m) =>
