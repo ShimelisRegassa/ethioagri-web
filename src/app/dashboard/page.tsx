@@ -287,29 +287,35 @@ export default function DashboardPage() {
           { href: '/marketplace', label: t.nav.marketplace, icon: <Store className="h-4 w-4 text-emerald-700" />, style: 'border-emerald-200 hover:bg-emerald-50' },
           { href: '/orders', label: t.nav.orders, icon: <Package className="h-4 w-4 text-slate-700" />, style: 'border-slate-200 hover:bg-slate-50' },
           { href: '/services', label: t.nav.services, icon: <TrendingUp className="h-4 w-4 text-emerald-700" />, style: 'border-emerald-200 hover:bg-emerald-50' },
+          { href: '/ai', label: t.nav.aiAssistant, icon: <Bot className="h-4 w-4 text-emerald-700" />, style: 'border-emerald-200 hover:bg-emerald-50' },
         ];
       case 'INPUT_SUPPLIER':
         return [
           { href: '/supplier', label: t.nav.supplierPortal, icon: <Package className="h-4 w-4 text-emerald-700" />, style: 'border-emerald-200 hover:bg-emerald-50' },
           { href: '/services?tab=prices', label: t.services.tabPrices, icon: <TrendingUp className="h-4 w-4 text-amber-700" />, style: 'border-amber-200 hover:bg-amber-50' },
+          { href: '/ai', label: t.nav.aiAssistant, icon: <Bot className="h-4 w-4 text-emerald-700" />, style: 'border-emerald-200 hover:bg-emerald-50' },
         ];
       case 'TRANSPORT_PROVIDER':
         return [
           { href: '/transport', label: t.nav.transportPortal, icon: <Truck className="h-4 w-4 text-emerald-700" />, style: 'border-emerald-200 hover:bg-emerald-50' },
+          { href: '/ai', label: t.nav.aiAssistant, icon: <Bot className="h-4 w-4 text-emerald-700" />, style: 'border-emerald-200 hover:bg-emerald-50' },
         ];
       case 'WAREHOUSE_PROVIDER':
         return [
           { href: '/warehouse', label: t.nav.warehousePortal, icon: <Warehouse className="h-4 w-4 text-emerald-700" />, style: 'border-emerald-200 hover:bg-emerald-50' },
+          { href: '/ai', label: t.nav.aiAssistant, icon: <Bot className="h-4 w-4 text-emerald-700" />, style: 'border-emerald-200 hover:bg-emerald-50' },
         ];
       case 'MACHINERY_PROVIDER':
         return [
           { href: '/machinery', label: t.nav.machineryPortal, icon: <Tractor className="h-4 w-4 text-emerald-700" />, style: 'border-emerald-200 hover:bg-emerald-50' },
+          { href: '/ai', label: t.nav.aiAssistant, icon: <Bot className="h-4 w-4 text-emerald-700" />, style: 'border-emerald-200 hover:bg-emerald-50' },
         ];
       case 'COOPERATIVE_MANAGER':
         return [
           { href: '/cooperative', label: t.nav.cooperativePortal, icon: <Briefcase className="h-4 w-4 text-emerald-700" />, style: 'border-emerald-200 hover:bg-emerald-50' },
           { href: '/listings', label: t.nav.myListings, icon: <Package className="h-4 w-4 text-amber-700" />, style: 'border-amber-200 hover:bg-amber-50' },
           { href: '/orders', label: t.nav.orders, icon: <Store className="h-4 w-4 text-slate-700" />, style: 'border-slate-200 hover:bg-slate-50' },
+          { href: '/ai', label: t.nav.aiAssistant, icon: <Bot className="h-4 w-4 text-emerald-700" />, style: 'border-emerald-200 hover:bg-emerald-50' },
         ];
       case 'CONSULTANT':
         return [
@@ -320,6 +326,7 @@ export default function DashboardPage() {
       default:
         return [
           { href: '/admin', label: t.nav.admin, icon: <Shield className="h-4 w-4 text-rose-700" />, style: 'border-rose-200 hover:bg-rose-50' },
+          { href: '/ai', label: t.nav.aiAssistant, icon: <Bot className="h-4 w-4 text-emerald-700" />, style: 'border-emerald-200 hover:bg-emerald-50' },
         ];
     }
   };

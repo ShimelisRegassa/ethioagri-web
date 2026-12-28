@@ -7,6 +7,7 @@ import {
   ArrowRight,
   Banknote,
   Bell,
+  Bot,
   Briefcase,
   Check,
   ChevronDown,
@@ -97,6 +98,8 @@ function getNavIcon(key: WorkspaceNavKey) {
       return <Layers className="h-4 w-4 shrink-0" />;
     case 'services':
       return <Compass className="h-4 w-4 shrink-0" />;
+    case 'aiAssistant':
+      return <Bot className="h-4 w-4 shrink-0" />;
     case 'admin':
       return <Shield className="h-4 w-4 shrink-0" />;
     case 'complaints':
@@ -830,9 +833,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             {(!user || ['FARMER', 'BUYER', 'COOPERATIVE_MANAGER', 'CONSULTANT', 'CONTENT_ADMIN'].includes(activeRole || '')) && (
               <Link href="/services" className={topNavClass('/services')}>{t.nav.services}</Link>
             )}
-            {(!user || ['FARMER', 'BUYER', 'COOPERATIVE_MANAGER', 'CONSULTANT'].includes(activeRole || '')) && (
-              <Link href="/ai" className={topNavClass('/ai')}>{t.nav.aiAssistant}</Link>
-            )}
+            <Link href="/ai" className={topNavClass('/ai')}>{t.nav.aiAssistant}</Link>
             <Link href="/careers" className={topNavClass('/careers')}>{t.nav.careers}</Link>
             {user && (
               <Link href="/dashboard" className={topNavClass('/dashboard')}>
@@ -1147,6 +1148,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </footer>
+
+      {/* Floating Quick-Access AI Assistant Launcher across Stakeholder Portals */}
+      {user && pathname !== '/ai' && pathname !== '/login' && pathname !== '/register' && (
+        <Link
+          href="/ai"
+          aria-label={t.nav.aiAssistant}
+          className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-30 inline-flex items-center gap-2 rounded-full bg-brand-700 px-4 py-2.5 text-xs font-bold text-white shadow-lg ring-2 ring-white/80 transition hover:bg-brand-800 hover:scale-105"
+        >
+          <Bot className="h-4 w-4 shrink-0 text-amber-300" />
+          <span>{t.nav.aiAssistant}</span>
+        </Link>
+      )}
 
       {/* Mobile Bottom Navigation */}
       <nav className="fixed bottom-0 left-0 right-0 z-40 grid grid-cols-5 border-t border-emerald-100 bg-white md:hidden">
