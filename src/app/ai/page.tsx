@@ -558,7 +558,7 @@ export default function AiAssistantPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-4">
       {/* Compact Institutional Header */}
-      <div className="rounded-2xl bg-gradient-to-r from-brand-900 via-brand-800 to-brand-700 p-5 sm:p-6 text-white shadow-md flex flex-wrap items-center justify-between gap-3">
+      <div className="rounded-2xl bg-gradient-to-r from-brand-900 via-brand-800 to-brand-700 p-5 sm:p-6 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-300">
             <Bot className="h-4 w-4" />
