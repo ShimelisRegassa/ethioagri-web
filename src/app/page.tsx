@@ -456,7 +456,7 @@ export default function HomePage() {
             <Link
               key={title}
               href={href}
-              className="group flex items-start gap-3 rounded-2xl border border-emerald-100 border-t-4 border-t-brand-600 bg-white/95 backdrop-blur p-4 shadow-lg ring-1 ring-emerald-950/5 transition hover:-translate-y-1 hover:border-t-amber-500 hover:shadow-xl"
+              className="group flex items-start gap-3 rounded-2xl border border-emerald-100 border-t-4 border-t-brand-600 bg-white/95 backdrop-blur p-4 shadow-lg ring-1 ring-emerald-950/5 transition hover:border-t-amber-500 hover:shadow-xl"
             >
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-50 to-brand-100 text-brand-700 group-hover:from-brand-700 group-hover:to-brand-600 group-hover:text-white transition-all shadow-sm">
                 <Icon className="h-5 w-5" />
@@ -504,11 +504,11 @@ export default function HomePage() {
             { Icon: Store, title: t.home.program2Title, desc: t.home.program2Desc, bg: 'from-amber-500 to-amber-700' },
             { Icon: CloudSun, title: t.home.program3Title, desc: t.home.program3Desc, bg: 'from-sky-600 to-brand-700' },
           ].map((p) => (
-            <div key={p.title} className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md space-y-3">
-              <div className={`inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ${p.bg} text-white shadow-sm`}>
+            <div key={p.title} className="flex h-full flex-col rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm transition hover:border-brand-300 hover:shadow-md space-y-3">
+              <div className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${p.bg} text-white shadow-sm`}>
                 <p.Icon className="h-5 w-5" />
               </div>
-              <h3 className="text-base font-extrabold text-slate-900">{p.title}</h3>
+              <h3 className="min-h-[3rem] text-base font-extrabold leading-6 text-slate-900">{p.title}</h3>
               <p className="text-xs leading-relaxed text-slate-600">{p.desc}</p>
             </div>
           ))}
@@ -538,7 +538,7 @@ export default function HomePage() {
               <Link
                 key={item.id}
                 href={`/marketplace/${item.id}`}
-                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-sm transition hover:-translate-y-1 hover:border-brand-500 hover:shadow-lg"
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-sm transition hover:border-brand-500 hover:shadow-lg"
               >
                 <div>
                   <div className="relative h-40 w-full overflow-hidden bg-brand-900">
@@ -557,9 +557,9 @@ export default function HomePage() {
                   </div>
                   <div className="p-4">
                     <h3 className="font-bold text-slate-900 group-hover:text-brand-800 line-clamp-1">{item.product_name}</h3>
-                    {item.crop_code && (
-                      <p className="text-xs font-semibold text-brand-700">{tr(t.crops as Record<string, string>, item.crop_code)}</p>
-                    )}
+                    <p className="min-h-[1rem] text-xs font-semibold text-brand-700">
+                      {item.crop_code ? tr(t.crops as Record<string, string>, item.crop_code) : '\u00A0'}
+                    </p>
                     <p className="mt-2 flex items-center gap-1 text-xs text-slate-600">
                       <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                       <span className="truncate">{item.location}</span>

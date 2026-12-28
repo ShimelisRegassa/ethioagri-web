@@ -892,19 +892,21 @@ function ServicesPageContent() {
           {machinery.map((m) => {
             const b = machBook[m.id] || { daysCount: '2', location: m.location, startDate: new Date().toISOString().slice(0, 10) };
             return (
-              <div key={m.id} className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm space-y-3">
-                {m.image_url && <AuthorizedAsset url={m.image_url} label={m.equipment_name} />}
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded-md bg-brand-50 px-2.5 py-0.5 text-xs font-bold text-brand-800">
-                    {tr(t.equipmentTypes as Record<string, string>, m.equipment_type)}
-                  </span>
-                  <span className="text-sm font-extrabold text-brand-800">
-                    {Number(m.daily_rate_etb).toLocaleString()} {t.common.etb}
-                  </span>
+              <div key={m.id} className="flex h-full flex-col justify-between rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm space-y-3">
+                <div className="space-y-3">
+                  {m.image_url && <AuthorizedAsset url={m.image_url} label={m.equipment_name} />}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="rounded-md bg-brand-50 px-2.5 py-0.5 text-xs font-bold text-brand-800">
+                      {tr(t.equipmentTypes as Record<string, string>, m.equipment_type)}
+                    </span>
+                    <span className="text-sm font-extrabold text-brand-800">
+                      {Number(m.daily_rate_etb).toLocaleString()} {t.common.etb}
+                    </span>
+                  </div>
+                  <h3 className="text-base font-bold text-slate-900">{m.equipment_name}</h3>
+                  <p className="text-xs text-slate-600">{m.specifications}</p>
+                  <p className="text-xs text-slate-500">{m.location} · {m.provider_name}</p>
                 </div>
-                <h3 className="text-base font-bold text-slate-900">{m.equipment_name}</h3>
-                <p className="text-xs text-slate-600">{m.specifications}</p>
-                <p className="text-xs text-slate-500">{m.location} · {m.provider_name}</p>
                 {user && (
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 border-t border-slate-100 pt-3">
                     <input type="number" min="1" value={b.daysCount} onChange={(e) => setMachBook({ ...machBook, [m.id]: { ...b, daysCount: e.target.value } })} className="w-full min-w-0 rounded-lg border border-slate-300 px-2 py-1 text-xs" placeholder={t.services.daysLabel} />
@@ -1163,17 +1165,19 @@ function ServicesPageContent() {
           {warehouses.map((w) => {
             const b = wareBook[w.id] || { product: 'White Teff', tons: '5', months: '2' };
             return (
-              <div key={w.id} className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm space-y-3">
-                {w.image_url && <AuthorizedAsset url={w.image_url} label={w.facility_name} />}
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded-md bg-brand-50 px-2.5 py-0.5 text-xs font-bold text-brand-800">{w.location}</span>
-                  <span className="text-sm font-extrabold text-brand-800">{Number(w.fee_per_ton_month_etb).toLocaleString()} {t.common.etb}</span>
+              <div key={w.id} className="flex h-full flex-col justify-between rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm space-y-3">
+                <div className="space-y-3">
+                  {w.image_url && <AuthorizedAsset url={w.image_url} label={w.facility_name} />}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="rounded-md bg-brand-50 px-2.5 py-0.5 text-xs font-bold text-brand-800">{w.location}</span>
+                    <span className="text-sm font-extrabold text-brand-800">{Number(w.fee_per_ton_month_etb).toLocaleString()} {t.common.etb}</span>
+                  </div>
+                  <h3 className="text-base font-bold text-slate-900">{w.facility_name}</h3>
+                  <p className="text-xs text-slate-600">{w.supported_products}</p>
+                  <p className="text-xs text-slate-600">
+                    {t.services.capacityTons}: <strong>{w.available_capacity_tons} / {w.total_capacity_tons}</strong>
+                  </p>
                 </div>
-                <h3 className="text-base font-bold text-slate-900">{w.facility_name}</h3>
-                <p className="text-xs text-slate-600">{w.supported_products}</p>
-                <p className="text-xs text-slate-600">
-                  {t.services.capacityTons}: <strong>{w.available_capacity_tons} / {w.total_capacity_tons}</strong>
-                </p>
                 {user && (
                   <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 border-t border-slate-100 pt-3">
                     <input type="text" value={b.product} onChange={(e) => setWareBook({ ...wareBook, [w.id]: { ...b, product: e.target.value } })} className="w-full min-w-0 rounded-lg border border-slate-300 px-2 py-1 text-xs" placeholder={t.marketplace.productName} />
