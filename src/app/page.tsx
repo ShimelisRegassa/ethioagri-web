@@ -470,8 +470,47 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Quick Marketplace Search Bar */}
-      <section className="rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm">
+      {/* Live Platform Snapshot Strip & Quick Marketplace Search */}
+      <section className="rounded-2xl border border-emerald-100 bg-white p-4 sm:p-5 shadow-sm space-y-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 border-b border-emerald-50 pb-4">
+          <div className="flex items-center gap-3 rounded-xl bg-emerald-50/60 px-3.5 py-2.5">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-700 text-white">
+              <Store className="h-4 w-4" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-lg font-extrabold leading-tight text-slate-900">{listings.length}</p>
+              <p className="truncate text-[11px] font-semibold text-slate-600">{t.home.featuredListingsTitle}</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 rounded-xl bg-amber-50/70 px-3.5 py-2.5">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-600 text-white">
+              <BarChart3 className="h-4 w-4" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-lg font-extrabold leading-tight text-slate-900">{prices.length}</p>
+              <p className="truncate text-[11px] font-semibold text-slate-600">{t.home.metricMarkets}</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 rounded-xl bg-sky-50/70 px-3.5 py-2.5">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sky-700 text-white">
+              <Award className="h-4 w-4" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-lg font-extrabold leading-tight text-slate-900">{consultants.length}</p>
+              <p className="truncate text-[11px] font-semibold text-slate-600">{t.home.consultantsTitle}</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 rounded-xl bg-emerald-50/60 px-3.5 py-2.5">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-700 text-white">
+              <Building2 className="h-4 w-4" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-lg font-extrabold leading-tight text-slate-900">{cooperatives.length}</p>
+              <p className="truncate text-[11px] font-semibold text-slate-600">{t.home.cooperativesTitle}</p>
+            </div>
+          </div>
+        </div>
+
         <form action="/marketplace" method="GET" className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -490,6 +529,19 @@ export default function HomePage() {
             <span>{t.nav.marketplace}</span>
           </button>
         </form>
+
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          {(['TEFF', 'MAIZE', 'COFFEE', 'WHEAT', 'ONION', 'HARICOT_BEAN'] as const).map((cropCode) => (
+            <Link
+              key={cropCode}
+              href={`/marketplace?q=${encodeURIComponent(tr(t.crops as Record<string, string>, cropCode))}`}
+              className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50/50 px-3 py-1 font-semibold text-brand-800 transition hover:border-brand-500 hover:bg-emerald-100/70"
+            >
+              <Sprout className="h-3 w-3 text-brand-600" />
+              <span>{tr(t.crops as Record<string, string>, cropCode)}</span>
+            </Link>
+          ))}
+        </div>
       </section>
 
       {/* Agricultural Modernization & Extension Pillars */}
@@ -593,7 +645,7 @@ export default function HomePage() {
           <div>
             <h2 className="flex items-center gap-2 text-xl font-extrabold text-slate-900">
               <BarChart3 className="h-5 w-5 text-brand-700" />
-              <span>{t.home.insightsTitle}</span>
+              <span className="text-2xl font-extrabold tracking-tight text-slate-900">{t.home.insightsTitle}</span>
             </h2>
             <p className="mt-1 text-sm text-slate-600">{t.home.insightsSubtitle}</p>
           </div>
@@ -733,7 +785,7 @@ export default function HomePage() {
         return (
           <section className="space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-lg font-extrabold text-slate-900">{t.home.sponsoredAdsTitle}</h2>
+              <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">{t.home.sponsoredAdsTitle}</h2>
               {ads.length > 1 && (
                 <div className="flex items-center gap-1.5">
                   <button
@@ -824,7 +876,7 @@ export default function HomePage() {
       <section className={`grid gap-6 ${bulletins.length > 0 ? 'lg:grid-cols-2' : ''}`}>
         <div className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
+            <h2 className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-slate-900">
               <BookOpen className="h-5 w-5 text-brand-700" />
               <span>{t.home.knowledgeShowcaseTitle}</span>
             </h2>
@@ -849,7 +901,7 @@ export default function HomePage() {
         {bulletins.length > 0 && (
           <div className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
+              <h2 className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-slate-900">
                 <Megaphone className="h-5 w-5 text-amber-600" />
                 <span>{t.home.newsTitle}</span>
               </h2>
@@ -891,7 +943,7 @@ export default function HomePage() {
           {consultants.length > 0 && (
             <div className="min-w-0 rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm space-y-4">
               <div className="flex flex-wrap min-h-[2.5rem] items-center justify-between gap-2">
-                <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
+                <h2 className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-slate-900">
                   <Award className="h-5 w-5 shrink-0 text-brand-700" />
                   <span>{t.home.consultantsTitle}</span>
                 </h2>
@@ -920,7 +972,7 @@ export default function HomePage() {
           {cooperatives.length > 0 && (
             <div className="min-w-0 rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm space-y-4">
               <div className="flex flex-wrap min-h-[2.5rem] items-center justify-between gap-2">
-                <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
+                <h2 className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-slate-900">
                   <Building2 className="h-5 w-5 shrink-0 text-brand-700" />
                   <span>{t.home.cooperativesTitle}</span>
                 </h2>
@@ -949,7 +1001,7 @@ export default function HomePage() {
       <section className="grid gap-6 lg:grid-cols-12">
         <div className="lg:col-span-7 rounded-3xl border border-emerald-100 bg-white p-6 sm:p-7 shadow-sm space-y-4">
           <div className="flex min-h-[2.5rem] items-center justify-between gap-2">
-            <h2 className="text-lg font-extrabold text-slate-900">{t.home.aboutPlatformTitle}</h2>
+            <h2 className="text-xl font-extrabold tracking-tight text-slate-900">{t.home.aboutPlatformTitle}</h2>
             <Link href="/register" className="shrink-0 whitespace-nowrap text-xs font-bold text-brand-700 hover:underline">
               {t.home.ctaRegister} →
             </Link>

@@ -814,7 +814,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <span className="block text-lg font-extrabold tracking-tight text-brand-900">
                   Ethio<span className="text-brand-600">Agri</span>
                 </span>
-                <span className="hidden lg:block text-[11px] font-medium text-slate-500 max-w-[260px] truncate">
+                <span className="hidden xl:block text-[11px] font-medium text-slate-500 whitespace-nowrap">
                   {t.common.brandFull}
                 </span>
               </div>
