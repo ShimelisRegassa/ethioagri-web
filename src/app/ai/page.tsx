@@ -214,6 +214,20 @@ export default function AiAssistantPage() {
     }
   };
 
+  const formatAiError = (err: unknown): string => {
+    if (!(err instanceof ApiClientError)) return t.common.networkError;
+    if (
+      (err.code === 'VALIDATION_ERROR' ||
+        err.code === 'AI_UPSTREAM_ERROR' ||
+        err.code === 'AI_AUTH_ERROR' ||
+        err.code === 'AI_RATE_LIMIT_EXCEEDED') &&
+      err.message
+    ) {
+      return err.message;
+    }
+    return trError(err.code);
+  };
+
   const sendPrompt = async (promptText: string) => {
     const trimmed = promptText.trim();
     if (!trimmed || sending) return;
@@ -346,13 +360,7 @@ export default function AiAssistantPage() {
       } catch (err) {
         setMessages((prev) => prev.filter((m) => m.id !== tempAiId && m.id !== tempUserId));
         setInputText(trimmed);
-        const msg =
-          err instanceof ApiClientError
-            ? err.code === 'VALIDATION_ERROR' || err.code === 'AI_UPSTREAM_ERROR' || err.code === 'AI_AUTH_ERROR'
-              ? err.message
-              : trError(err.code)
-            : t.common.networkError;
-        setErrMsg(msg);
+        setErrMsg(formatAiError(err));
         setLastFailedAction(() => runAction);
       } finally {
         setSending(false);
@@ -410,7 +418,7 @@ export default function AiAssistantPage() {
         const cleaned = prev.filter((m) => m.id !== tempAiId);
         return prevAssistant ? [...cleaned, prevAssistant] : cleaned;
       });
-      setErrMsg(err instanceof ApiClientError ? trError(err.code) : t.common.networkError);
+      setErrMsg(formatAiError(err));
     } finally {
       setSending(false);
       setStreamingId(null);
