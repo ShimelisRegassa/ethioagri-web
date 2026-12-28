@@ -342,7 +342,7 @@ export default function AiAssistantPage() {
         setInputText(trimmed);
         const msg =
           err instanceof ApiClientError
-            ? err.code === 'VALIDATION_ERROR'
+            ? err.code === 'VALIDATION_ERROR' || err.code === 'AI_UPSTREAM_ERROR' || err.code === 'AI_AUTH_ERROR'
               ? err.message
               : trError(err.code)
             : t.common.networkError;
