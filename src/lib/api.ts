@@ -108,6 +108,98 @@ export async function apiRequest<T>(
   return json.data as T;
 }
 
+export async function apiStream<T>(
+  path: string,
+  body: unknown,
+  onDelta: (chunk: string) => void,
+  retryOn401 = true,
+): Promise<T> {
+  const token = getAccessToken();
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+  };
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}${path}`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(body),
+      credentials: 'include',
+    });
+  } catch {
+    throw new ApiClientError('NETWORK_ERROR', 'Network error', 0);
+  }
+
+  if (res.status === 401 && retryOn401 && !path.startsWith('/auth/')) {
+    const newToken = await refreshAccessTokenOnce();
+    if (newToken) {
+      return apiStream<T>(path, body, onDelta, false);
+    }
+  }
+
+  const contentType = res.headers.get('content-type') || '';
+  if (!res.ok || !contentType.includes('text/event-stream')) {
+    const json = await res.json().catch(() => null);
+    if (res.ok && json?.success) return json.data as T;
+    const code = json?.error?.code || 'INTERNAL_ERROR';
+    const message = json?.error?.message || json?.message || 'Request failed';
+    throw new ApiClientError(code, message, res.status);
+  }
+
+  if (!res.body) {
+    throw new ApiClientError('INTERNAL_ERROR', 'Empty stream response', 500);
+  }
+
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+  let finalData: T | null = null;
+
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const events = buffer.split(/\r?\n\r?\n/);
+    buffer = events.pop() ?? '';
+
+    for (const evt of events) {
+      const dataLine = evt
+        .split(/\r?\n/)
+        .filter((l) => l.startsWith('data:'))
+        .map((l) => l.slice(5).trim())
+        .join('');
+      if (!dataLine) continue;
+      let parsed: { type?: string; text?: string; data?: T; error?: { code?: string; message?: string; status?: number } } | null = null;
+      try {
+        parsed = JSON.parse(dataLine);
+      } catch {
+        continue;
+      }
+      if (!parsed) continue;
+      if (parsed.type === 'delta' && typeof parsed.text === 'string') {
+        onDelta(parsed.text);
+      } else if (parsed.type === 'done' && parsed.data !== undefined) {
+        finalData = parsed.data;
+      } else if (parsed.type === 'error') {
+        throw new ApiClientError(
+          parsed.error?.code || 'AI_UPSTREAM_ERROR',
+          parsed.error?.message || 'AI request failed',
+          parsed.error?.status || 500,
+        );
+      }
+    }
+  }
+
+  if (finalData === null) {
+    throw new ApiClientError('AI_UPSTREAM_ERROR', 'Stream ended unexpectedly', 502);
+  }
+  return finalData;
+}
+
 export interface UploadedAttachment {
   id: string;
   stored_name: string;
