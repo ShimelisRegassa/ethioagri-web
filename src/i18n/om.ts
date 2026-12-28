@@ -1008,6 +1008,7 @@ export const om: TranslationDict = {
     AI_SERVICE_UNAVAILABLE: 'Tajaajilli AI yeroo ammaa hin argamu sababiin isaas furtuun API AI sarvarii irratti hin qophaa’ine.',
     AI_RATE_LIMIT_EXCEEDED: 'Daangaan gaaffii AI guuteera. Xiqqoo eegii yaali ykn gara gorsaa mirkaneeffameetti ergi.',
     AI_TIMEOUT: 'Deebiin AI yeroo dheeraa fudhate. Irra deebi’ii yaali.',
+    AI_AUTH_ERROR: 'Furtuun API AI fudhatama dhabeera ykn hayyama hin qabu. Maaloo GEMINI_API_KEY / OPENAI_API_KEY sarvarii irratti mirkaneessi.',
     AI_UPSTREAM_ERROR: 'Tajaajilli AI dogoggora mudate. Xiqqoo booda yaali.',
     INTERNAL_ERROR: 'Dogoggorri hin eegamne uumameera. Irra deebi’ii yaali.',
   },

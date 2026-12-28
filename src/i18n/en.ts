@@ -1006,6 +1006,7 @@ export const en = {
     AI_SERVICE_UNAVAILABLE: 'The AI assistant is currently unavailable because no AI provider API key is configured on the server.',
     AI_RATE_LIMIT_EXCEEDED: 'AI request limit reached. Please wait a moment and try again, or escalate to a verified consultant.',
     AI_TIMEOUT: 'The AI advisor took too long to respond. Please retry or shorten your question.',
+    AI_AUTH_ERROR: 'The configured AI API key was rejected or lacks permission. Please verify GEMINI_API_KEY / OPENAI_API_KEY in backend settings.',
     AI_UPSTREAM_ERROR: 'The AI provider encountered an error. Please retry in a moment.',
     INTERNAL_ERROR: 'An unexpected error occurred. Please try again.',
   },

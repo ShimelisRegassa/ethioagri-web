@@ -1008,6 +1008,7 @@ export const am: TranslationDict = {
     AI_SERVICE_UNAVAILABLE: 'የAI አገልግሎት አሁን አይገኝም፤ የAI አቅራቢ API ቁልፍ በሰርቨሩ ላይ አልተዋቀረም።',
     AI_RATE_LIMIT_EXCEEDED: 'የAI የጥያቄ ገደብ ደርሷል። እባክዎ ትንሽ ቆይተው ይሞክሩ ወይም ወደ ተረጋገጠ አማካሪ ይላኩ።',
     AI_TIMEOUT: 'የAI መልስ በጣም ረጅም ጊዜ ወስዷል። እባክዎ እንደገና ይሞክሩ።',
+    AI_AUTH_ERROR: 'የAI API ቁልፍ ተቀባይነት አላገኘም ወይም ፈቃድ የለውም። እባክዎ በሰርቨሩ ላይ GEMINI_API_KEY / OPENAI_API_KEY ያረጋግጡ።',
     AI_UPSTREAM_ERROR: 'የAI አቅራቢው ስህተት አጋጥሞታል። እባክዎ ትንሽ ቆይተው ይሞክሩ።',
     INTERNAL_ERROR: 'ያልተጠበቀ ስህተት ተከስቷል። እባክዎ እንደገና ይሞክሩ።',
   },
