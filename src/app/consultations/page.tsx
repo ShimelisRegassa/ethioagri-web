@@ -7,7 +7,6 @@ import {
   Banknote,
   Bot,
   Calendar,
-  Camera,
   Check,
   CheckCircle2,
   Copy,
@@ -21,7 +20,6 @@ import {
   Send,
   SlidersHorizontal,
   Stethoscope,
-  Upload,
   User,
   X,
 } from 'lucide-react';
@@ -864,9 +862,20 @@ export default function ConsultationsPage() {
 
                       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-xs font-bold text-brand-800 hover:bg-emerald-100">
-                            <Camera className="h-4 w-4" />
-                            <span>{uploadingReq ? t.common.uploading : t.common.uploadFileBtn}</span>
+                          <label
+                            title={t.common.uploadFileBtn}
+                            aria-label={t.common.uploadFileBtn}
+                            className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border transition ${
+                              reqForm.attachmentUrl
+                                ? 'border-brand-500 bg-emerald-50 text-brand-700'
+                                : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-emerald-50 hover:text-brand-700'
+                            }`}
+                          >
+                            {uploadingReq ? (
+                              <Loader2 className="h-4 w-4 animate-spin text-brand-700" />
+                            ) : (
+                              <Paperclip className="h-4 w-4" />
+                            )}
                             <input
                               type="file"
                               accept="image/jpeg,image/png,image/webp,application/pdf"
@@ -880,12 +889,13 @@ export default function ConsultationsPage() {
                             />
                           </label>
                           {reqForm.attachmentUrl && (
-                            <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-900">
-                              ✓ {reqForm.attachmentName || t.common.fileUploaded}
+                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-semibold text-emerald-900">
+                              <Check className="h-3 w-3" />
+                              <span className="truncate max-w-[140px]">{reqForm.attachmentName || t.common.fileUploaded}</span>
                               <button
                                 type="button"
                                 onClick={() => setReqForm((p) => ({ ...p, attachmentUrl: '', attachmentName: '' }))}
-                                className="ml-1 text-emerald-700 hover:text-rose-700"
+                                className="ml-0.5 text-emerald-700 hover:text-rose-700"
                               >
                                 <X className="h-3 w-3" />
                               </button>
@@ -986,9 +996,16 @@ export default function ConsultationsPage() {
                             }
                             className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5"
                           />
-                          <label className="cursor-pointer inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-semibold">
-                            <Upload className="h-3 w-3" />
-                            <span>{consultPayDraft[activeThread.id]?.receiptUrl ? t.common.fileUploaded : t.portals.uploadReceiptBtn}</span>
+                          <label
+                            title={t.portals.uploadReceiptBtn}
+                            aria-label={t.portals.uploadReceiptBtn}
+                            className={`cursor-pointer inline-flex h-8 w-8 items-center justify-center rounded-full border transition ${
+                              consultPayDraft[activeThread.id]?.receiptUrl
+                                ? 'border-brand-500 bg-emerald-50 text-brand-700'
+                                : 'border-slate-300 bg-white text-slate-600 hover:bg-emerald-50 hover:text-brand-700'
+                            }`}
+                          >
+                            <Paperclip className="h-3.5 w-3.5" />
                             <input
                               type="file"
                               accept="image/jpeg,image/png,image/webp,application/pdf"
@@ -1130,36 +1147,39 @@ export default function ConsultationsPage() {
                     </div>
                   )}
 
-                  {/* Smooth Scrollable Conversation Thread matching AI Assistant */}
-                  <div ref={chatScrollRef} className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+                  {/* Smooth Telegram-Style Conversation Thread */}
+                  <div ref={chatScrollRef} className="flex-1 overflow-y-auto bg-[#eef3ef]/70 p-4 sm:p-5 space-y-3">
                     {loadingThread ? (
                       <div className="flex items-center justify-center py-16 text-xs text-slate-500 gap-2">
                         <Loader2 className="h-4 w-4 animate-spin text-brand-700" />
                         <span>{t.common.loading}</span>
                       </div>
                     ) : messages.length === 0 ? (
-                      <div className={`flex items-start gap-3 ${isConsultant ? '' : 'flex-row-reverse'}`}>
-                        <span
-                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
-                            isConsultant ? 'bg-brand-700 text-white' : 'bg-slate-800 text-white'
-                          }`}
-                        >
-                          <User className="h-4 w-4" />
-                        </span>
+                      <div className={`flex items-end gap-2.5 ${isConsultant ? 'justify-start' : 'justify-end'}`}>
+                        {isConsultant && (
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sky-700 text-white shadow-xs">
+                            <User className="h-4 w-4" />
+                          </span>
+                        )}
                         <div
-                          className={`min-w-0 max-w-[85%] rounded-2xl p-3.5 sm:p-4 text-sm ${
+                          className={`min-w-0 max-w-[85%] sm:max-w-[75%] rounded-2xl px-3.5 py-2.5 text-sm shadow-xs ${
                             isConsultant
-                              ? 'rounded-tl-none border border-emerald-100 bg-slate-50/80 text-slate-800'
-                              : 'rounded-tr-none bg-brand-700 text-white'
+                              ? 'rounded-bl-sm border border-slate-200 bg-white text-slate-900'
+                              : 'rounded-br-sm bg-brand-700 text-white'
                           }`}
                         >
-                          <p
-                            className={`mb-1 text-[11px] font-bold ${
-                              isConsultant ? 'text-brand-800' : 'text-emerald-200'
-                            }`}
-                          >
-                            {activeThread.farmer_name}
-                          </p>
+                          <div className="mb-1 flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+                            <span className={isConsultant ? 'text-sky-700' : 'text-emerald-100'}>
+                              {activeThread.farmer_name}
+                            </span>
+                            <span
+                              className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                                isConsultant ? 'bg-sky-100 text-sky-900' : 'bg-white/20 text-white'
+                              }`}
+                            >
+                              {tr(t.roles, 'FARMER')}
+                            </span>
+                          </div>
                           <p className="whitespace-pre-wrap [overflow-wrap:anywhere] leading-relaxed">
                             {activeThread.description}
                           </p>
@@ -1168,7 +1188,20 @@ export default function ConsultationsPage() {
                               <AuthorizedAsset url={activeThread.attachment_url} compact />
                             </div>
                           )}
+                          <div
+                            className={`mt-1 flex items-center justify-end gap-1 text-[10px] ${
+                              isConsultant ? 'text-slate-400' : 'text-emerald-200'
+                            }`}
+                          >
+                            <span>{formatShortTime(activeThread.created_at)}</span>
+                            {!isConsultant && <Check className="h-3 w-3" />}
+                          </div>
                         </div>
+                        {!isConsultant && (
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-800 text-white shadow-xs">
+                            <User className="h-4 w-4" />
+                          </span>
+                        )}
                       </div>
                     ) : (
                       messages.map((m) => {
@@ -1179,45 +1212,59 @@ export default function ConsultationsPage() {
                         return (
                           <div
                             key={m.id}
-                            className={`flex items-start gap-3 ${isMine ? 'flex-row-reverse' : ''}`}
+                            className={`flex items-end gap-2.5 ${isMine ? 'justify-end' : 'justify-start'}`}
                           >
-                            <span
-                              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
-                                isMine ? 'bg-slate-800 text-white' : 'bg-brand-700 text-white'
-                              }`}
-                            >
-                              {isConsultantMsg ? <Stethoscope className="h-4 w-4" /> : <User className="h-4 w-4" />}
-                            </span>
-
-                            <div
-                              className={`min-w-0 max-w-[88%] sm:max-w-[80%] rounded-2xl p-3.5 sm:p-4 text-sm ${
-                                isMine
-                                  ? 'rounded-tr-none bg-brand-700 text-white'
-                                  : isRec
-                                    ? 'rounded-tl-none border border-amber-300 bg-amber-50/70 text-slate-800'
-                                    : 'rounded-tl-none border border-emerald-100 bg-slate-50/80 text-slate-800'
-                              }`}
-                            >
-                              <div
-                                className={`mb-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold ${
-                                  isMine ? 'text-emerald-200' : 'text-brand-800'
+                            {!isMine && (
+                              <span
+                                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white shadow-xs ${
+                                  isConsultantMsg ? 'bg-brand-700' : 'bg-sky-700'
                                 }`}
                               >
-                                <span className="flex items-center gap-1.5">
-                                  <span>{m.sender_name}</span>
-                                  {isRec && (
-                                    <span
-                                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                                        isMine ? 'bg-amber-400 text-slate-950' : 'bg-amber-200/80 text-amber-950'
-                                      }`}
-                                    >
-                                      {t.portals.typeRecommendation}
-                                    </span>
-                                  )}
+                                {isConsultantMsg ? <Stethoscope className="h-4 w-4" /> : <User className="h-4 w-4" />}
+                              </span>
+                            )}
+
+                            <div
+                              className={`min-w-0 max-w-[85%] sm:max-w-[75%] rounded-2xl px-3.5 py-2.5 text-sm shadow-xs ${
+                                isMine
+                                  ? 'rounded-br-sm bg-brand-700 text-white'
+                                  : isRec
+                                    ? 'rounded-bl-sm border border-amber-300 bg-amber-50 text-slate-900'
+                                    : 'rounded-bl-sm border border-slate-200 bg-white text-slate-900'
+                              }`}
+                            >
+                              <div className="mb-1 flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+                                <span
+                                  className={
+                                    isMine
+                                      ? 'text-emerald-100'
+                                      : isConsultantMsg
+                                        ? 'text-emerald-700'
+                                        : 'text-sky-700'
+                                  }
+                                >
+                                  {m.sender_name}
                                 </span>
-                                <span className={`font-normal text-[10px] ${isMine ? 'text-emerald-200/80' : 'text-slate-400'}`}>
-                                  {formatShortTime(m.created_at)}
+                                <span
+                                  className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                                    isMine
+                                      ? 'bg-white/20 text-white'
+                                      : isConsultantMsg
+                                        ? 'bg-emerald-100 text-emerald-900'
+                                        : 'bg-sky-100 text-sky-900'
+                                  }`}
+                                >
+                                  {tr(t.roles, isConsultantMsg ? 'CONSULTANT' : 'FARMER')}
                                 </span>
+                                {isRec && (
+                                  <span
+                                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                                      isMine ? 'bg-amber-400 text-slate-950' : 'bg-amber-200 text-amber-950'
+                                    }`}
+                                  >
+                                    ★ {t.portals.typeRecommendation}
+                                  </span>
+                                )}
                               </div>
 
                               {isMine ? (
@@ -1232,8 +1279,12 @@ export default function ConsultationsPage() {
                                 </div>
                               )}
 
-                              {!isMine && (
-                                <div className="mt-2 flex items-center justify-end border-t border-slate-200/60 pt-1.5">
+                              <div
+                                className={`mt-1.5 flex items-center justify-between gap-3 text-[10px] ${
+                                  isMine ? 'text-emerald-200' : 'text-slate-400'
+                                }`}
+                              >
+                                {!isMine ? (
                                   <button
                                     type="button"
                                     onClick={() => {
@@ -1241,7 +1292,7 @@ export default function ConsultationsPage() {
                                       setCopiedId(m.id);
                                       setTimeout(() => setCopiedId(null), 1600);
                                     }}
-                                    className="inline-flex min-h-0 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-600 hover:bg-slate-100"
+                                    className="inline-flex min-h-0 items-center gap-1 rounded px-1.5 py-0.5 font-semibold text-slate-500 hover:bg-slate-100 hover:text-slate-800"
                                   >
                                     {copiedId === m.id ? (
                                       <Check className="h-3 w-3 text-emerald-600" />
@@ -1250,9 +1301,25 @@ export default function ConsultationsPage() {
                                     )}
                                     <span>{copiedId === m.id ? t.aiPage.copiedBtn : t.aiPage.copyBtn}</span>
                                   </button>
-                                </div>
-                              )}
+                                ) : (
+                                  <span />
+                                )}
+                                <span className="inline-flex items-center gap-1">
+                                  <span>{formatShortTime(m.created_at)}</span>
+                                  {isMine && <Check className="h-3 w-3" />}
+                                </span>
+                              </div>
                             </div>
+
+                            {isMine && (
+                              <span
+                                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white shadow-xs ${
+                                  isConsultantMsg ? 'bg-brand-800' : 'bg-slate-800'
+                                }`}
+                              >
+                                {isConsultantMsg ? <Stethoscope className="h-4 w-4" /> : <User className="h-4 w-4" />}
+                              </span>
+                            )}
                           </div>
                         );
                       })
@@ -1265,7 +1332,7 @@ export default function ConsultationsPage() {
                     )}
                   </div>
 
-                  {/* Sleek ChatGPT-Style Bottom Composer */}
+                  {/* Telegram-Style Bottom Composer (small paperclip icon + input + send) */}
                   <form
                     onSubmit={(e) => {
                       e.preventDefault();
@@ -1273,27 +1340,12 @@ export default function ConsultationsPage() {
                     }}
                     className="border-t border-emerald-100 bg-white p-3 sm:p-4 space-y-2"
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
+                    {(replyAttachmentUrl || isConsultant) && (
                       <div className="flex flex-wrap items-center gap-2">
-                        <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-emerald-50">
-                          <Paperclip className="h-3.5 w-3.5 text-brand-700" />
-                          <span>{uploadingMsg ? t.common.uploading : t.common.uploadFileBtn}</span>
-                          <input
-                            type="file"
-                            accept="image/jpeg,image/png,image/webp,application/pdf"
-                            className="sr-only"
-                            disabled={uploadingMsg}
-                            onChange={(e) => {
-                              const f = e.target.files?.[0];
-                              e.target.value = '';
-                              if (f) uploadEvidenceFile(f, 'msg');
-                            }}
-                          />
-                        </label>
-
                         {replyAttachmentUrl && (
-                          <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-100 px-2 py-1 text-[11px] font-semibold text-emerald-900">
-                            ✓ {replyAttachmentName || t.common.fileUploaded}
+                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-900">
+                            <Paperclip className="h-3 w-3" />
+                            <span className="truncate max-w-[160px]">{replyAttachmentName || t.common.fileUploaded}</span>
                             <button
                               type="button"
                               onClick={() => {
@@ -1311,20 +1363,47 @@ export default function ConsultationsPage() {
                           <button
                             type="button"
                             onClick={() => setIsRecommendation((v) => !v)}
-                            className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-bold transition ${
+                            className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold transition ${
                               isRecommendation
                                 ? 'border-amber-400 bg-amber-50 text-amber-900'
                                 : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                             }`}
                           >
-                            <Award className="h-3.5 w-3.5" />
+                            <Award className="h-3 w-3" />
                             <span>{t.portals.typeRecommendation}</span>
                           </button>
                         )}
                       </div>
-                    </div>
+                    )}
 
                     <div className="flex items-end gap-2">
+                      <label
+                        title={t.common.uploadFileBtn}
+                        aria-label={t.common.uploadFileBtn}
+                        className={`inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border transition ${
+                          replyAttachmentUrl
+                            ? 'border-brand-500 bg-emerald-50 text-brand-700'
+                            : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-emerald-50 hover:text-brand-700'
+                        }`}
+                      >
+                        {uploadingMsg ? (
+                          <Loader2 className="h-4 w-4 animate-spin text-brand-700" />
+                        ) : (
+                          <Paperclip className="h-4 w-4" />
+                        )}
+                        <input
+                          type="file"
+                          accept="image/jpeg,image/png,image/webp,application/pdf"
+                          className="sr-only"
+                          disabled={uploadingMsg}
+                          onChange={(e) => {
+                            const f = e.target.files?.[0];
+                            e.target.value = '';
+                            if (f) uploadEvidenceFile(f, 'msg');
+                          }}
+                        />
+                      </label>
+
                       <textarea
                         ref={replyTextareaRef}
                         rows={1}
@@ -1343,6 +1422,7 @@ export default function ConsultationsPage() {
                       <button
                         type="submit"
                         disabled={sendingReply || !replyBody.trim()}
+                        aria-label={t.portals.sendMessageBtn}
                         className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-brand-700 px-4 text-sm font-bold text-white shadow-sm hover:bg-brand-800 disabled:opacity-50"
                       >
                         {sendingReply ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
@@ -1479,26 +1559,48 @@ export default function ConsultationsPage() {
                       />
                     </label>
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-xs font-bold text-brand-800 hover:bg-emerald-100">
-                        <Upload className="h-3.5 w-3.5" />
-                        <span>{qaForm.attachmentUrl ? qaForm.attachmentName || t.common.fileUploaded : t.common.uploadFileBtn}</span>
-                        <input
-                          type="file"
-                          accept="image/jpeg,image/png,image/webp,application/pdf"
-                          className="sr-only"
-                          onChange={async (e) => {
-                            const f = e.target.files?.[0];
-                            e.target.value = '';
-                            if (!f) return;
-                            try {
-                              const up = await apiUpload(f, 'QA_ATTACHMENT');
-                              setQaForm((p) => ({ ...p, attachmentUrl: up.url, attachmentName: f.name }));
-                            } catch {
-                              setFeedback({ type: 'err', text: t.common.networkError });
-                            }
-                          }}
-                        />
-                      </label>
+                      <div className="flex items-center gap-2">
+                        <label
+                          title={t.common.uploadFileBtn}
+                          aria-label={t.common.uploadFileBtn}
+                          className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border transition ${
+                            qaForm.attachmentUrl
+                              ? 'border-brand-500 bg-emerald-50 text-brand-700'
+                              : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-emerald-50 hover:text-brand-700'
+                          }`}
+                        >
+                          <Paperclip className="h-4 w-4" />
+                          <input
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp,application/pdf"
+                            className="sr-only"
+                            onChange={async (e) => {
+                              const f = e.target.files?.[0];
+                              e.target.value = '';
+                              if (!f) return;
+                              try {
+                                const up = await apiUpload(f, 'QA_ATTACHMENT');
+                                setQaForm((p) => ({ ...p, attachmentUrl: up.url, attachmentName: f.name }));
+                              } catch {
+                                setFeedback({ type: 'err', text: t.common.networkError });
+                              }
+                            }}
+                          />
+                        </label>
+                        {qaForm.attachmentUrl && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-semibold text-emerald-900">
+                            <Check className="h-3 w-3" />
+                            <span className="truncate max-w-[140px]">{qaForm.attachmentName || t.common.fileUploaded}</span>
+                            <button
+                              type="button"
+                              onClick={() => setQaForm((p) => ({ ...p, attachmentUrl: '', attachmentName: '' }))}
+                              className="ml-0.5 text-emerald-700 hover:text-rose-700"
+                            >
+                              <X className="h-3 w-3" />
+                            </button>
+                          </span>
+                        )}
+                      </div>
                       <div className="flex items-center gap-2">
                         {qaQuestions.length > 0 && (
                           <button
@@ -1612,10 +1714,32 @@ export default function ConsultationsPage() {
                     }}
                     className="border-t border-emerald-100 bg-white p-3 sm:p-4 space-y-2"
                   >
-                    <div className="flex flex-wrap items-center gap-2">
-                      <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-emerald-50">
-                        <Paperclip className="h-3.5 w-3.5 text-brand-700" />
-                        <span>{qaAnswerUrl ? t.common.fileUploaded : t.common.uploadFileBtn}</span>
+                    {qaAnswerUrl && (
+                      <div className="flex items-center gap-2">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-900">
+                          <Check className="h-3 w-3" />
+                          <span>{t.common.fileUploaded}</span>
+                          <button
+                            type="button"
+                            onClick={() => setQaAnswerUrl('')}
+                            className="ml-0.5 text-emerald-700 hover:text-rose-700"
+                          >
+                            <X className="h-3 w-3" />
+                          </button>
+                        </span>
+                      </div>
+                    )}
+                    <div className="flex items-end gap-2">
+                      <label
+                        title={t.common.uploadFileBtn}
+                        aria-label={t.common.uploadFileBtn}
+                        className={`inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border transition ${
+                          qaAnswerUrl
+                            ? 'border-brand-500 bg-emerald-50 text-brand-700'
+                            : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-emerald-50 hover:text-brand-700'
+                        }`}
+                      >
+                        <Paperclip className="h-4 w-4" />
                         <input
                           type="file"
                           accept="image/jpeg,image/png,image/webp,application/pdf"
@@ -1633,8 +1757,6 @@ export default function ConsultationsPage() {
                           }}
                         />
                       </label>
-                    </div>
-                    <div className="flex items-end gap-2">
                       <textarea
                         rows={1}
                         required

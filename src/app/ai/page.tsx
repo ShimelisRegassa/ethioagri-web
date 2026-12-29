@@ -12,6 +12,7 @@ import {
   Loader2,
   Menu,
   MessageSquarePlus,
+  Paperclip,
   RefreshCw,
   Send,
   Sparkles,
@@ -243,7 +244,7 @@ export default function AiAssistantPage() {
 
       const tempUserId = `temp-u-${Date.now()}`;
       const tempAiId = `temp-a-${Date.now()}`;
-      const attachedUrl = symptomMode && imageUrl ? imageUrl : null;
+      const attachedUrl = imageUrl || null;
 
       const userTurn: ChatMessage = {
         id: tempUserId,
@@ -704,7 +705,7 @@ export default function AiAssistantPage() {
           </div>
 
           {/* Scrollable Message List */}
-          <div ref={chatScrollRef} className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
+          <div ref={chatScrollRef} className="flex-1 overflow-y-auto bg-[#eef3ef]/60 p-4 sm:p-6 space-y-4">
             {loadingThread ? (
               <div className="flex items-center justify-center py-16 text-xs text-slate-500 gap-2">
                 <Loader2 className="h-4 w-4 animate-spin text-brand-700" />
@@ -766,10 +767,10 @@ export default function AiAssistantPage() {
                     </span>
 
                     <div
-                      className={`min-w-0 max-w-[88%] sm:max-w-[82%] rounded-2xl p-3.5 sm:p-4 text-sm ${
+                      className={`min-w-0 max-w-[88%] sm:max-w-[82%] rounded-2xl p-3.5 sm:p-4 text-sm shadow-xs ${
                         isUser
-                          ? 'rounded-tr-none bg-brand-700 text-white'
-                          : 'rounded-tl-none border border-emerald-100 bg-slate-50/80 text-slate-800'
+                          ? 'rounded-br-sm bg-brand-700 text-white'
+                          : 'rounded-bl-sm border border-slate-200 bg-white text-slate-800'
                       }`}
                     >
                       <div
@@ -888,21 +889,52 @@ export default function AiAssistantPage() {
               e.preventDefault();
               sendPrompt(inputText);
             }}
-            className="border-t border-emerald-100 bg-white p-3 sm:p-4 space-y-2.5"
+            className="border-t border-emerald-100 bg-white p-3 sm:p-4 space-y-2"
           >
-            {symptomMode && (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50/60 px-3 py-2 text-xs">
-                <label className="flex cursor-pointer items-center gap-2 font-semibold text-slate-700">
-                  <Camera className="h-4 w-4 text-brand-700 shrink-0" />
-                  <span>{t.aiPage.uploadImageLabel}</span>
+            {imageName && (
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-semibold text-emerald-900">
+                  <Camera className="h-3 w-3" />
+                  <span className="truncate max-w-[200px]">{imageName}</span>
+                  <button
+                    type="button"
+                    aria-label={t.common.cancel}
+                    onClick={() => {
+                      setImageName('');
+                      setImageUrl('');
+                    }}
+                    className="ml-0.5 text-emerald-700 hover:text-rose-700"
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                </span>
+              </div>
+            )}
+
+            <div className="flex items-end gap-2">
+              {user && (
+                <label
+                  title={t.aiPage.uploadImageLabel}
+                  aria-label={t.aiPage.uploadImageLabel}
+                  className={`inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border transition ${
+                    imageUrl
+                      ? 'border-brand-500 bg-emerald-50 text-brand-700'
+                      : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-emerald-50 hover:text-brand-700'
+                  }`}
+                >
+                  {uploadingImg ? (
+                    <Loader2 className="h-4 w-4 animate-spin text-brand-700" />
+                  ) : (
+                    <Paperclip className="h-4 w-4" />
+                  )}
                   <input
                     type="file"
                     accept="image/jpeg,image/png,image/webp"
-                    disabled={!user || uploadingImg}
+                    disabled={uploadingImg}
                     onChange={async (e) => {
                       const f = e.target.files?.[0];
                       e.target.value = '';
-                      if (!f || !user) return;
+                      if (!f) return;
                       setImageName(f.name);
                       setUploadingImg(true);
                       setErrMsg(null);
@@ -919,19 +951,9 @@ export default function AiAssistantPage() {
                     }}
                     className="sr-only"
                   />
-                  <span className="rounded-lg border border-emerald-200 bg-white px-2.5 py-1 text-[11px] font-bold text-brand-800 hover:bg-emerald-50">
-                    {uploadingImg ? t.common.uploading : t.common.uploadFileBtn}
-                  </span>
                 </label>
-                {imageName && (
-                  <span className="text-[11px] font-semibold text-emerald-800 truncate max-w-[200px]">
-                    ✓ {imageName}
-                  </span>
-                )}
-              </div>
-            )}
+              )}
 
-            <div className="flex items-end gap-2">
               <textarea
                 ref={textareaRef}
                 rows={1}

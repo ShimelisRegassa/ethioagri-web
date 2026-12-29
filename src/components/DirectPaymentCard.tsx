@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Banknote, CheckCircle2, Copy, Eye, EyeOff, Loader2, Upload } from 'lucide-react';
+import { Banknote, CheckCircle2, Copy, Eye, EyeOff, Loader2, Paperclip } from 'lucide-react';
 import { ApiClientError, apiUpload } from '@/lib/api';
 import { useI18n } from '@/i18n';
 import { AuthorizedAsset } from './AuthorizedAsset';
@@ -232,9 +232,13 @@ export function DirectPaymentCard({
               placeholder="TX Reference ID (e.g. FT2612...)"
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
             />
-            <label className="flex min-h-[40px] cursor-pointer items-center justify-center gap-2 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-bold text-brand-800 hover:bg-emerald-100">
-              {uploading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Upload className="h-3.5 w-3.5" />}
-              <span>{uploading ? t.common.uploading : pendingReceiptUrl ? 'Change Receipt' : 'Upload Receipt'}</span>
+            <label
+              title={t.portals.uploadReceiptBtn}
+              aria-label={t.portals.uploadReceiptBtn}
+              className="flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-bold text-brand-800 hover:bg-emerald-100"
+            >
+              {uploading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Paperclip className="h-3.5 w-3.5" />}
+              <span>{uploading ? t.common.uploading : pendingReceiptUrl ? t.common.fileUploaded : t.portals.uploadReceiptBtn}</span>
               <input
                 type="file"
                 accept="image/jpeg,image/png,image/webp,application/pdf"
