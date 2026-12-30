@@ -59,8 +59,17 @@ html.dark {
 html.dark .bg-white,
 html.dark .bg-white\/95,
 html.dark .bg-white\/90,
-html.dark .bg-white\/80 {
+html.dark .bg-white\/85,
+html.dark .bg-white\/80,
+html.dark .bg-white\/\[0\.98\] {
   background-color: #122019 !important;
+}
+
+html.dark .bg-white\/75,
+html.dark .bg-white\/70,
+html.dark .bg-white\/65,
+html.dark .bg-white\/60 {
+  background-color: rgba(18, 32, 25, 0.88) !important;
 }
 
 html.dark .bg-slate-50,
@@ -143,6 +152,25 @@ html.dark .from-amber-50 {
   --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
 }
 
+html.dark .from-sky-100,
+html.dark .from-sky-100\/85,
+html.dark .from-sky-100\/80 {
+  --tw-gradient-from: rgba(9, 20, 14, 0.88) var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(9 20 14 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+html.dark .via-sky-50\/45,
+html.dark .via-sky-50\/40 {
+  --tw-gradient-to: rgb(13 28 20 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), rgba(13, 28, 20, 0.72) var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+}
+
+html.dark .via-emerald-50 {
+  --tw-gradient-to: rgb(18 32 25 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), #152b20 var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+}
+
 html.dark .from-slate-50 {
   --tw-gradient-from: #182920 var(--tw-gradient-from-position) !important;
   --tw-gradient-to: rgb(24 41 32 / 0) var(--tw-gradient-to-position) !important;
@@ -184,11 +212,13 @@ html.dark .border-slate-200\/80,
 html.dark .border-slate-200\/70,
 html.dark .border-slate-200\/60,
 html.dark .border-slate-300,
+html.dark .border-white\/80,
+html.dark .border-white\/85,
 html.dark .border-emerald-50,
 html.dark .border-emerald-100,
 html.dark .border-emerald-200,
 html.dark .border-emerald-300 {
-  border-color: rgba(154, 190, 166, 0.22) !important;
+  border-color: rgba(154, 190, 166, 0.24) !important;
 }
 
 html.dark .border-amber-100,

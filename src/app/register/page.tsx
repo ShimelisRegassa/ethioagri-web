@@ -271,13 +271,13 @@ export default function RegisterPage() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-left opacity-90"
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-sky-100/80 via-sky-50/40 to-emerald-950/35" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-sky-100/80 via-sky-50/40 to-emerald-950/35 dark:from-[#07110c]/88 dark:via-[#0d1c14]/75 dark:to-[#07110c]/85" />
       <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-emerald-950/60 to-transparent" />
 
       <div className="relative z-10 mx-auto grid w-full max-w-5xl items-start gap-6 px-4 sm:px-6 lg:grid-cols-12">
         {/* Left Side Text Positioned Cleanly */}
         <div className="flex flex-col items-center justify-center text-center lg:sticky lg:top-24 lg:col-span-5 lg:items-start lg:text-left">
-          <div className="inline-flex flex-col items-center lg:items-start rounded-2xl bg-white/75 backdrop-blur-md px-6 py-6 border border-white/85 shadow-lg">
+          <div className="inline-flex flex-col items-center lg:items-start rounded-2xl bg-white/75 dark:bg-[#122019]/90 backdrop-blur-md px-6 py-6 border border-white/85 dark:border-slate-700/80 shadow-lg">
             <svg viewBox="0 0 96 96" fill="none" className="h-14 w-14 drop-shadow-sm" aria-hidden="true">
               <circle cx="48" cy="48" r="44" fill="#ffffff" fillOpacity="0.95" stroke="#15803d" strokeWidth="2.5" />
               <circle cx="58" cy="30" r="10" fill="#facc15" />
@@ -300,9 +300,9 @@ export default function RegisterPage() {
           </div>
         </div>
 
-        {/* Compact Modern White Registration Card */}
+        {/* Compact Modern Registration Card */}
         <div className="lg:col-span-7 flex justify-center lg:justify-end">
-          <div className="w-full max-w-xl rounded-2xl border border-emerald-100 bg-white/[0.98] p-5 sm:p-6 shadow-2xl backdrop-blur-sm">
+          <div className="w-full max-w-xl rounded-2xl border border-emerald-100 bg-white/[0.98] dark:border-slate-700/80 dark:bg-[#122019]/95 p-5 sm:p-6 shadow-2xl backdrop-blur-sm">
           <div className="flex items-start gap-3 border-b border-emerald-100 pb-4">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-brand-700 border border-emerald-200">
               <UserPlus className="h-5 w-5" />
