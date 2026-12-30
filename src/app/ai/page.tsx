@@ -649,8 +649,8 @@ export default function AiAssistantPage() {
         {/* Main Chat Panel */}
         <div className="flex min-w-0 flex-col min-h-0">
           {/* Chat Workspace Toolbar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 bg-slate-50/50 px-4 py-2.5">
-            <div className="flex min-w-0 items-center gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between border-b border-emerald-100 bg-slate-50/50 px-3 sm:px-4 py-2.5">
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => setSidebarOpen(true)}

@@ -390,7 +390,7 @@ function ServicesPageContent() {
       key={id}
       type="button"
       onClick={() => setTab(id)}
-      className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition ${
+      className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition ${
         tab === id ? 'bg-brand-600 text-white shadow-sm' : 'bg-white text-slate-700 border border-emerald-100 hover:bg-brand-50'
       }`}
     >
@@ -409,7 +409,7 @@ function ServicesPageContent() {
         <p className="mt-1 text-sm text-slate-600">{t.services.subtitle}</p>
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex items-center gap-2 overflow-x-auto pb-1.5 md:flex-wrap md:overflow-visible md:pb-0">
         {tabBtn('prices', t.services.tabPrices, TrendingUp)}
         {tabBtn('inputs', t.services.tabInputs, Package)}
         {tabBtn('weather', t.services.tabWeather, CloudRain)}
@@ -714,7 +714,7 @@ function ServicesPageContent() {
                               <strong>Provider:</strong> {po.transport_provider_name}
                             </p>
                           )}
-                          <div className="flex flex-wrap gap-2">
+                          <div className="flex items-center gap-2 overflow-x-auto pb-1.5 md:flex-wrap md:overflow-visible md:pb-0">
                             <button
                               type="button"
                               onClick={() =>

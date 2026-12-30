@@ -214,14 +214,14 @@ function ThemeToggleButton() {
       title={label}
       aria-label={label}
       data-testid="theme-toggle-btn"
-      className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-emerald-400/30 bg-brand-800/90 px-2.5 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-700"
+      className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border border-emerald-400/30 bg-brand-800/90 px-2 sm:px-2.5 py-1 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-700"
     >
       {isDark ? (
         <Sun className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
       ) : (
         <Moon className="h-3.5 w-3.5 text-emerald-200" aria-hidden="true" />
       )}
-      <span className="hidden sm:inline">{label}</span>
+      <span className="hidden md:inline">{label}</span>
     </button>
   );
 }
@@ -275,13 +275,13 @@ export function LanguageSwitcher() {
         aria-expanded={open}
         aria-label={t.common.selectLanguage}
         data-testid="lang-dropdown-trigger"
-        className="inline-flex min-h-[34px] items-center gap-2 rounded-lg border border-emerald-400/30 bg-brand-800/90 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-700"
+        className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border border-emerald-400/30 bg-brand-800/90 px-2 sm:px-3 py-1 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-700"
       >
-        <Globe className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
+        <Globe className="h-3.5 w-3.5 shrink-0 text-emerald-300" aria-hidden="true" />
         <span className="rounded bg-white/15 px-1.5 py-0.5 text-[10px] font-bold tracking-wider">
           {currentShort}
         </span>
-        <span>{t.languages[lang]}</span>
+        <span className="hidden sm:inline">{t.languages[lang]}</span>
         <ChevronDown
           className={`h-3.5 w-3.5 text-emerald-200 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
           aria-hidden="true"
@@ -373,13 +373,13 @@ function WorkspaceSwitcher() {
         data-testid="workspace-switcher"
         aria-haspopup={multiRole ? 'listbox' : undefined}
         aria-expanded={multiRole ? open : undefined}
-        className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border border-amber-300/40 bg-amber-500/20 px-2.5 py-1 text-xs font-bold text-amber-100 ${
+        className={`inline-flex min-h-[32px] max-w-[130px] sm:max-w-none items-center gap-1.5 rounded-lg border border-amber-300/40 bg-amber-500/20 px-2 sm:px-2.5 py-1 text-xs font-bold text-amber-100 ${
           multiRole ? 'cursor-pointer hover:bg-amber-500/30' : 'cursor-default'
         }`}
       >
-        <Layers className="h-3.5 w-3.5 text-amber-300" />
-        <span>{tr(t.roles, activeRole || 'FARMER')}</span>
-        {multiRole && <ChevronDown className="h-3.5 w-3.5 text-amber-200" />}
+        <Layers className="h-3.5 w-3.5 shrink-0 text-amber-300" />
+        <span className="truncate">{tr(t.roles, activeRole || 'FARMER')}</span>
+        {multiRole && <ChevronDown className="h-3.5 w-3.5 shrink-0 text-amber-200" />}
       </button>
 
       {open && multiRole && (
@@ -764,16 +764,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen flex flex-col bg-transparent pb-20 md:pb-0">
       {/* Top Institutional Utility Bar */}
       <div className="bg-brand-900 text-emerald-50">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 text-xs">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
-            <span className="hidden sm:inline font-medium tracking-wide text-emerald-100">
+        <div className="mx-auto flex max-w-7xl items-center justify-end md:justify-between gap-2 px-3 sm:px-4 py-1.5 text-xs">
+          <div className="hidden md:flex items-center gap-2 min-w-0">
+            <span className="inline-flex h-2 w-2 shrink-0 rounded-full bg-emerald-400" aria-hidden="true" />
+            <span className="truncate font-medium tracking-wide text-emerald-100">
               {t.common.ministryTagline}
             </span>
-            <span className="font-semibold text-emerald-100 sm:hidden">{t.common.brandName}</span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <WorkspaceSwitcher />
             <ThemeToggleButton />
             <LanguageSwitcher />
@@ -844,7 +843,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <EthioAgriMark className="h-10 w-10 shrink-0 drop-shadow-sm transition-transform group-hover:scale-105" />
               <div className="leading-tight">
                 <span className="block text-lg font-extrabold tracking-tight text-brand-900">
-                  Ethio<span className="text-brand-600">Agri</span>
+                  Ethio<span className="text-brand-600 dark:text-emerald-400">Agri</span>
                 </span>
                 <span className="hidden xl:block text-[11px] font-medium text-slate-500 whitespace-nowrap">
                   {t.common.brandFull}
@@ -1186,10 +1185,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <Link
           href="/ai"
           aria-label={t.nav.aiAssistant}
-          className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-30 inline-flex items-center gap-2 rounded-full bg-brand-700 px-4 py-2.5 text-xs font-bold text-white shadow-lg ring-2 ring-white/80 transition hover:bg-brand-800 hover:scale-105"
+          className="fixed bottom-20 right-3 md:bottom-6 md:right-6 z-30 inline-flex h-11 w-11 md:h-auto md:w-auto items-center justify-center gap-2 rounded-full bg-brand-700 p-0 md:px-4 md:py-2.5 text-xs font-bold text-white shadow-lg ring-2 ring-white/80 transition hover:bg-brand-800 hover:scale-105"
         >
-          <Bot className="h-4 w-4 shrink-0 text-amber-300" />
-          <span>{t.nav.aiAssistant}</span>
+          <Bot className="h-5 w-5 md:h-4 md:w-4 shrink-0 text-amber-300" />
+          <span className="hidden md:inline">{t.nav.aiAssistant}</span>
         </Link>
       )}
 

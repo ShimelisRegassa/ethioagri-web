@@ -842,7 +842,7 @@ function AdminPageContent() {
         </div>
 
         {activeSection && (
-          <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-4">
+          <div className="flex items-center gap-2 overflow-x-auto border-t border-slate-100 pt-4 pb-1 md:flex-wrap md:overflow-visible md:pb-0">
             {activeSection.tabs.map((tid) => {
               const isTopicActive = tab === tid;
               return (
@@ -850,7 +850,7 @@ function AdminPageContent() {
                   key={tid}
                   type="button"
                   onClick={() => setTab(tid)}
-                  className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
+                  className={`shrink-0 whitespace-nowrap rounded-xl px-4 py-2 text-xs font-bold transition ${
                     isTopicActive
                       ? 'bg-brand-700 text-white shadow-sm'
                       : 'border border-slate-200 bg-slate-50/70 text-slate-700 hover:bg-emerald-50 hover:text-brand-800'

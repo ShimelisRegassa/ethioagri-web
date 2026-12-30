@@ -396,10 +396,10 @@ export default function HomePage() {
                 {slideSubtitle(currentSlide)}
               </p>
 
-              <div className="flex flex-wrap gap-3 pt-2">
+              <div className="grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:gap-3 pt-2">
                 <Link
                   href={currentSlide.cta_link || '/marketplace'}
-                  className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-sm font-extrabold text-slate-950 shadow-lg transition hover:bg-amber-300"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-sm font-extrabold text-slate-950 shadow-lg transition hover:bg-amber-300"
                 >
                   <span>{slideCta(currentSlide)}</span>
                   <ArrowRight className="h-4 w-4" />
@@ -407,14 +407,14 @@ export default function HomePage() {
                 {user ? (
                   <Link
                     href="/dashboard"
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/40 bg-white/15 px-5 py-3 text-sm font-bold text-white backdrop-blur-md hover:bg-white/25"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/40 bg-white/15 px-5 py-3 text-sm font-bold text-white backdrop-blur-md hover:bg-white/25"
                   >
                     <span>{t.home.ctaDashboard}</span>
                   </Link>
                 ) : (
                   <Link
                     href="/register"
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/40 bg-white/15 px-5 py-3 text-sm font-bold text-white backdrop-blur-md hover:bg-white/25"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/40 bg-white/15 px-5 py-3 text-sm font-bold text-white backdrop-blur-md hover:bg-white/25"
                   >
                     <span>{t.home.ctaRegister}</span>
                   </Link>
@@ -1057,26 +1057,26 @@ export default function HomePage() {
           </span>
           <h2 className="text-xl font-extrabold tracking-tight text-slate-900">{t.supportPage.title}</h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{t.supportPage.subtitle}</p>
-          <div className="flex flex-wrap gap-2 pt-1 text-xs">
+          <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap pt-1 text-xs">
             <a
               href={`mailto:${t.home.footerEmail}`}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/60 px-3 py-2 font-semibold text-brand-900 hover:bg-emerald-100"
+              className="inline-flex items-center justify-center sm:justify-start gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/60 px-3 py-2 font-semibold text-brand-900 hover:bg-emerald-100"
             >
-              <Mail className="h-3.5 w-3.5 text-brand-700" />
-              <span>{t.home.footerEmail}</span>
+              <Mail className="h-3.5 w-3.5 shrink-0 text-brand-700" />
+              <span className="truncate">{t.home.footerEmail}</span>
             </a>
             <a
               href="https://t.me/Redeemed2334"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50/70 px-3 py-2 font-semibold text-sky-900 hover:bg-sky-100"
+              className="inline-flex items-center justify-center sm:justify-start gap-1.5 rounded-xl border border-sky-200 bg-sky-50/70 px-3 py-2 font-semibold text-sky-900 hover:bg-sky-100"
             >
-              <MessageCircle className="h-3.5 w-3.5 text-sky-700" />
+              <MessageCircle className="h-3.5 w-3.5 shrink-0 text-sky-700" />
               <span>@Redeemed2334</span>
             </a>
             <Link
               href="/support"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-brand-700 px-4 py-2 font-bold text-white shadow-sm hover:bg-brand-800"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-700 px-4 py-2 font-bold text-white shadow-sm hover:bg-brand-800"
             >
               <span>{t.supportPage.homeCta}</span>
               <ArrowRight className="h-3.5 w-3.5" />
