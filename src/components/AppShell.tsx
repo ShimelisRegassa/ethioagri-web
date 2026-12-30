@@ -835,6 +835,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             )}
             <Link href="/ai" className={topNavClass('/ai')}>{t.nav.aiAssistant}</Link>
             <Link href="/careers" className={topNavClass('/careers')}>{t.nav.careers}</Link>
+            <Link href="/support" className={topNavClass('/support')}>{t.nav.support}</Link>
             {user && (
               <Link href="/dashboard" className={topNavClass('/dashboard')}>
                 <LayoutDashboard className="h-3.5 w-3.5" />
@@ -885,6 +886,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Link href="/services" className={sidebarLinkClass('/services')}>{t.nav.services}</Link>
                 <Link href="/ai" className={sidebarLinkClass('/ai')}>{t.nav.aiAssistant}</Link>
                 <Link href="/careers" className={sidebarLinkClass('/careers')}>{t.nav.careers}</Link>
+                <Link href="/support" className={sidebarLinkClass('/support')}>{t.nav.support}</Link>
                 <Link href="/register" className={sidebarLinkClass('/register')}>{t.nav.register}</Link>
               </div>
             )}
@@ -950,7 +952,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </div>
 
       <footer className="relative overflow-hidden border-t border-emerald-100 bg-gradient-to-b from-emerald-50/70 via-white to-emerald-50/50 text-xs text-slate-600">
-        {pathname === '/' && (
+        {['/', '/marketplace', '/services', '/ai', '/careers', '/support'].includes(pathname) && (
         <div className="relative z-10 mx-auto grid max-w-7xl gap-5 px-4 pt-8 pb-6 sm:grid-cols-2 lg:grid-cols-12">
           {/* Column 1: Brand, Contact Pills & Channels */}
           <div className="lg:col-span-3 space-y-2.5">
@@ -1062,7 +1064,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               {[
                 { href: '/register', label: t.nav.register },
                 { href: '/login', label: t.nav.login },
-                { href: user ? '/complaints' : '/login', label: t.home.footerSupportTitle },
+                { href: '/support', label: t.home.footerSupportTitle },
+                { href: user ? '/complaints' : '/support', label: t.nav.complaints },
                 { href: user ? '/settings' : '/login', label: t.nav.settings },
                 { href: '/careers', label: t.nav.careers },
               ].map((item, idx) => (
