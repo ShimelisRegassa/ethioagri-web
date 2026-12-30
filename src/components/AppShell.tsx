@@ -22,7 +22,6 @@ import {
   LayoutDashboard,
   LayoutGrid,
   Layers,
-  Lightbulb,
   Loader2,
   LogIn,
   LogOut,
@@ -30,7 +29,6 @@ import {
   MapPin,
   Menu,
   MessageSquareText,
-  Moon,
   Package,
   Settings,
   Shield,
@@ -38,7 +36,6 @@ import {
   ShieldCheck,
   Sprout,
   Store,
-  Sun,
   Tractor,
   Trash2,
   Truck,
@@ -51,7 +48,6 @@ import {
 import { useI18n, type SupportedLang } from '@/i18n';
 import { apiRequest, notifyNotificationsChanged, resolveAssetUrl } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
-import { useTheme } from '@/lib/theme';
 import { getActiveRole, getWorkspaceNavLinks, normalizeRole, type WorkspaceNavKey } from '@/lib/workspaces';
 
 const LANG_META: { code: SupportedLang; short: string }[] = [
@@ -199,27 +195,6 @@ function WorkspaceSidebarLinks({
         </Link>
       ))}
     </nav>
-  );
-}
-
-function ThemeToggleButton() {
-  const { theme, toggleTheme } = useTheme();
-  const { t } = useI18n();
-  const isDark = theme === 'dark';
-  const label = isDark ? t.common.lightMode : t.common.darkMode;
-
-  return (
-    <button
-      type="button"
-      onClick={toggleTheme}
-      title={label}
-      aria-label={label}
-      data-testid="theme-toggle-btn"
-      className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-emerald-400/30 bg-brand-800/90 px-2.5 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-700"
-    >
-      <Lightbulb className={`h-3.5 w-3.5 ${isDark ? 'text-amber-300 fill-amber-300' : 'text-emerald-200'}`} aria-hidden="true" />
-      <span className="hidden lg:inline">{isDark ? <Sun className="h-3.5 w-3.5 text-amber-300" /> : <Moon className="h-3.5 w-3.5 text-emerald-200" />}</span>
-    </button>
   );
 }
 
@@ -772,7 +747,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           <div className="flex flex-wrap items-center gap-2">
             <WorkspaceSwitcher />
-            <ThemeToggleButton />
             <LanguageSwitcher />
             {user ? (
               <div className="flex items-center gap-2">
@@ -1107,7 +1081,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           {/* Column 5: Light Emerald CTA Card */}
           <div className="lg:col-span-3">
-            <div className="relative flex h-full min-h-[145px] flex-col justify-between overflow-hidden rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-emerald-100/70 p-4 shadow-sm">
+            <div className="relative flex h-full min-h-[145px] flex-col justify-between overflow-hidden rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-emerald-100/70 dark:border-slate-700/80 dark:from-[#162d21] dark:via-[#122019] dark:to-[#193527] p-4 shadow-sm">
               <img
                 src="/images/footer-sprout.jpg"
                 alt=""

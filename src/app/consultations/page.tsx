@@ -789,7 +789,7 @@ export default function ConsultationsPage() {
               {composingNew && isFarmer ? (
                 <div className="flex-1 overflow-y-auto p-5 sm:p-8">
                   <form onSubmit={handleCreateConsultation} className="mx-auto max-w-2xl space-y-4">
-                    <div className="rounded-2xl border border-emerald-100 bg-gradient-to-br from-emerald-50/80 to-white p-5 shadow-xs">
+                    <div className="rounded-2xl border border-emerald-100 bg-gradient-to-br from-emerald-50/80 to-white dark:from-[#152b20] dark:to-[#122019] p-5 shadow-xs">
                       <div className="flex items-center gap-3">
                         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-700 text-white">
                           <Stethoscope className="h-5 w-5" />

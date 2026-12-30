@@ -713,7 +713,7 @@ export default function AiAssistantPage() {
               </div>
             ) : messages.length === 0 ? (
               <div className="mx-auto max-w-2xl space-y-6 py-4">
-                <div className="rounded-2xl border border-emerald-100 bg-gradient-to-br from-emerald-50/80 to-white p-5 shadow-sm">
+                <div className="rounded-2xl border border-emerald-100 bg-gradient-to-br from-emerald-50/80 to-white dark:from-[#152b20] dark:to-[#122019] p-5 shadow-sm">
                   <div className="flex items-center gap-2.5">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-700 text-white">
                       <Bot className="h-5 w-5" />

@@ -473,9 +473,9 @@ export default function HomePage() {
             <Link
               key={title}
               href={href}
-              className="group flex items-start gap-3 rounded-2xl border border-emerald-100 border-t-4 border-t-brand-600 bg-white/95 backdrop-blur p-4 shadow-lg ring-1 ring-emerald-950/5 transition hover:border-t-amber-500 hover:shadow-xl"
+              className="group flex items-start gap-3 rounded-2xl border border-emerald-100 border-t-4 border-t-brand-600 dark:border-t-emerald-500 bg-white/95 backdrop-blur p-4 shadow-lg ring-1 ring-emerald-950/5 transition hover:border-t-amber-500 hover:shadow-xl"
             >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-50 to-brand-100 text-brand-700 group-hover:from-brand-700 group-hover:to-brand-600 group-hover:text-white transition-all shadow-sm">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-50 to-brand-100 dark:from-[#173224] dark:to-[#1e422f] text-brand-700 group-hover:from-brand-700 group-hover:to-brand-600 group-hover:text-white transition-all shadow-sm">
                 <Icon className="h-5 w-5" />
               </div>
               <div className="min-w-0">
