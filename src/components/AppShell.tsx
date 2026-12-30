@@ -22,6 +22,7 @@ import {
   LayoutDashboard,
   LayoutGrid,
   Layers,
+  Lightbulb,
   Loader2,
   LogIn,
   LogOut,
@@ -29,6 +30,7 @@ import {
   MapPin,
   Menu,
   MessageSquareText,
+  Moon,
   Package,
   Settings,
   Shield,
@@ -36,6 +38,7 @@ import {
   ShieldCheck,
   Sprout,
   Store,
+  Sun,
   Tractor,
   Trash2,
   Truck,
@@ -48,6 +51,7 @@ import {
 import { useI18n, type SupportedLang } from '@/i18n';
 import { apiRequest, notifyNotificationsChanged, resolveAssetUrl } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
+import { useTheme } from '@/lib/theme';
 import { getActiveRole, getWorkspaceNavLinks, normalizeRole, type WorkspaceNavKey } from '@/lib/workspaces';
 
 const LANG_META: { code: SupportedLang; short: string }[] = [
@@ -195,6 +199,27 @@ function WorkspaceSidebarLinks({
         </Link>
       ))}
     </nav>
+  );
+}
+
+function ThemeToggleButton() {
+  const { theme, toggleTheme } = useTheme();
+  const { t } = useI18n();
+  const isDark = theme === 'dark';
+  const label = isDark ? t.common.lightMode : t.common.darkMode;
+
+  return (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      title={label}
+      aria-label={label}
+      data-testid="theme-toggle-btn"
+      className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-emerald-400/30 bg-brand-800/90 px-2.5 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-700"
+    >
+      <Lightbulb className={`h-3.5 w-3.5 ${isDark ? 'text-amber-300 fill-amber-300' : 'text-emerald-200'}`} aria-hidden="true" />
+      <span className="hidden lg:inline">{isDark ? <Sun className="h-3.5 w-3.5 text-amber-300" /> : <Moon className="h-3.5 w-3.5 text-emerald-200" />}</span>
+    </button>
   );
 }
 
@@ -733,7 +758,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50/70 pb-20 md:pb-0">
+    <div className="min-h-screen flex flex-col bg-transparent pb-20 md:pb-0">
       {/* Top Institutional Utility Bar */}
       <div className="bg-brand-900 text-emerald-50">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 text-xs">
@@ -747,6 +772,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           <div className="flex flex-wrap items-center gap-2">
             <WorkspaceSwitcher />
+            <ThemeToggleButton />
             <LanguageSwitcher />
             {user ? (
               <div className="flex items-center gap-2">
@@ -951,7 +977,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <main className="min-w-0 flex-1">{children}</main>
       </div>
 
-      <footer className="relative overflow-hidden border-t border-emerald-100 bg-gradient-to-b from-emerald-50/70 via-white to-emerald-50/50 text-xs text-slate-600">
+      <footer className="relative overflow-hidden border-t border-slate-200/80 bg-gradient-to-b from-emerald-50/70 via-white to-emerald-50/50 dark:border-slate-700/80 dark:from-[#0e1c15] dark:via-[#122019] dark:to-[#0e1c15] text-xs text-slate-600">
         {['/', '/marketplace', '/services', '/ai', '/careers', '/support'].includes(pathname) && (
         <div className="relative z-10 mx-auto grid max-w-7xl gap-5 px-4 pt-8 pb-6 sm:grid-cols-2 lg:grid-cols-12">
           {/* Column 1: Brand, Contact Pills & Channels */}

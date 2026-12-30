@@ -488,8 +488,8 @@ export default function HomePage() {
       </section>
 
       {/* Live Platform Snapshot Strip & Quick Marketplace Search */}
-      <section className="rounded-2xl border border-emerald-100 bg-white p-4 sm:p-5 shadow-sm space-y-4">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 border-b border-emerald-50 pb-4">
+      <section className="rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-sm space-y-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 border-b border-slate-100 pb-4">
           <div className="flex items-center gap-3 rounded-xl bg-emerald-50/60 px-3.5 py-2.5">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-700 text-white">
               <Store className="h-4 w-4" />
@@ -512,8 +512,8 @@ export default function HomePage() {
               <p className="truncate text-[11px] font-semibold text-slate-600">{t.home.metricMarkets}</p>
             </div>
           </div>
-          <div className="flex items-center gap-3 rounded-xl bg-sky-50/70 px-3.5 py-2.5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sky-700 text-white">
+          <div className="flex items-center gap-3 rounded-xl bg-emerald-50/60 px-3.5 py-2.5">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-700 text-white">
               <Award className="h-4 w-4" />
             </span>
             <div className="min-w-0">
@@ -524,7 +524,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="flex items-center gap-3 rounded-xl bg-emerald-50/60 px-3.5 py-2.5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-700 text-white">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-700 text-white">
               <Building2 className="h-4 w-4" />
             </span>
             <div className="min-w-0">
@@ -592,7 +592,7 @@ export default function HomePage() {
               <Link
                 key={item.id}
                 href={`/marketplace/${item.id}`}
-                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-sm transition hover:border-brand-500 hover:shadow-lg"
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition hover:border-brand-500 hover:shadow-lg"
               >
                 <div>
                   <div className="relative h-40 w-full overflow-hidden bg-brand-900">
@@ -642,7 +642,7 @@ export default function HomePage() {
       </section>
 
       {/* 3. Market Price Intelligence & Regional Climate Outlook */}
-      <section className="rounded-3xl border border-emerald-100 bg-white p-6 sm:p-8 shadow-sm space-y-6">
+      <section className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-sm space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
             <h2 className="flex items-center gap-2 text-xl font-extrabold text-slate-900">
@@ -708,22 +708,25 @@ export default function HomePage() {
             )}
           </div>
 
-          <div className="rounded-2xl border border-emerald-100 bg-slate-50/70 p-5 space-y-3">
+          <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-5 space-y-3">
             <h3 className="flex min-h-[1.5rem] items-center text-sm font-bold text-slate-900">{t.services.retail}</h3>
             {topChartPrices.length === 0 ? (
               <p className="text-xs text-slate-500">{t.common.loading}</p>
             ) : (
               <div className="space-y-3 pt-1">
-                {topChartPrices.map((p, idx) => {
+                {topChartPrices.map((p) => {
                   const pct = Math.round((Number(p.retail_price || 0) / maxChartPrice) * 100);
+                  const isSpotlit = spotlightPrice?.id === p.id;
                   return (
                     <div key={p.id} className="space-y-1">
                       <div className="flex justify-between gap-2 text-xs font-semibold text-slate-700">
                         <span className="truncate">{tr(t.crops as Record<string, string>, p.crop_code)} · {p.market_name}</span>
-                        <span className="shrink-0 font-mono text-brand-800">{Number(p.retail_price).toLocaleString()}</span>
+                        <span className={`shrink-0 font-mono ${isSpotlit ? 'text-amber-600 dark:text-amber-300 font-bold' : 'text-brand-800'}`}>
+                          {Number(p.retail_price).toLocaleString()}
+                        </span>
                       </div>
                       <div className="h-2.5 w-full overflow-hidden rounded-full bg-emerald-100">
-                        <div className={`h-full rounded-full ${idx % 2 === 0 ? 'bg-brand-600' : 'bg-amber-500'}`} style={{ width: `${pct}%` }} />
+                        <div className={`h-full rounded-full transition-all ${isSpotlit ? 'bg-amber-500' : 'bg-brand-600'}`} style={{ width: `${pct}%` }} />
                       </div>
                     </div>
                   );
@@ -732,7 +735,7 @@ export default function HomePage() {
             )}
           </div>
 
-          <div className="rounded-2xl border border-emerald-100 bg-gradient-to-br from-emerald-50 to-white p-5 flex flex-col justify-between space-y-3">
+          <div className="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-emerald-50 to-white dark:from-[#152b20] dark:to-[#122019] p-5 flex flex-col justify-between space-y-3">
             <div>
               <div className="flex min-h-[1.5rem] items-center justify-between text-xs font-bold text-brand-800">
                 <span className="flex items-center gap-1.5">
@@ -876,7 +879,7 @@ export default function HomePage() {
 
       {/* 5. Knowledge Library & Public Advisories / Events */}
       <section className={`grid gap-6 ${bulletins.length > 0 ? 'lg:grid-cols-2' : ''}`}>
-        <div className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm space-y-4">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-slate-900">
               <BookOpen className="h-5 w-5 text-brand-700" />
@@ -905,7 +908,7 @@ export default function HomePage() {
         </div>
 
         {bulletins.length > 0 && (
-          <div className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm space-y-4">
+          <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-slate-900">
                 <Megaphone className="h-5 w-5 text-amber-600" />
@@ -947,7 +950,7 @@ export default function HomePage() {
       {(consultants.length > 0 || cooperatives.length > 0) && (
         <section className="grid gap-6 lg:grid-cols-2">
           {consultants.length > 0 && (
-            <div className="min-w-0 rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm space-y-4">
+            <div className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm space-y-4">
               <div className="flex flex-wrap min-h-[2.5rem] items-center justify-between gap-2">
                 <h2 className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-slate-900">
                   <Award className="h-5 w-5 shrink-0 text-brand-700" />
@@ -976,7 +979,7 @@ export default function HomePage() {
           )}
 
           {cooperatives.length > 0 && (
-            <div className="min-w-0 rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm space-y-4">
+            <div className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm space-y-4">
               <div className="flex flex-wrap min-h-[2.5rem] items-center justify-between gap-2">
                 <h2 className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-slate-900">
                   <Building2 className="h-5 w-5 shrink-0 text-brand-700" />
@@ -1005,7 +1008,7 @@ export default function HomePage() {
 
       {/* 7. Stakeholder Ecosystem & Safeguards */}
       <section className="grid gap-6 lg:grid-cols-12">
-        <div className="lg:col-span-7 rounded-3xl border border-emerald-100 bg-white p-6 sm:p-7 shadow-sm space-y-4">
+        <div className="lg:col-span-7 rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-7 shadow-sm space-y-4">
           <div className="flex min-h-[2.5rem] items-center justify-between gap-2">
             <h2 className="text-xl font-extrabold tracking-tight text-slate-900">{t.home.aboutPlatformTitle}</h2>
             <Link href="/register" className="shrink-0 whitespace-nowrap text-xs font-bold text-brand-700 hover:underline">
@@ -1032,7 +1035,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="lg:col-span-5 rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 to-orange-50/40 p-6 sm:p-7 text-sm text-amber-950 flex items-start gap-3.5 shadow-sm">
+        <div className="lg:col-span-5 rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 to-orange-50/40 dark:from-[#292011] dark:to-[#1f180c] p-6 sm:p-7 text-sm text-amber-950 flex items-start gap-3.5 shadow-sm">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-400/30 text-amber-800">
             <ShieldCheck className="h-5 w-5" />
           </div>
@@ -1046,7 +1049,7 @@ export default function HomePage() {
       </section>
 
       {/* 8. Simple Support & Contact Band */}
-      <section className="rounded-3xl border border-emerald-100 bg-white p-6 sm:p-7 shadow-sm grid gap-6 lg:grid-cols-12 lg:items-center">
+      <section className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-7 shadow-sm grid gap-6 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-6 space-y-3">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-brand-800">
             <Headphones className="h-3.5 w-3.5" />

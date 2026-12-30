@@ -3,8 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --bg-page: #f5f9f6;
+  --bg-page: #f5f8f6;
   --text-main: #102016;
+}
+
+html.dark {
+  --bg-page: #0a140f;
+  --text-main: #eaf4ed;
 }
 
 @layer base {
@@ -19,12 +24,24 @@
     overflow-x: clip;
   }
 
+  html.dark body {
+    background-image:
+      radial-gradient(at 0% 0%, rgba(45, 122, 71, 0.16) 0px, transparent 52%),
+      radial-gradient(at 100% 0%, rgba(217, 155, 38, 0.08) 0px, transparent 45%);
+  }
+
   /* Smooth focus rings and elevated interaction polish */
   input:focus,
   select:focus,
   textarea:focus {
     outline: none;
     box-shadow: 0 0 0 3px rgba(34, 99, 56, 0.14);
+  }
+
+  html.dark input:focus,
+  html.dark select:focus,
+  html.dark textarea:focus {
+    box-shadow: 0 0 0 3px rgba(110, 231, 168, 0.22);
   }
 
   button,
@@ -38,4 +55,167 @@
   textarea {
     min-height: 40px;
   }
+}
+
+/* Clean dark-mode surface, text, border, and chat-canvas harmony across all pages */
+html.dark .bg-white,
+html.dark .bg-white\/95,
+html.dark .bg-white\/90,
+html.dark .bg-white\/80 {
+  background-color: #122019 !important;
+}
+
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/80,
+html.dark .bg-slate-50\/70,
+html.dark .bg-slate-50\/60,
+html.dark .bg-slate-50\/50,
+html.dark .bg-slate-50\/40,
+html.dark .bg-slate-100 {
+  background-color: #182920 !important;
+}
+
+html.dark .bg-\[\#eef3ef\]\/70,
+html.dark .bg-\[\#eef3ef\]\/60 {
+  background-color: #0e1a14 !important;
+}
+
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-50\/80,
+html.dark .bg-emerald-50\/70,
+html.dark .bg-emerald-50\/60,
+html.dark .bg-emerald-50\/50,
+html.dark .bg-emerald-50\/40,
+html.dark .bg-emerald-100,
+html.dark .bg-emerald-100\/70,
+html.dark .bg-brand-50,
+html.dark .bg-brand-50\/60 {
+  background-color: #152b20 !important;
+}
+
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/90,
+html.dark .bg-amber-50\/70,
+html.dark .bg-amber-50\/60,
+html.dark .bg-amber-50\/50,
+html.dark .bg-amber-50\/40,
+html.dark .bg-amber-100 {
+  background-color: #292011 !important;
+}
+
+html.dark .bg-sky-50,
+html.dark .bg-sky-50\/70,
+html.dark .bg-sky-100 {
+  background-color: #112433 !important;
+}
+
+html.dark .bg-rose-50,
+html.dark .bg-rose-50\/70,
+html.dark .bg-rose-100 {
+  background-color: #2d151a !important;
+}
+
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-100:hover,
+html.dark .hover\:bg-emerald-50:hover,
+html.dark .hover\:bg-emerald-50\/40:hover,
+html.dark .hover\:bg-emerald-100:hover {
+  background-color: #1e3529 !important;
+}
+
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-200\/80,
+html.dark .border-slate-300,
+html.dark .border-emerald-50,
+html.dark .border-emerald-100,
+html.dark .border-emerald-200,
+html.dark .border-emerald-300 {
+  border-color: rgba(154, 190, 166, 0.22) !important;
+}
+
+html.dark .border-amber-100,
+html.dark .border-amber-200,
+html.dark .border-amber-300 {
+  border-color: rgba(245, 158, 11, 0.32) !important;
+}
+
+html.dark .border-rose-200,
+html.dark .border-rose-300 {
+  border-color: rgba(244, 63, 94, 0.35) !important;
+}
+
+html.dark .text-slate-900,
+html.dark .text-slate-950,
+html.dark .text-brand-900,
+html.dark .text-brand-950,
+html.dark .text-emerald-950,
+html.dark .text-emerald-900 {
+  color: #edf5ef !important;
+}
+
+/* Keep dark ink inside bright amber CTA badges/buttons */
+html.dark .bg-amber-400,
+html.dark .bg-amber-400 *,
+html.dark .bg-amber-500,
+html.dark .bg-amber-500 *,
+html.dark .bg-amber-300,
+html.dark .bg-amber-200 {
+  color: #0f172a !important;
+}
+
+html.dark .text-slate-800 {
+  color: #dbe8df !important;
+}
+
+html.dark .text-slate-700 {
+  color: #c2d4c8 !important;
+}
+
+html.dark .text-slate-600 {
+  color: #9cb2a4 !important;
+}
+
+html.dark .text-slate-500,
+html.dark .text-slate-400 {
+  color: #82998a !important;
+}
+
+html.dark .text-brand-800,
+html.dark .text-brand-700,
+html.dark .text-emerald-800,
+html.dark .text-emerald-700 {
+  color: #6ee7a8 !important;
+}
+
+html.dark .text-amber-950,
+html.dark .text-amber-900,
+html.dark .text-amber-800 {
+  color: #fcd34d !important;
+}
+
+html.dark .text-sky-900,
+html.dark .text-sky-800,
+html.dark .text-sky-700 {
+  color: #7dd3fc !important;
+}
+
+html.dark .text-rose-950,
+html.dark .text-rose-900,
+html.dark .text-rose-800,
+html.dark .text-rose-700 {
+  color: #fda4af !important;
+}
+
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html.dark select,
+html.dark textarea {
+  background-color: #0f1c15 !important;
+  color: #eaf4ed !important;
+  border-color: rgba(154, 190, 166, 0.28) !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #758b7d !important;
 }

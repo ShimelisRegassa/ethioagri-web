@@ -43,6 +43,8 @@ export const om: TranslationDict = {
     reason: 'Sababa',
     languageLabel: 'Afaan',
     selectLanguage: 'Afaan filadhu',
+    lightMode: 'Ifa (Light)',
+    darkMode: 'Dukkana (Dark)',
     uploadFileBtn: 'Maxxansi',
     uploading: 'Olkaa’aa jira...',
     fileUploaded: 'Maxxanfameera',

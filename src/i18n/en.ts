@@ -41,6 +41,8 @@ export const en = {
     reason: 'Reason',
     languageLabel: 'Language',
     selectLanguage: 'Select language',
+    lightMode: 'Light Mode',
+    darkMode: 'Dark Mode',
     uploadFileBtn: 'Attach',
     uploading: 'Uploading...',
     fileUploaded: 'Attached',

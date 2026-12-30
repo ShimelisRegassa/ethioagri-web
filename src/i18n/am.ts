@@ -43,6 +43,8 @@ export const am: TranslationDict = {
     reason: 'ምክንያት',
     languageLabel: 'ቋንቋ',
     selectLanguage: 'ቋንቋ ይምረጡ',
+    lightMode: 'ብርሃን (Light)',
+    darkMode: 'ጨለማ (Dark)',
     uploadFileBtn: 'አያይዝ',
     uploading: 'በመስቀል ላይ...',
     fileUploaded: 'ተያይዟል',
