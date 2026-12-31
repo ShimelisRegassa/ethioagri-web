@@ -214,14 +214,13 @@ function ThemeToggleButton() {
       title={label}
       aria-label={label}
       data-testid="theme-toggle-btn"
-      className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border border-emerald-400/30 bg-brand-800/90 px-2 sm:px-2.5 py-1 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-700"
+      className="inline-flex h-8 w-8 min-h-0 items-center justify-center rounded-lg border border-emerald-400/30 bg-brand-800/90 text-white shadow-sm transition hover:bg-brand-700"
     >
       {isDark ? (
         <Sun className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
       ) : (
         <Moon className="h-3.5 w-3.5 text-emerald-200" aria-hidden="true" />
       )}
-      <span className="hidden md:inline">{label}</span>
     </button>
   );
 }
