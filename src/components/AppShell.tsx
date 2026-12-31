@@ -743,11 +743,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const topNavClass = (href: string) => {
     const active = pathname === href || (href !== '/' && pathname.startsWith(href.split('?')[0]));
-    return `inline-flex items-center gap-1 whitespace-nowrap border-b-2 px-2 lg:px-2.5 py-2 text-xs font-semibold transition-colors ${
+    return `inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 lg:px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
       active
-        ? 'border-brand-600 text-brand-800 bg-brand-50/60 rounded-t-lg'
-        : 'border-transparent text-slate-700 hover:text-brand-700 hover:bg-emerald-50/40 rounded-lg'
+        ? 'text-brand-700 dark:text-emerald-400'
+        : 'text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white'
     }`;
+  };
+
+  const navLinkInner = (href: string, label: string) => {
+    const active = pathname === href || (href !== '/' && pathname.startsWith(href.split('?')[0]));
+    return (
+      <>
+        {active && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600 dark:bg-emerald-400" aria-hidden="true" />}
+        <span>{label}</span>
+      </>
+    );
   };
 
   const sidebarLinkClass = (href: string) => {
@@ -763,7 +773,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col bg-transparent pb-20 md:pb-0">
       {/* Top Institutional Utility Bar */}
-      <div className="bg-brand-900 text-emerald-50">
+      <div className="bg-brand-950 dark:bg-[#06090c] text-emerald-50 border-b border-white/5">
         <div className="mx-auto flex max-w-7xl items-center justify-end md:justify-between gap-2 px-3 sm:px-4 py-1.5 text-xs">
           <div className="hidden md:flex items-center gap-2 min-w-0">
             <span className="inline-flex h-2 w-2 shrink-0 rounded-full bg-emerald-400" aria-hidden="true" />
@@ -827,7 +837,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Main Header */}
-      <header className="sticky top-0 z-30 border-b border-emerald-100 bg-white/95 shadow-sm backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-slate-200/80 dark:border-white/10 bg-white/95 dark:bg-[#0d1217]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5">
           <div className="flex items-center gap-2.5">
             <button
@@ -853,17 +863,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
 
           {/* Public Discovery Navigation + Active Dashboard Link */}
-          <nav className="hidden md:flex items-center gap-0.5 lg:gap-1 overflow-x-auto">
-            <Link href="/" className={topNavClass('/')}>{t.nav.home}</Link>
+          <nav className="hidden md:flex items-center gap-1 overflow-x-auto">
+            <Link href="/" className={topNavClass('/')}>{navLinkInner('/', t.nav.home)}</Link>
             {(!user || ['FARMER', 'BUYER', 'COOPERATIVE_MANAGER', 'MARKETPLACE_ADMIN'].includes(activeRole || '')) && (
-              <Link href="/marketplace" className={topNavClass('/marketplace')}>{t.nav.marketplace}</Link>
+              <Link href="/marketplace" className={topNavClass('/marketplace')}>{navLinkInner('/marketplace', t.nav.marketplace)}</Link>
             )}
             {(!user || ['FARMER', 'BUYER', 'COOPERATIVE_MANAGER', 'CONSULTANT', 'CONTENT_ADMIN'].includes(activeRole || '')) && (
-              <Link href="/services" className={topNavClass('/services')}>{t.nav.services}</Link>
+              <Link href="/services" className={topNavClass('/services')}>{navLinkInner('/services', t.nav.services)}</Link>
             )}
-            <Link href="/ai" className={topNavClass('/ai')}>{t.nav.aiAssistant}</Link>
-            <Link href="/careers" className={topNavClass('/careers')}>{t.nav.careers}</Link>
-            <Link href="/support" className={topNavClass('/support')}>{t.nav.support}</Link>
+            <Link href="/ai" className={topNavClass('/ai')}>{navLinkInner('/ai', t.nav.aiAssistant)}</Link>
+            <Link href="/careers" className={topNavClass('/careers')}>{navLinkInner('/careers', t.nav.careers)}</Link>
+            <Link href="/support" className={topNavClass('/support')}>{navLinkInner('/support', t.nav.support)}</Link>
             {user && (
               <Link href="/dashboard" className={topNavClass('/dashboard')}>
                 <LayoutDashboard className="h-3.5 w-3.5" />
@@ -979,7 +989,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <main className="min-w-0 flex-1">{children}</main>
       </div>
 
-      <footer className="relative overflow-hidden border-t border-slate-200/80 bg-gradient-to-b from-emerald-50/70 via-white to-emerald-50/50 dark:border-slate-700/80 dark:from-[#0e1c15] dark:via-[#122019] dark:to-[#0e1c15] text-xs text-slate-600">
+      <footer className="relative overflow-hidden border-t border-slate-200/80 bg-white dark:border-white/10 dark:bg-[#0b0f14] text-xs text-slate-600">
         {['/', '/marketplace', '/services', '/ai', '/careers', '/support'].includes(pathname) && (
         <div className="relative z-10 mx-auto grid max-w-7xl gap-5 px-4 pt-8 pb-6 sm:grid-cols-2 lg:grid-cols-12">
           {/* Column 1: Brand, Contact Pills & Channels */}
