@@ -355,206 +355,223 @@ export default function HomePage() {
   const bulletins = [...announcements, ...news, ...events];
 
   return (
-    <div className="space-y-16 py-2 sm:py-4">
-      {/* 1. Minimalist Split Hero (WeGo-inspired clean 50/50 composition) */}
-      <section className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        <div className="space-y-6 lg:col-span-6">
-          <p className="text-xs font-extrabold uppercase tracking-widest text-brand-600">
-            {t.home.heroBadge}
-          </p>
-
-          <h1 className="text-3xl font-extrabold tracking-tight leading-[1.12] text-slate-900 sm:text-5xl">
-            {slideTitle(currentSlide)}{' '}
-            <span className="block text-brand-600 mt-1">{t.common.brandName}</span>
-          </h1>
-
-          <p className="max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
-            {slideSubtitle(currentSlide)}
-          </p>
-
-          <div className="grid grid-cols-1 gap-3 pt-1 sm:flex sm:flex-wrap">
-            <Link
-              href={currentSlide.cta_link || '/marketplace'}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-700"
-            >
-              <span>{slideCta(currentSlide)}</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            {user ? (
-              <Link
-                href="/dashboard"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-bold text-slate-900 transition hover:bg-slate-50"
+    <div className="space-y-12">
+      {/* 1. Executive Hero Carousel + Service Dock */}
+      <section className="relative">
+        <div className="relative min-h-[430px] sm:min-h-[500px] overflow-hidden rounded-3xl bg-brand-900 shadow-2xl ring-1 ring-black/10">
+          {effectiveSlides.map((s, idx) => {
+            const desktopSrc = resolveAssetUrl(s.desktop_image_url) || '/images/hero-teff-highlands.jpg';
+            const mobileSrc = s.mobile_image_url ? resolveAssetUrl(s.mobile_image_url) || undefined : undefined;
+            const visible = idx === currentIdx;
+            return (
+              <div
+                key={s.id}
+                className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+                  visible ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                }`}
               >
-                <span>{t.home.ctaDashboard}</span>
-              </Link>
-            ) : (
-              <Link
-                href="/register"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-bold text-slate-900 transition hover:bg-slate-50"
-              >
-                <span>{t.home.ctaRegister}</span>
-              </Link>
-            )}
-          </div>
+                <picture className="block h-full w-full">
+                  {mobileSrc && <source media="(max-width: 639px)" srcSet={mobileSrc} />}
+                  <img
+                    src={desktopSrc}
+                    alt={slideTitle(s)}
+                    className={`block h-full w-full object-cover transition-transform duration-[5500ms] ease-out ${
+                      visible ? 'scale-105' : 'scale-100'
+                    }`}
+                  />
+                </picture>
+                <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-brand-950/55 to-transparent" />
+              </div>
+            );
+          })}
 
-          {/* Clean Flat Metrics Row */}
-          <div className="grid grid-cols-3 gap-6 border-t border-slate-200/80 pt-6">
-            <div>
-              <p className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-                {stats ? stats.activeListingsCount : listings.length}+
-              </p>
-              <p className="mt-0.5 text-xs text-slate-500">{t.home.featuredListingsTitle}</p>
-            </div>
-            <div>
-              <p className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-                {stats ? stats.trackedMarketsCount : prices.length}+
-              </p>
-              <p className="mt-0.5 text-xs text-slate-500">{t.home.metricMarkets}</p>
-            </div>
-            <div>
-              <p className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-                {stats ? stats.verifiedConsultantsCount : consultants.length}+
-              </p>
-              <p className="mt-0.5 text-xs text-slate-500">{t.home.consultantsTitle}</p>
-            </div>
-          </div>
-        </div>
+          <div className="relative z-10 flex min-h-[430px] sm:min-h-[500px] flex-col justify-between p-6 sm:p-10 lg:p-14">
+            <div className="max-w-2xl space-y-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-2 rounded-full border border-amber-300/40 bg-amber-400/20 px-3.5 py-1 text-xs font-bold tracking-wide text-amber-200 backdrop-blur-sm">
+                  <Compass className="h-3.5 w-3.5" />
+                  <span>{t.home.heroBadge}</span>
+                </span>
+                <span className="rounded-full bg-black/35 px-2.5 py-1 text-[11px] font-semibold text-emerald-100 backdrop-blur-sm">
+                  {currentIdx + 1} / {effectiveSlides.length}
+                </span>
+              </div>
 
-        {/* Right Hero Photo Frame + Floating Price Card */}
-        <div className="relative lg:col-span-6">
-          <div className="relative aspect-[4/3] sm:aspect-[5/4] overflow-hidden rounded-3xl border border-slate-200/80 bg-slate-100 shadow-sm">
-            {effectiveSlides.map((s, idx) => {
-              const desktopSrc = resolveAssetUrl(s.desktop_image_url) || '/images/hero-teff-highlands.jpg';
-              const mobileSrc = s.mobile_image_url ? resolveAssetUrl(s.mobile_image_url) || undefined : undefined;
-              const visible = idx === currentIdx;
-              return (
-                <div
-                  key={s.id}
-                  className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
-                    visible ? 'opacity-100' : 'opacity-0 pointer-events-none'
-                  }`}
+              <h1 className="text-2xl font-extrabold leading-tight text-white drop-shadow-sm sm:text-4xl lg:text-[44px]">
+                {slideTitle(currentSlide)}
+              </h1>
+              <p className="text-sm leading-relaxed text-emerald-50/95 sm:text-base max-w-xl">
+                {slideSubtitle(currentSlide)}
+              </p>
+
+              <div className="grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:gap-3 pt-2">
+                <Link
+                  href={currentSlide.cta_link || '/marketplace'}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-3 text-sm font-extrabold text-slate-950 shadow-lg transition hover:bg-amber-300"
                 >
-                  <picture className="block h-full w-full">
-                    {mobileSrc && <source media="(max-width: 639px)" srcSet={mobileSrc} />}
-                    <img
-                      src={desktopSrc}
-                      alt={slideTitle(s)}
-                      className={`block h-full w-full object-cover transition-transform duration-[5500ms] ease-out ${
-                        visible ? 'scale-105' : 'scale-100'
-                      }`}
-                    />
-                  </picture>
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-                </div>
-              );
-            })}
+                  <span>{slideCta(currentSlide)}</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                {user ? (
+                  <Link
+                    href="/dashboard"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/40 bg-white/15 px-5 py-3 text-sm font-bold text-white backdrop-blur-md hover:bg-white/25"
+                  >
+                    <span>{t.home.ctaDashboard}</span>
+                  </Link>
+                ) : (
+                  <Link
+                    href="/register"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/40 bg-white/15 px-5 py-3 text-sm font-bold text-white backdrop-blur-md hover:bg-white/25"
+                  >
+                    <span>{t.home.ctaRegister}</span>
+                  </Link>
+                )}
+              </div>
+            </div>
 
-            {/* Slide Controls */}
-            {effectiveSlides.length > 1 && (
-              <div className="absolute right-4 bottom-4 z-10 flex items-center gap-1.5">
+            <div className="mt-6 flex items-center justify-between pt-4 pb-6 sm:pb-12">
+              <div className="flex items-center gap-2">
+                {effectiveSlides.map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setActiveSlide(idx)}
+                    aria-label={`${t.home.slideIndicator} ${idx + 1}`}
+                    className={`h-2.5 min-h-0 rounded-full transition-all ${
+                      idx === currentIdx ? 'w-9 bg-amber-400' : 'w-2.5 bg-white/55 hover:bg-white/85'
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setCarouselPaused((p) => !p)}
                   aria-label={carouselPaused ? t.home.carouselPlayLabel : t.home.carouselPauseLabel}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-black/45 text-white backdrop-blur hover:bg-black/65"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-black/35 text-white backdrop-blur hover:bg-black/55"
                 >
-                  {carouselPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+                  {carouselPaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveSlide((prev) => (prev - 1 + effectiveSlides.length) % effectiveSlides.length)}
                   aria-label={t.home.prevSlide}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-black/45 text-white backdrop-blur hover:bg-black/65"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-black/35 text-white backdrop-blur hover:bg-black/55"
                 >
-                  <ChevronLeft className="h-4 w-4" />
+                  <ChevronLeft className="h-5 w-5" />
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveSlide((prev) => (prev + 1) % effectiveSlides.length)}
                   aria-label={t.home.nextSlide}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-black/45 text-white backdrop-blur hover:bg-black/65"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-black/35 text-white backdrop-blur hover:bg-black/55"
                 >
-                  <ChevronRight className="h-4 w-4" />
+                  <ChevronRight className="h-5 w-5" />
                 </button>
               </div>
-            )}
-
-            {/* Floating Bottom-Left Spotlight Card (matching WeGo's signature floating card) */}
-            {spotlightPrice && (
-              <Link
-                href="/services?tab=prices"
-                className="absolute bottom-4 left-4 z-10 hidden sm:flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white/95 px-4 py-3 shadow-lg backdrop-blur-md transition hover:scale-[1.02]"
-              >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-brand-700">
-                  <TrendingUp className="h-5 w-5" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-xs font-extrabold text-slate-900">
-                    {tr(t.crops as Record<string, string>, spotlightPrice.crop_code)} ·{' '}
-                    <span className="text-brand-700">
-                      {Number(spotlightPrice.retail_price).toLocaleString()} {t.common.etb}
-                    </span>
-                  </p>
-                  <p className="text-[11px] text-slate-500 truncate">
-                    {spotlightPrice.market_name} · {t.home.livePriceSpotlight}
-                  </p>
-                </div>
-              </Link>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Quick Search & Airy Portal Dock */}
-      <section className="space-y-6">
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5 space-y-3">
-          <form action="/marketplace" method="GET" className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <input
-                type="text"
-                name="q"
-                placeholder={t.marketplace.searchPlaceholder}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-2.5 pl-10 pr-4 text-sm text-slate-900 focus:border-brand-600 focus:bg-white focus:outline-none"
-              />
             </div>
-            <button
-              type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-700"
-            >
-              <Search className="h-4 w-4" />
-              <span>{t.nav.marketplace}</span>
-            </button>
-          </form>
-
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            {(['TEFF', 'MAIZE', 'COFFEE', 'WHEAT', 'ONION', 'HARICOT_BEAN'] as const).map((cropCode) => (
-              <Link
-                key={cropCode}
-                href={`/marketplace?q=${encodeURIComponent(tr(t.crops as Record<string, string>, cropCode))}`}
-                className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-semibold text-slate-700 transition hover:border-brand-500 hover:text-brand-700"
-              >
-                <Sprout className="h-3 w-3 text-brand-600" />
-                <span>{tr(t.crops as Record<string, string>, cropCode)}</span>
-              </Link>
-            ))}
           </div>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {/* Service Dock */}
+        <div className="relative z-20 mx-auto mt-4 sm:-mt-8 grid max-w-6xl gap-3.5 px-2 sm:grid-cols-2 lg:grid-cols-5">
           {portals.map(({ href, Icon, title, desc }) => (
             <Link
               key={title}
               href={href}
-              className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 transition hover:border-brand-500"
+              className="group flex items-start gap-3 rounded-2xl border border-slate-200/80 border-t-4 border-t-brand-600 dark:border-t-emerald-500 bg-white/95 backdrop-blur p-4 shadow-lg ring-1 ring-emerald-950/5 transition hover:border-t-amber-500 hover:shadow-xl"
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-700 transition group-hover:bg-emerald-50 group-hover:text-brand-700">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 group-hover:bg-brand-600 group-hover:text-white transition-all shadow-sm">
                 <Icon className="h-5 w-5" />
               </div>
-              <div className="mt-4">
-                <h2 className="text-sm font-bold text-slate-900 group-hover:text-brand-700">{title}</h2>
-                <p className="mt-1 text-xs leading-relaxed text-slate-500 line-clamp-2">{desc}</p>
+              <div className="min-w-0">
+                <h2 className="min-h-[2.5rem] text-sm font-extrabold leading-5 text-slate-900 group-hover:text-brand-700">{title}</h2>
+                <p className="mt-0.5 text-xs text-slate-600 line-clamp-2">{desc}</p>
               </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* 2. Live Platform Snapshot Strip & Quick Search */}
+      <section className="rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5 space-y-4">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 border-b border-slate-100 pb-4">
+          <div className="flex items-center gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-brand-700">
+              <Store className="h-4 w-4" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-lg font-extrabold leading-tight text-slate-900">
+                {stats ? stats.activeListingsCount : listings.length}
+              </p>
+              <p className="truncate text-[11px] font-semibold text-slate-500">{t.home.featuredListingsTitle}</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+              <BarChart3 className="h-4 w-4" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-lg font-extrabold leading-tight text-slate-900">
+                {stats ? stats.trackedMarketsCount : prices.length}
+              </p>
+              <p className="truncate text-[11px] font-semibold text-slate-500">{t.home.metricMarkets}</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-brand-700">
+              <Award className="h-4 w-4" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-lg font-extrabold leading-tight text-slate-900">
+                {stats ? stats.verifiedConsultantsCount : consultants.length}
+              </p>
+              <p className="truncate text-[11px] font-semibold text-slate-500">{t.home.consultantsTitle}</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-brand-700">
+              <Building2 className="h-4 w-4" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-lg font-extrabold leading-tight text-slate-900">
+                {stats ? stats.cooperativesCount : cooperatives.length}
+              </p>
+              <p className="truncate text-[11px] font-semibold text-slate-500">{t.home.cooperativesTitle}</p>
+            </div>
+          </div>
+        </div>
+
+        <form action="/marketplace" method="GET" className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="relative flex-1">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <input
+              type="text"
+              name="q"
+              placeholder={t.marketplace.searchPlaceholder}
+              className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-2.5 pl-10 pr-4 text-sm text-slate-900 focus:border-brand-600 focus:bg-white focus:outline-none"
+            />
+          </div>
+          <button
+            type="submit"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-700"
+          >
+            <Search className="h-4 w-4" />
+            <span>{t.nav.marketplace}</span>
+          </button>
+        </form>
+
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          {(['TEFF', 'MAIZE', 'COFFEE', 'WHEAT', 'ONION', 'HARICOT_BEAN'] as const).map((cropCode) => (
+            <Link
+              key={cropCode}
+              href={`/marketplace?q=${encodeURIComponent(tr(t.crops as Record<string, string>, cropCode))}`}
+              className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-semibold text-slate-700 transition hover:border-brand-500 hover:text-brand-700"
+            >
+              <Sprout className="h-3 w-3 text-brand-600" />
+              <span>{tr(t.crops as Record<string, string>, cropCode)}</span>
             </Link>
           ))}
         </div>
