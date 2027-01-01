@@ -1338,6 +1338,7 @@ function AdminPageContent() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
+              if (!appointForm.fullName.trim() || !appointForm.phoneNumber.trim() || !appointForm.positionTitle.trim()) return;
               runAction(async () => {
                 await apiRequest('/admin/vacancies', { method: 'POST', body: JSON.stringify(vacancyForm) });
                 setVacancyForm((p) => ({ ...p, title: '', description: '', requiredQualifications: '', requiredDocuments: '' }));
@@ -1670,10 +1671,11 @@ function AdminPageContent() {
                         <p className="mt-0.5 text-[11px] text-slate-500">Send formal offer or finalize staff role</p>
                       </div>
                       <label className="block space-y-1 text-xs">
-                        <span className="block text-[11px] font-medium text-slate-600">{t.admin.salaryLabel}</span>
+                        <span className="block text-[11px] font-medium text-slate-600">{t.admin.salaryLabel} *</span>
                         <input
                           type="number"
-                          min="0"
+                          min="1"
+                          required
                           placeholder="e.g. 15000"
                           value={draft.salary}
                           onChange={(e) => setInterviewDraft({ ...interviewDraft, [a.id]: { ...draft, salary: e.target.value } })}
@@ -1683,19 +1685,26 @@ function AdminPageContent() {
                       <div className="flex flex-col gap-2">
                         <button
                           type="button"
-                          disabled={a.status !== 'INTERVIEW_SCHEDULED'}
-                          onClick={() =>
-                            runAppAction(a.id, async () => {
+                          disabled={
+                            a.status !== 'INTERVIEW_SCHEDULED' ||
+                            !draft.salary.trim() ||
+                            !Number.isFinite(Number(draft.salary)) ||
+                            Number(draft.salary) <= 0
+                          }
+                          onClick={() => {
+                            const salaryNum = Number(draft.salary);
+                            if (!draft.salary.trim() || !Number.isFinite(salaryNum) || salaryNum <= 0) return;
+                            void runAppAction(a.id, async () => {
                               await apiRequest(`/admin/applications/${a.id}/offers`, {
                                 method: 'POST',
                                 body: JSON.stringify({
                                   positionTitle: a.vacancy_title,
-                                  salaryEtb: draft.salary ? Number(draft.salary) : undefined,
+                                  salaryEtb: salaryNum,
                                 }),
                               });
                               return 'Formal offer issued to applicant.';
-                            })
-                          }
+                            });
+                          }}
                           className="w-full rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-45 transition"
                         >
                           {t.admin.issueOfferBtn}
@@ -1747,6 +1756,7 @@ function AdminPageContent() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
+              if (!appointForm.fullName.trim() || !appointForm.phoneNumber.trim() || !appointForm.positionTitle.trim()) return;
               runAction(async () => {
                 const res = await apiRequest<{ linkedExistingAccount: boolean; devTempPassword?: string }>('/admin/staff/appointments', {
                   method: 'POST',
@@ -1814,7 +1824,11 @@ function AdminPageContent() {
                 <option key={d.id} value={d.id}>{d.name}</option>
               ))}
             </select>
-            <button type="submit" className="w-full rounded-xl bg-brand-600 px-4 py-2 text-sm font-bold text-white">
+            <button
+              type="submit"
+              disabled={!appointForm.fullName.trim() || !appointForm.phoneNumber.trim() || !appointForm.positionTitle.trim()}
+              className="w-full rounded-xl bg-brand-600 px-4 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-45"
+            >
               {t.admin.appointBtn}
             </button>
           </form>
@@ -1868,6 +1882,7 @@ function AdminPageContent() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
+              if (!roleAssign.userId || !roleAssign.roleName) return;
               runAction(() =>
                 apiRequest(`/admin/users/${roleAssign.userId}/roles`, {
                   method: 'POST',
@@ -1907,7 +1922,11 @@ function AdminPageContent() {
               onChange={(e) => setRoleAssign({ ...roleAssign, reason: e.target.value })}
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
-            <button type="submit" className="w-full rounded-xl bg-brand-600 px-4 py-2 text-sm font-bold text-white">
+            <button
+              type="submit"
+              disabled={!roleAssign.userId || !roleAssign.roleName}
+              className="w-full rounded-xl bg-brand-600 px-4 py-2 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-45"
+            >
               {t.admin.assignRoleBtn}
             </button>
           </form>
@@ -2015,8 +2034,13 @@ function AdminPageContent() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => runAction(() => apiRequest(`/payments/${pm.id}/confirm`, { method: 'PATCH', body: JSON.stringify({ status: 'FAILED', note: paymentRejectReason[pm.id]?.trim() || 'Proof rejected' }) }))}
-                        className="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-bold text-white"
+                        disabled={!paymentRejectReason[pm.id]?.trim()}
+                        onClick={() => {
+                          const reason = paymentRejectReason[pm.id]?.trim();
+                          if (!reason) return;
+                          void runAction(() => apiRequest(`/payments/${pm.id}/confirm`, { method: 'PATCH', body: JSON.stringify({ status: 'FAILED', note: reason }) }));
+                        }}
+                        className="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-45"
                       >
                         {t.admin.rejectPaymentBtn}
                       </button>
@@ -2424,6 +2448,7 @@ function AdminPageContent() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
+              if (!appointForm.fullName.trim() || !appointForm.phoneNumber.trim() || !appointForm.positionTitle.trim()) return;
               runAction(async () => {
                 await apiRequest('/admin/locations', { method: 'POST', body: JSON.stringify(locForm) });
                 setLocForm({ level: 'REGION', code: '', nameEn: '', nameOm: '', nameAm: '' });
@@ -2585,6 +2610,7 @@ function AdminPageContent() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
+              if (!appointForm.fullName.trim() || !appointForm.phoneNumber.trim() || !appointForm.positionTitle.trim()) return;
               runAction(async () => {
                 await apiRequest('/knowledge', { method: 'POST', body: JSON.stringify(knowledgeForm) });
                 setKnowledgeForm({ category: 'CROP_GUIDE', cropCode: 'TEFF', titleEn: '', summaryEn: '', bodyEn: '' });
@@ -2643,6 +2669,7 @@ function AdminPageContent() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
+              if (!appointForm.fullName.trim() || !appointForm.phoneNumber.trim() || !appointForm.positionTitle.trim()) return;
               runAction(async () => {
                 await apiRequest('/admin/announcements', { method: 'POST', body: JSON.stringify(announcement) });
                 setAnnouncement({ title: '', body: '' });

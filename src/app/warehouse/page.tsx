@@ -402,14 +402,16 @@ function WarehousePortalContent() {
                       </label>
                       <button
                         type="button"
+                        disabled={!editWhDraft.facilityName.trim() || !editWhDraft.location.trim() || !Number(editWhDraft.totalCapacityTons) || Number(editWhDraft.totalCapacityTons) <= 0 || !Number(editWhDraft.feePerTonMonthEtb) || Number(editWhDraft.feePerTonMonthEtb) <= 0}
                         onClick={async () => {
+                          if (!editWhDraft.facilityName.trim() || !editWhDraft.location.trim() || Number(editWhDraft.totalCapacityTons) <= 0 || Number(editWhDraft.feePerTonMonthEtb) <= 0) return;
                           setFeedback(null);
                           try {
                             await apiRequest(`/warehouses/${w.id}`, {
                               method: 'PATCH',
                               body: JSON.stringify({
-                                facilityName: editWhDraft.facilityName,
-                                location: editWhDraft.location,
+                                facilityName: editWhDraft.facilityName.trim(),
+                                location: editWhDraft.location.trim(),
                                 totalCapacityTons: Number(editWhDraft.totalCapacityTons),
                                 feePerTonMonthEtb: Number(editWhDraft.feePerTonMonthEtb),
                                 supportedProducts: editWhDraft.supportedProducts,
@@ -423,7 +425,7 @@ function WarehousePortalContent() {
                             setFeedback({ type: 'err', text: err instanceof ApiClientError ? trError(err.code) : t.common.networkError });
                           }
                         }}
-                        className="rounded bg-brand-700 px-3 py-1 font-bold text-white"
+                        className="rounded bg-brand-700 px-3 py-1 font-bold text-white disabled:cursor-not-allowed disabled:opacity-45"
                       >
                         {t.common.save}
                       </button>

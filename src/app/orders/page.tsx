@@ -1297,7 +1297,11 @@ export default function OrdersPage() {
                           onChange={(e) => setRefundForm((p) => ({ ...p, [o.id]: { amount: p[o.id]?.amount || o.total_amount, reason: e.target.value } }))}
                           className="min-w-0 flex-1 rounded border border-slate-300 px-2 py-1"
                         />
-                        <button type="submit" className="rounded bg-amber-600 px-2.5 py-1 font-bold text-white">
+                        <button
+                          type="submit"
+                          disabled={busyOrderId === o.id || !(refundForm[o.id]?.reason || '').trim()}
+                          className="rounded bg-amber-600 px-2.5 py-1 font-bold text-white disabled:cursor-not-allowed disabled:opacity-45"
+                        >
                           {t.common.submit}
                         </button>
                         {(orderRefunds[o.id] || []).map((rf) => (

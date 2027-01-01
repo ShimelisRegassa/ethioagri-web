@@ -364,7 +364,7 @@ export default function ConsultationsPage() {
 
   const handleCreateConsultation = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (creatingConsult) return;
+    if (creatingConsult || !reqForm.expertId || !reqForm.subject.trim() || !reqForm.description.trim()) return;
     setFeedback(null);
     setCreatingConsult(true);
     try {
@@ -1024,7 +1024,7 @@ export default function ConsultationsPage() {
                           </label>
                           <button
                             type="button"
-                            disabled={submittingPayment}
+                            disabled={submittingPayment || !consultPayDraft[activeThread.id]?.ref?.trim()}
                             onClick={async () => {
                               const cp = consultPayDraft[activeThread.id];
                               if (!cp?.ref?.trim()) return;
@@ -1042,7 +1042,7 @@ export default function ConsultationsPage() {
                                 setSubmittingPayment(false);
                               }
                             }}
-                            className="rounded-lg bg-brand-700 px-3 py-1.5 font-bold text-white disabled:opacity-50"
+                            className="rounded-lg bg-brand-700 px-3 py-1.5 font-bold text-white disabled:cursor-not-allowed disabled:opacity-45"
                           >
                             {t.orders.submitPaymentBtn}
                           </button>
@@ -1613,8 +1613,8 @@ export default function ConsultationsPage() {
                         )}
                         <button
                           type="submit"
-                          disabled={creatingQa}
-                          className="inline-flex items-center gap-1.5 rounded-xl bg-brand-700 px-5 py-2.5 text-xs font-bold text-white hover:bg-brand-800 disabled:opacity-50"
+                          disabled={creatingQa || !qaForm.title.trim() || !qaForm.body.trim()}
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-brand-700 px-5 py-2.5 text-xs font-bold text-white hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-45"
                         >
                           {creatingQa ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                           <span>{t.common.submit}</span>

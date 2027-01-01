@@ -47,7 +47,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       const me = await apiRequest<UserSession>('/auth/me');
       setUser(me);
-      if (me.preferredLanguage === 'en' || me.preferredLanguage === 'om' || me.preferredLanguage === 'am') {
+      const savedLang = typeof window !== 'undefined' ? localStorage.getItem('ethioagri_lang') : null;
+      const hasSavedLang = savedLang === 'en' || savedLang === 'om' || savedLang === 'am';
+      if (!hasSavedLang && (me.preferredLanguage === 'en' || me.preferredLanguage === 'om' || me.preferredLanguage === 'am')) {
         setLang(me.preferredLanguage);
       }
     } catch {
@@ -66,8 +68,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     (nextUser: UserSession | null, token?: string | null) => {
       if (token !== undefined) setAccessToken(token);
       setUser(nextUser);
-      if (nextUser?.preferredLanguage) {
-        setLang(nextUser.preferredLanguage);
+      if (nextUser) {
+        const savedLang = typeof window !== 'undefined' ? localStorage.getItem('ethioagri_lang') : null;
+        const hasSavedLang = savedLang === 'en' || savedLang === 'om' || savedLang === 'am';
+        if (hasSavedLang) {
+          if (token && savedLang !== nextUser.preferredLanguage) {
+            void apiRequest('/auth/me/language', {
+              method: 'PATCH',
+              body: JSON.stringify({ preferredLanguage: savedLang }),
+            }).catch(() => {});
+          }
+        } else if (nextUser.preferredLanguage === 'en' || nextUser.preferredLanguage === 'om' || nextUser.preferredLanguage === 'am') {
+          setLang(nextUser.preferredLanguage);
+        }
       }
     },
     [setLang],

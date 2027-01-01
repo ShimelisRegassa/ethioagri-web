@@ -308,7 +308,11 @@ export default function ComplaintsAndFeedbackPage() {
               </div>
 
               <div>
-                <button type="submit" className="w-full rounded-xl bg-amber-600 px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-amber-700">
+                <button
+                  type="submit"
+                  disabled={uploadingEvidence || !compForm.reason.trim()}
+                  className="w-full rounded-xl bg-amber-600 px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-amber-700 disabled:cursor-not-allowed disabled:opacity-45"
+                >
                   {t.notifications.submitComplaintBtn}
                 </button>
                 <InlineFeedback feedback={compMsg} />
@@ -358,12 +362,15 @@ export default function ComplaintsAndFeedbackPage() {
                         />
                         <button
                           type="button"
+                          disabled={!(appealDraft[c.id] || '').trim()}
                           onClick={async () => {
+                            const note = (appealDraft[c.id] || '').trim();
+                            if (!note) return;
                             setCompMsg(null);
                             try {
                               await apiRequest(`/complaints/${c.id}/appeal`, {
                                 method: 'POST',
-                                body: JSON.stringify({ appealNote: appealDraft[c.id] || '' }),
+                                body: JSON.stringify({ appealNote: note }),
                               });
                               setCompMsg({ type: 'ok', text: t.notifications.appealSubmitted });
                               await load();
@@ -371,7 +378,7 @@ export default function ComplaintsAndFeedbackPage() {
                               setCompMsg({ type: 'err', text: err instanceof ApiClientError ? trError(err.code) : t.common.networkError });
                             }
                           }}
-                          className="rounded-xl bg-amber-600 px-4 py-2 text-xs font-bold text-white"
+                          className="rounded-xl bg-amber-600 px-4 py-2 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-45"
                         >
                           {t.notifications.submitAppealBtn}
                         </button>
@@ -495,7 +502,11 @@ export default function ComplaintsAndFeedbackPage() {
                 <p className="text-[11px] text-slate-400">{fbForm.message.trim().length}/10 min</p>
               </div>
 
-              <button type="submit" className="w-full rounded-xl bg-brand-700 px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-brand-800">
+              <button
+                type="submit"
+                disabled={!fbForm.subject.trim() || !fbForm.message.trim()}
+                className="w-full rounded-xl bg-brand-700 px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-45"
+              >
                 {t.portals.submitFeedbackBtn}
               </button>
             </form>

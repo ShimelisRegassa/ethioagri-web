@@ -914,14 +914,17 @@ function ServicesPageContent() {
                     <input type="text" value={b.location} onChange={(e) => setMachBook({ ...machBook, [m.id]: { ...b, location: e.target.value } })} className="w-full min-w-0 rounded-lg border border-slate-300 px-2 py-1 text-xs" placeholder={t.farms.region} />
                     <button
                       type="button"
-                      onClick={() =>
-                        runItemAction(
+                      disabled={!b.daysCount || Number(b.daysCount) < 1 || !b.startDate || !b.location.trim()}
+                      onClick={() => {
+                        const days = Number(b.daysCount);
+                        if (!b.location.trim() || !b.startDate || !Number.isFinite(days) || days < 1) return;
+                        void runItemAction(
                           `mach-book-${m.id}`,
-                          () => apiRequest(`/machinery/${m.id}/bookings`, { method: 'POST', body: JSON.stringify({ daysCount: Number(b.daysCount), startDate: b.startDate, location: b.location }) }),
+                          () => apiRequest(`/machinery/${m.id}/bookings`, { method: 'POST', body: JSON.stringify({ daysCount: days, startDate: b.startDate, location: b.location.trim() }) }),
                           t.statuses.PENDING,
-                        )
-                      }
-                      className="sm:col-span-3 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-bold text-white"
+                        );
+                      }}
+                      className="sm:col-span-3 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-45"
                     >
                       {t.services.bookNow}
                     </button>
@@ -1038,23 +1041,26 @@ function ServicesPageContent() {
                       <input type="number" min="1" placeholder="Quintals" value={b.quintals} onChange={(e) => setTransBook({ ...transBook, [trItem.id]: { ...b, quintals: e.target.value } })} className="rounded-lg border border-slate-300 px-2 py-1 text-xs" />
                       <button
                         type="button"
-                        onClick={() =>
-                          runItemAction(
+                        disabled={!b.pickup.trim() || !b.dest.trim() || !b.cargo.trim() || !b.quintals || Number(b.quintals) < 1}
+                        onClick={() => {
+                          const q = Number(b.quintals);
+                          if (!b.pickup.trim() || !b.dest.trim() || !b.cargo.trim() || !Number.isFinite(q) || q < 1) return;
+                          void runItemAction(
                             `trans-book-${trItem.id}`,
                             () => apiRequest(`/transport/${trItem.id}/bookings`, {
                               method: 'POST',
                               body: JSON.stringify({
-                                pickupLocation: b.pickup,
-                                destinationLocation: b.dest,
-                                cargoDescription: b.cargo,
-                                cargoQuintals: Number(b.quintals),
+                                pickupLocation: b.pickup.trim(),
+                                destinationLocation: b.dest.trim(),
+                                cargoDescription: b.cargo.trim(),
+                                cargoQuintals: q,
                                 requestedDate: new Date().toISOString().slice(0, 10),
                               }),
                             }),
                             t.statuses.REQUESTED,
-                          )
-                        }
-                        className="col-span-2 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-bold text-white"
+                          );
+                        }}
+                        className="col-span-2 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-45"
                       >
                         {t.services.bookNow}
                       </button>
@@ -1185,17 +1191,21 @@ function ServicesPageContent() {
                     <input type="number" min="1" max="36" value={b.months} onChange={(e) => setWareBook({ ...wareBook, [w.id]: { ...b, months: e.target.value } })} className="w-full min-w-0 rounded-lg border border-slate-300 px-2 py-1 text-xs" placeholder={t.services.monthsLabel} />
                     <button
                       type="button"
-                      onClick={() =>
-                        runItemAction(
+                      disabled={!b.product.trim() || !b.tons || Number(b.tons) <= 0 || !b.months || Number(b.months) < 1}
+                      onClick={() => {
+                        const tonsNum = Number(b.tons);
+                        const monthsNum = Number(b.months);
+                        if (!b.product.trim() || !Number.isFinite(tonsNum) || tonsNum <= 0 || !Number.isFinite(monthsNum) || monthsNum < 1) return;
+                        void runItemAction(
                           `ware-book-${w.id}`,
                           () => apiRequest(`/warehouses/${w.id}/bookings`, {
                             method: 'POST',
-                            body: JSON.stringify({ productName: b.product, quantityTons: Number(b.tons), monthsCount: Number(b.months) }),
+                            body: JSON.stringify({ productName: b.product.trim(), quantityTons: tonsNum, monthsCount: monthsNum }),
                           }),
                           t.statuses.PENDING,
-                        )
-                      }
-                      className="rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-bold text-white"
+                        );
+                      }}
+                      className="rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-45"
                     >
                       {t.services.bookNow}
                     </button>

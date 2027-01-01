@@ -204,7 +204,9 @@ export default function TransportPortalPage() {
 
   const handleSubmitQuoteModal = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!quoteModalReq) return;
+    const priceNum = Number(quoteForm.priceEtb);
+    const hoursNum = Number(quoteForm.estimatedHours);
+    if (!quoteModalReq || !Number.isFinite(priceNum) || priceNum <= 0 || !Number.isFinite(hoursNum) || hoursNum < 1 || !quoteForm.pickupWindow.trim() || !quoteForm.ack) return;
     setFeedback(null);
     const chosenVehicle = vehicles.find((v) => v.id === quoteForm.vehicleId) || vehicles[0];
     try {
@@ -213,9 +215,9 @@ export default function TransportPortalPage() {
         body: JSON.stringify({
           vehicleId: chosenVehicle?.id,
           vehicleDescription: chosenVehicle?.vehicle_title || 'Cargo Truck',
-          offeredFeeEtb: Number(quoteForm.priceEtb),
-          estimatedDeliveryHours: Number(quoteForm.estimatedHours),
-          pickupWindow: quoteForm.pickupWindow,
+          offeredFeeEtb: priceNum,
+          estimatedDeliveryHours: hoursNum,
+          pickupWindow: quoteForm.pickupWindow.trim(),
           termsAcknowledged: quoteForm.ack,
           notes: quoteForm.notes,
         }),
@@ -520,22 +522,24 @@ export default function TransportPortalPage() {
                       </label>
                       <button
                         type="button"
-                        onClick={() =>
-                          handleAssignmentAction(async () => {
+                        disabled={!editVehDraft.vehicleTitle.trim() || !editVehDraft.serviceRegion.trim() || !Number(editVehDraft.capacityQuintals) || Number(editVehDraft.capacityQuintals) <= 0 || !Number(editVehDraft.baseRateEtb) || Number(editVehDraft.baseRateEtb) <= 0}
+                        onClick={() => {
+                          if (!editVehDraft.vehicleTitle.trim() || !editVehDraft.serviceRegion.trim() || Number(editVehDraft.capacityQuintals) <= 0 || Number(editVehDraft.baseRateEtb) <= 0) return;
+                          void handleAssignmentAction(async () => {
                             await apiRequest(`/transport/${v.id}`, {
                               method: 'PATCH',
                               body: JSON.stringify({
-                                vehicleTitle: editVehDraft.vehicleTitle,
+                                vehicleTitle: editVehDraft.vehicleTitle.trim(),
                                 capacityQuintals: Number(editVehDraft.capacityQuintals),
-                                serviceRegion: editVehDraft.serviceRegion,
+                                serviceRegion: editVehDraft.serviceRegion.trim(),
                                 baseRateEtb: Number(editVehDraft.baseRateEtb),
                                 ...(editVehDraft.imageUrl ? { imageUrl: editVehDraft.imageUrl } : {}),
                               }),
                             });
                             setEditingVehId(null);
-                          }, t.common.save)
-                        }
-                        className="rounded bg-brand-700 px-3 py-1 font-bold text-white"
+                          }, t.common.save);
+                        }}
+                        className="rounded bg-brand-700 px-3 py-1 font-bold text-white disabled:cursor-not-allowed disabled:opacity-45"
                       >
                         {t.common.save}
                       </button>
@@ -593,7 +597,11 @@ export default function TransportPortalPage() {
                 onChange={(e) => setRouteForm((p) => ({ ...p, priceEtb: e.target.value }))}
                 className="w-full min-w-0 rounded-lg border border-slate-300 px-2.5 py-2 text-xs"
               />
-              <button type="submit" className="rounded-lg bg-brand-600 px-3 py-2 text-xs font-bold text-white hover:bg-brand-700">
+              <button
+                type="submit"
+                disabled={!routeForm.transportServiceId || !routeForm.pickupArea.trim() || !routeForm.destinationArea.trim() || !routeForm.priceEtb || Number(routeForm.priceEtb) <= 0}
+                className="rounded-lg bg-brand-600 px-3 py-2 text-xs font-bold text-white hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-45"
+              >
                 {t.portals.addRoutePriceBtn}
               </button>
             </form>
@@ -791,7 +799,11 @@ export default function TransportPortalPage() {
                 <button type="button" onClick={() => setQuoteModalReq(null)} className="rounded-xl border border-slate-300 px-4 py-2 text-xs font-bold text-slate-700">
                   {t.common.cancel}
                 </button>
-                <button type="submit" className="rounded-xl bg-brand-700 px-4 py-2 text-xs font-bold text-white hover:bg-brand-800">
+                <button
+                  type="submit"
+                  disabled={!quoteForm.priceEtb || Number(quoteForm.priceEtb) <= 0 || !quoteForm.estimatedHours || Number(quoteForm.estimatedHours) < 1 || !quoteForm.pickupWindow.trim() || !quoteForm.ack}
+                  className="rounded-xl bg-brand-700 px-4 py-2 text-xs font-bold text-white hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-45"
+                >
                   {t.portals.submitQuoteBtn}
                 </button>
               </div>

@@ -148,11 +148,12 @@ export default function ListingDetailPage() {
 
   const handleReport = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!reportReason.trim()) return;
     setFeedback(null);
     try {
       await apiRequest('/complaints', {
         method: 'POST',
-        body: JSON.stringify({ targetType: 'LISTING', targetId: id, reason: reportReason }),
+        body: JSON.stringify({ targetType: 'LISTING', targetId: id, reason: reportReason.trim() }),
       });
       setReportReason('');
       setFeedback({ type: 'ok', text: t.marketplace.reportSubmitted });
@@ -295,7 +296,11 @@ export default function ListingDetailPage() {
               onChange={(e) => setReportReason(e.target.value)}
               className="min-w-[200px] flex-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs"
             />
-            <button type="submit" className="rounded-lg border border-rose-200 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-50">
+            <button
+              type="submit"
+              disabled={!reportReason.trim()}
+              className="rounded-lg border border-rose-200 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-45"
+            >
               {t.common.submit}
             </button>
           </form>
